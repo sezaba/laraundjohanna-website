@@ -137,3 +137,18 @@ Rechtstexte anpassen, wenn sich Anbieterangaben, Hosting oder eingesetzte Dienst
 erteilte Umsatzsteuer-/Wirtschafts-Identifikationsnummern und Registerangaben sowie die
 bestehenden Auftragsverarbeitungsvereinbarungen. Keine Zugangsdaten, Vertragsunterlagen
 oder internen Projektdateien hochladen.
+
+## Portfolio
+
+Die Unterseite `/portfolio` übernimmt das Erscheinungsbild der Startseite und ist über
+„Mehr anzeigen“ unter der Galerie erreichbar. Projekte, kurze Leistungsangaben und
+Bildreihen werden in `content/portfolio.json` gepflegt. Bilder liegen unter
+`assets/img/portfolio/` und werden über responsive Varianten geladen.
+
+Nach Inhaltsänderungen `node tools/build-portfolio.mjs` ausführen und die erzeugte
+`portfolio.html` mit committen. Der Build übernimmt Kopf und Fuß der aktuellen
+Startseite. Nach `node tools/build-service-pages.mjs` auch den Portfolio-Build ausführen.
+Neue Projekte werden als weitere Objekte mit eindeutiger `id`, `name`, `services`,
+`description` und `groups` ergänzt. Die Reihenfolge der Objekte bestimmt die Reihenfolge
+auf der Seite; die Projektnavigation wird automatisch erzeugt. `origin` dokumentiert
+den ursprünglichen Dateinamen der von Lara bereitgestellten Bilder und wird nicht angezeigt.
