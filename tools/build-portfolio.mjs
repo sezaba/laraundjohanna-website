@@ -13,7 +13,7 @@ shell = shell.replace(/<title>.*?<\/title>/, '<title>Portfolio · Lara &amp; Joh
   .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Eine Auswahl unserer Arbeiten: Marken, Apps und Bildwelten.">')
   .replace(/<meta property="og:url"[^>]*>/, '<meta property="og:url" content="https://laraundjohanna.de/portfolio">')
   .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://laraundjohanna.de/portfolio">')
-  .replace('</head>', '<link rel="stylesheet" href="css/portfolio.css?v=20261130-1">\n</head>')
+  .replace('</head>', '<link rel="stylesheet" href="css/portfolio.css?v=20261130-2">\n</head>')
   .replace(/href="#(galerie|angebote|ueber-uns|kontakt|fragen)"/g, 'href="/#$1"')
   .replace('href="#top" aria-label="Lara', 'href="/" aria-label="Lara')
   .replace('href="/#galerie">Galerie</a>', 'href="/portfolio" aria-current="page">Portfolio</a>')
@@ -31,8 +31,8 @@ function gallery(group, project, n) {
   }).join('\n');
   return `<div class="pf-gallery" data-gallery><div class="pf-gallery__head">${group.name ? `<h3>${esc(group.name)}</h3>` : '<span></span>'}<div class="pf-controls" hidden><span class="pf-position" aria-live="polite" aria-atomic="true"></span><button type="button" class="pf-arrow" data-direction="prev" aria-label="Vorherige Bilder: ${esc(project.name+' '+group.name)}" aria-controls="${id}">${chevron('prev')}</button><button type="button" class="pf-arrow" data-direction="next" aria-label="Weitere Bilder: ${esc(project.name+' '+group.name)}" aria-controls="${id}">${chevron('next')}</button></div></div><ul class="pf-strip ${['ki-bildwelten','sezaba'].includes(project.id)?'pf-strip--landscape':''} ${group.name==='App-Vorschaubilder'?'pf-strip--screens':''}" id="${id}" aria-label="${esc(project.name+' '+(group.name || 'Projektbilder'))}">${images}</ul></div>`;
 }
-const intro = `<main id="inhalt" tabindex="-1"><div class="wrap"><section class="pf-intro" aria-labelledby="portfolio-title"><div><h1 id="portfolio-title">Unsere Arbeit.</h1><p>Marken, Apps und Bildwelten. Eine Auswahl unserer Projekte.</p></div><nav class="pf-index" aria-label="Projekte">${projects.map(p=>`<a href="#${p.id}">${esc(p.name)}</a>`).join('')}</nav></section>`;
-const sections = projects.map(p=>`<section class="pf-project" id="${p.id}" aria-labelledby="${p.id}-title"><div class="pf-project__head"><div><h2 id="${p.id}-title">${esc(p.name)}</h2><p class="pf-services">${esc(p.services)}</p></div><p class="pf-description">${esc(p.description)}</p></div>${p.groups.map((g,i)=>gallery(g,p,i)).join('\n')}</section>`).join('\n');
+const intro = `<main id="inhalt" tabindex="-1"><div class="wrap"><section class="pf-intro" aria-labelledby="portfolio-title"><h1 id="portfolio-title">Unsere Arbeit.</h1></section>`;
+const sections = projects.map(p=>`<section class="pf-project" id="${p.id}" aria-labelledby="${p.id}-title"><div class="pf-project__head"><div><h2 id="${p.id}-title">${esc(p.name)}</h2><p class="pf-services">${esc(p.services)}</p></div></div>${p.groups.map((g,i)=>gallery(g,p,i)).join('\n')}</section>`).join('\n');
 const end = `<section class="pf-contact" aria-labelledby="pf-contact-title"><div><h2 id="pf-contact-title">Euer Projekt als Nächstes?</h2><p>Erzählt uns, was ihr vorhabt.</p></div><a class="btn btn--pink" data-booking href="https://cal.com/laraundjohanna/erstgespraech" target="_blank" rel="noopener noreferrer">Erstgespräch buchen</a></section></div></main>`;
 let footer = home.match(/<footer[\s\S]*?<\/footer>/)[0]
   .replace(/href="#(galerie|angebote|ueber-uns|kontakt|fragen)"/g,'href="/#$1"')
