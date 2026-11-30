@@ -78,6 +78,6 @@ ${contact}
   page = page.replace(/<!-- Galerie-Lightbox -->[\s\S]*?<\/dialog>\s*/, '');
   write(`${o.key}.html`, page);
 }
-const urls = ['', 'impressum', 'datenschutz', ...offers.map(o => o.key)];
+const urls = ['', 'impressum', 'datenschutz', 'portfolio', ...offers.map(o => o.key)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(path => `  <url><loc>https://laraundjohanna.de/${path}</loc></url>`).join('\n')}\n</urlset>\n`);
 console.log(`Generated ${offers.length} service pages, ${tabs.reduce((n,t) => n + t.qa.length, 0)} unchanged FAQ, homepage links and sitemap.`);
