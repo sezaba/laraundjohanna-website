@@ -1,5 +1,163 @@
 [
   {
+    "id": "chapter",
+    "name": "Chapter",
+    "services": "Branding, Logoentwicklung, App-Design, Kampagnen & App-Vorschaubilder",
+    "description": "Gemeinsam lesen, Buchclubs finden und Gedanken zu Büchern teilen. Wir haben den Markenauftritt, die App und ihre Kampagnen gestaltet.",
+    "groups": [
+      {
+        "name": "App-Vorschaubilder",
+        "images": [
+          {
+            "alt": "Chapter-App-Vorschau: Your book. Our chapter.",
+            "width": 414,
+            "height": 896,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/chapter-vorschau-1-414.jpg",
+                "width": 414
+              }
+            ],
+            "origin": "EN 1 · Your book. Our chapter..png"
+          },
+          {
+            "alt": "Chapter-App-Vorschau mit Buchclub und gemeinsamem Lesefortschritt",
+            "width": 414,
+            "height": 896,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/chapter-vorschau-2-414.jpg",
+                "width": 414
+              }
+            ],
+            "origin": "EN 2 · Keep reading. Together..png"
+          },
+          {
+            "alt": "Chapter-App-Vorschau zum Festhalten von Gedanken an einer Buchseite",
+            "width": 414,
+            "height": 896,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/chapter-vorschau-3-414.jpg",
+                "width": 414
+              }
+            ],
+            "origin": "EN 3 · Your thoughts. In the right place..png"
+          },
+          {
+            "alt": "Chapter-App-Vorschau mit Chats über Bücher",
+            "width": 414,
+            "height": 896,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/chapter-vorschau-4-414.jpg",
+                "width": 414
+              }
+            ],
+            "origin": "EN 4 · Too good to keep to yourself..png"
+          },
+          {
+            "alt": "Chapter-App-Vorschau mit persönlichem Bücherregal und Lesejahr",
+            "width": 414,
+            "height": 896,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/chapter-vorschau-5-414.jpg",
+                "width": 414
+              }
+            ],
+            "origin": "EN 5 · Your reading year. Your bookshelf..png"
+          },
+          {
+            "alt": "Chapter-App-Vorschau zum Finden von Buchclubs und Lesefreunden",
+            "width": 414,
+            "height": 896,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/chapter-vorschau-6-414.jpg",
+                "width": 414
+              }
+            ],
+            "origin": "EN 6 · Find your reading circle..png"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tarot-to-go",
+    "name": "Tarot to Go",
+    "services": "Branding, Logoentwicklung, App-Design, Kampagnen & App-Vorschaubilder",
+    "description": "Karten digital ziehen, echte Legungen scannen und ein eigenes Deck sammeln. Von Branding und Logo bis zur App und ihren Kampagnen.",
+    "groups": [
+      {
+        "name": "App-Kampagnen",
+        "images": [
+          {
+            "alt": "Tarot to Go: Digital Karten ziehen, auch ohne eigenes Deck",
+            "width": 540,
+            "height": 675,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/tarot-to-go-kampagne-1-540.jpg",
+                "width": 540
+              }
+            ],
+            "origin": "1.png"
+          },
+          {
+            "alt": "Tarot to Go: Tageskarte als tägliches Ritual",
+            "width": 540,
+            "height": 675,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/tarot-to-go-kampagne-2-540.jpg",
+                "width": 540
+              }
+            ],
+            "origin": "2.png"
+          },
+          {
+            "alt": "Tarot to Go: Echte Tarotkarten mit der App scannen",
+            "width": 540,
+            "height": 675,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/tarot-to-go-kampagne-3-540.jpg",
+                "width": 540
+              }
+            ],
+            "origin": "3.png"
+          },
+          {
+            "alt": "Tarot to Go: Die Sammlung aller 78 Karten",
+            "width": 540,
+            "height": 675,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/tarot-to-go-kampagne-4-540.jpg",
+                "width": 540
+              }
+            ],
+            "origin": "4.png"
+          },
+          {
+            "alt": "Tarot to Go: Logo und App-Icon auf rotem Satin",
+            "width": 540,
+            "height": 675,
+            "variants": [
+              {
+                "src": "assets/img/portfolio/tarot-to-go-kampagne-5-540.jpg",
+                "width": 540
+              }
+            ],
+            "origin": "5.png"
+          }
+        ]
+      }
+    ]
+  },
+  {
     "id": "stell-stone",
     "name": "Stell & Stone",
     "services": "Branding, Logoentwicklung & Packaging",
