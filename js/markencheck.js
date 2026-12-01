@@ -379,7 +379,7 @@
     status.textContent = '';
     if (!kontakt || !kontakt.einwilligung) return;
     var fd = new FormData();
-    fd.append('_subject', 'Markencheck: ' + kontakt.name + ' (' + k.titel + ', ' + score + ' von 100)');
+    fd.append('_subject', 'Schnelltest: ' + kontakt.name + ' (' + k.titel + ', ' + score + ' von 100)');
     fd.append('_lang', 'de');
     fd.append('name', kontakt.name);
     fd.append('email', kontakt.email);
