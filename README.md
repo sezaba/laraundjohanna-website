@@ -140,6 +140,8 @@ oder internen Projektdateien hochladen.
 
 ## Portfolio
 
+> Die Portfolio Seite ist vorerst offline und wird neu gebaut. `portfolio.html` bitte nicht neu erzeugen und committen.
+
 Die Unterseite `/portfolio` übernimmt das Erscheinungsbild der Startseite und ist über
 „Mehr anzeigen“ unter der Galerie erreichbar. Projekte, kurze Leistungsangaben und
 Bildreihen werden in `content/portfolio.json` gepflegt. Bilder liegen unter
