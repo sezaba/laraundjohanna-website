@@ -13,7 +13,7 @@ shell = shell.replace(/<title>.*?<\/title>/, '<title>Portfolio · Lara &amp; Joh
   .replace(/<meta property="og:description" content="[^"]*">/, '<meta property="og:description" content="Eine Auswahl unserer Arbeiten: Marken, Apps und Bildwelten.">')
   .replace(/<meta property="og:url"[^>]*>/, '<meta property="og:url" content="https://laraundjohanna.de/portfolio">')
   .replace(/<link rel="canonical"[^>]*>/, '<link rel="canonical" href="https://laraundjohanna.de/portfolio">')
-  .replace('</head>', '<link rel="stylesheet" href="css/portfolio.css?v=20261130-2">\n</head>')
+  .replace('</head>', '<link rel="stylesheet" href="css/portfolio.css?v=20261201-karussell">\n</head>')
   .replace(/href="#(galerie|angebote|ueber-uns|kontakt|fragen)"/g, 'href="/#$1"')
   .replace('href="#top" aria-label="Lara', 'href="/" aria-label="Lara')
   .replace('href="/#galerie">Galerie</a>', 'href="/portfolio" aria-current="page">Portfolio</a>')
@@ -38,7 +38,7 @@ let footer = home.match(/<footer[\s\S]*?<\/footer>/)[0]
   .replace(/href="#(galerie|angebote|ueber-uns|kontakt|fragen)"/g,'href="/#$1"')
 ;
 const modal = `<dialog class="pf-viewer" id="pf-viewer" aria-label="Projektbild vergrößert"><div class="pf-viewer__bar"><p id="pf-caption" aria-live="polite"></p><button class="pf-close" type="button" data-viewer-close>Schließen <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="1.8"/></svg></button></div><div class="pf-viewer__body"><button class="pf-arrow" type="button" data-viewer-prev aria-label="Vorheriges Bild">${chevron('prev')}</button><figure><img id="pf-full-image" alt=""><figcaption id="pf-alt"></figcaption></figure><button class="pf-arrow" type="button" data-viewer-next aria-label="Nächstes Bild">${chevron('next')}</button></div></dialog>`;
-writeFileSync(root+'portfolio.html', shell+intro+sections+end+footer+modal+'\n</div><script src="js/portfolio.js?v=20261130-1" defer></script><script src="js/booking.js" defer></script></body></html>\n');
+writeFileSync(root+'portfolio.html', shell+intro+sections+end+footer+modal+'\n</div><script src="js/portfolio.js?v=20261201-karussell" defer></script><script src="js/booking.js" defer></script></body></html>\n');
 // Keep the homepage gallery preview and add a direct route to the complete selection.
 if (!home.includes('class="gal-portfolio"')) {
   home = home.replace(/(<section class="galerie"[\s\S]*?)(<\/div><\/section>)/, '$1<div class="gal-portfolio" style="margin-top:32px"><a class="btn btn--outline" href="/portfolio">Mehr anzeigen</a></div>\n$2');

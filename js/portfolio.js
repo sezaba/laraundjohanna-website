@@ -14,8 +14,13 @@
   document.querySelectorAll('[data-gallery]').forEach(function(g){
     var strip=g.querySelector('.pf-strip'),controls=g.querySelector('.pf-controls'),prev=g.querySelector('[data-direction="prev"]'),next=g.querySelector('[data-direction="next"]'),status=g.querySelector('.pf-position');
     controls.hidden=false;
-    function update(){var step=strip.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(strip).gap);var start=Math.round(strip.scrollLeft/step)+1;var visible=Math.max(1,Math.floor((strip.clientWidth+16)/step));status.textContent=start+'–'+Math.min(strip.children.length,start+visible-1)+' / '+strip.children.length;prev.disabled=strip.scrollLeft<3;next.disabled=strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3;}
-    function move(direction){strip.scrollBy({left:direction*(strip.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(strip).gap)),behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});}
+    function step(){return strip.children[0].getBoundingClientRect().width+parseFloat(getComputedStyle(strip).gap);}
+    function atStart(){return strip.scrollLeft<3;}
+    function atEnd(){return strip.scrollLeft+strip.clientWidth>=strip.scrollWidth-3;}
+    // Karussell: Zähler zeigt das erste sichtbare Bild; Pfeile sind nie gesperrt
+    function update(){var start=Math.min(strip.children.length,Math.round(strip.scrollLeft/step())+1);status.textContent=start+' / '+strip.children.length;var lauf=strip.scrollWidth>strip.clientWidth+3;prev.disabled=!lauf;next.disabled=!lauf;}
+    // Am Ende geht es wieder zum Anfang, am Anfang zum Ende
+    function move(direction){var behavior=matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth';if(direction>0&&atEnd()){strip.scrollTo({left:0,behavior:behavior});return;}if(direction<0&&atStart()){strip.scrollTo({left:strip.scrollWidth,behavior:behavior});return;}strip.scrollBy({left:direction*step(),behavior:behavior});}
     prev.addEventListener('click',function(){move(-1);});next.addEventListener('click',function(){move(1);});strip.addEventListener('scroll',update,{passive:true});new ResizeObserver(update).observe(strip);update();
   });
   var dialog=document.getElementById('pf-viewer'),image=document.getElementById('pf-full-image'),caption=document.getElementById('pf-caption'),alt=document.getElementById('pf-alt'),active=[],index=0,opener;

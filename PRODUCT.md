@@ -18,4 +18,4 @@ Bestehende statische Website mit HTML, CSS und JavaScript. Die Galerie der Start
 Die Nutzerin verlangt den Stil der bestehenden Website: clean, kurze Texte, direkte Kommunikation, unkomplizierte Bedienung. Bestehende Gestaltung, Schriften, Navigation sowie Tag- und Nachtmodus bleiben erhalten.
 
 ## Evidence on Hand
-Von der Nutzerin bereitgestellte Projektbilder und Leistungsangaben für Chapter, Tarot to Go, Stell & Stone, BeeFit, Muse, Inkrush und SEZABA sowie KI-generierte Bildwelten. content/portfolio.json enthält die öffentliche Auswahl. Die Firmenzugehörigkeit von Muse wird im Portfolio nicht erwähnt. Keine erfundenen Kunden, Ergebnisse oder Kennzahlen.
+Von der Nutzerin bereitgestellte Projektbilder und Leistungsangaben für Chapter, Tarot to Go, BeeFit, Muse, Inkrush und SEZABA sowie KI-generierte Bildwelten. content/portfolio.json enthält die öffentliche Auswahl. Die Firmenzugehörigkeit von Muse wird im Portfolio nicht erwähnt. Keine erfundenen Kunden, Ergebnisse oder Kennzahlen.
