@@ -91,6 +91,38 @@
     { bis: 100, titel: 'Da darf sich richtig etwas bewegen', text: 'Es gibt offenbar mehrere Dinge, die nicht mehr zu eurem Unternehmen passen. Ein gemeinsamer Neustart könnte Klarheit und einen roten Faden schaffen.' }
   ];
 
+  /* Wie gut passen Wünsche und unsere Arbeitsweise zusammen? Drei Konstellationen. */
+  var KONSTELLATIONEN = {
+    guenstig: {
+      titel: 'Die Sterne stehen günstig',
+      text: 'Deine Vorstellungen passen gut zu unserer Arbeitsweise. Du bist offen dafür, gemeinsam nach einer passenden Lösung zu suchen, und wir können unsere Ideen und Erfahrung einbringen. Dabei entscheidest natürlich weiterhin du, was sich richtig anfühlt. Klingt nach einer Konstellation, in der wir viel zusammen bewegen können.',
+      aufruf: 'Lass uns darüber sprechen, was aus deinen Ideen werden kann.'
+    },
+    reihe: {
+      titel: 'Die Sterne stehen in einer Reihe',
+      text: 'Du weißt schon ziemlich genau, was du brauchst. Wenn die gestalterische Grundlage zu deinem Projekt passt, können wir auch als Freelancerinnen mitarbeiten und ein konkretes Vorhaben gemeinsam umsetzen. Wir steigen gern in ein bestehendes Design ein, wenn es eine gute Basis bietet und die Aufgabe dazu passt.',
+      aufruf: 'Erzähl uns, was du vorhast. Dann schauen wir gemeinsam, ob es passt.'
+    },
+    verstreut: {
+      titel: 'Die Sterne sind noch verstreut',
+      text: 'Bei deinen Antworten ist noch nicht ganz klar, was du dir von uns wünschst. Vielleicht möchtest du möglichst wenig verändern und suchst vor allem jemanden für die Umsetzung. Unser Schwerpunkt liegt aber darauf, mitzudenken, Ideen weiterzuentwickeln und passende Gestaltungslösungen zu finden. Wenn du offen bist, gemeinsam zu schauen, was dein Projekt wirklich braucht, können wir die Sterne vielleicht noch sortieren.',
+      aufruf: 'Lass uns unverbindlich darüber sprechen.'
+    }
+  };
+
+  /* Drei Fragen hinter der Einordnung:
+     Raum: wie viel Platz gibt es für unsere Ideen und Einschätzung? (Fragen 7 und 8)
+     Klarheit: wie klar ist das Projekt? (Fragen 6, 7 und 12)
+     Basis: gibt es eine gestalterische Grundlage, in die wir einsteigen können? (Fragen 4 und 5) */
+  function einordnen() {
+    var raum = [0, 2, 2, 3][antworten.stand] + [0, 3, 3, 1][antworten.zusammenarbeit];
+    var klar = [3, 2, 0, 1][antworten.stand] + [2, 2, 1, 0][antworten.timing] + (wahl('ziel').p === 1 ? 0 : 1);
+    var basis = 6 - (wahl('logo').p + wahl('design').p);
+    if (klar >= 4 && basis >= 3 && raum <= 3) return 'reihe';
+    if (raum >= 3) return 'guenstig';
+    return 'verstreut';
+  }
+
   var $ = function (id) { return document.getElementById(id); };
   var start = $('mc-start');
   if (!start) return;
@@ -212,9 +244,14 @@
     var score = berechnen();
     var stufe = STUFEN.filter(function (s) { return score <= s.bis; })[0];
     var zeilen = briefing();
+    var art = einordnen();
+    var k = KONSTELLATIONEN[art];
+    $('mc-titel').textContent = k.titel;
+    $('mc-text').textContent = k.text;
+    $('mc-aufruf').textContent = k.aufruf;
     $('mc-score').textContent = score;
-    $('mc-titel').textContent = stufe.titel;
-    $('mc-text').textContent = stufe.text;
+    $('mc-stufe').textContent = stufe.titel + '.';
+    $('mc-stufentext').textContent = stufe.text;
     var dl = $('mc-briefing');
     dl.innerHTML = '';
     zeilen.forEach(function (z) {
@@ -233,23 +270,126 @@
       li.appendChild(s); ol.appendChild(li);
     });
     zeige(ergebnisBox);
-    $('mc-titel').focus({ preventScroll: true });
     oben();
-    senden(score, stufe, zeilen, liste);
+    sterne(art, function () { $('mc-titel').focus({ preventScroll: true }); });
+    senden(score, stufe, zeilen, liste, k);
   }
 
-  function senden(score, stufe, zeilen, liste) {
+  /* Sternensystem wie im Hero: Sonne in der Mitte, fünf Bahnen, sieben Planeten.
+     Erst kreisen die Planeten, dann ziehen sie in die Konstellation, danach erscheint der Text. */
+  var BAHNEN = [178, 246, 322, 402, 478];
+  var PLANETEN = [ // Bahnradius, Größe, Startwinkel (wie im Hero)
+    [178, 8, 35], [246, 13, 200], [246, 6, 20], [322, 7, 110], [322, 11, 290], [402, 17, 60], [478, 5, 240]
+  ];
+  var NS = 'http://www.w3.org/2000/svg';
+  var laufend = null;
+
+  function ziele(art) {
+    var rad = Math.PI / 180;
+    if (art === 'reihe') {
+      // Alle auf ihrer eigenen Bahn, aber auf einer Linie durch die Sonne
+      return PLANETEN.map(function (p, i) { var w = (i % 2 ? 160 : -20) * rad; return [500 + p[0] * Math.cos(w), 500 + p[0] * Math.sin(w)]; });
+    }
+    if (art === 'guenstig') {
+      // Gleichmäßig verteilt, jede auf ihrer Bahn: ein ausgewogenes Sternbild
+      var reihenfolge = [0, 3, 5, 1, 6, 4, 2];
+      return PLANETEN.map(function (p, i) { var w = (-90 + reihenfolge[i] * 360 / 7) * rad; return [500 + p[0] * Math.cos(w), 500 + p[0] * Math.sin(w)]; });
+    }
+    // Verstreut: aus der Bahn geraten, ohne Ordnung
+    return [[300, 180], [820, 300], [140, 640], [700, 780], [930, 560], [420, 930], [90, 330]];
+  }
+
+  function linie(art, pos) {
+    if (art === 'verstreut') return '';
+    var folge = art === 'reihe'
+      ? pos.map(function (p, i) { return i; }).sort(function (a, b) { return pos[a][0] - pos[b][0]; })
+      : pos.map(function (p, i) { return i; }).sort(function (a, b) { return Math.atan2(pos[a][1] - 500, pos[a][0] - 500) - Math.atan2(pos[b][1] - 500, pos[b][0] - 500); });
+    var d = folge.map(function (i, n) { return (n ? 'L' : 'M') + pos[i][0].toFixed(1) + ' ' + pos[i][1].toFixed(1); }).join(' ');
+    return art === 'guenstig' ? d + ' Z' : d;
+  }
+
+  function sterne(art, fertig) {
+    var box = $('mc-sterne'), auswertung = $('mc-auswertung');
+    var bahnenG = box.querySelector('.sterne__bahnen'), planetenG = box.querySelector('.sterne__planeten'), pfad = box.querySelector('.sterne__linie');
+    if (laufend) cancelAnimationFrame(laufend);
+    box.className = 'sterne sterne--' + art;
+    auswertung.classList.remove('is-da');
+    bahnenG.innerHTML = ''; planetenG.innerHTML = '';
+    BAHNEN.forEach(function (r, i) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', 500); c.setAttribute('cy', 500); c.setAttribute('r', r);
+      if (i === BAHNEN.length - 1) c.setAttribute('stroke-dasharray', '2 7');
+      bahnenG.appendChild(c);
+    });
+    var punkte = PLANETEN.map(function (p) {
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('r', p[1]);
+      planetenG.appendChild(c);
+      return c;
+    });
+    var ziel = ziele(art);
+    var d = linie(art, ziel);
+    pfad.setAttribute('d', d);
+    var laenge = d ? pfad.getTotalLength() : 0;
+    pfad.style.strokeDasharray = laenge; pfad.style.strokeDashoffset = laenge;
+
+    var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var KREISEN = 1400, ZIEHEN = 1500, LINIE = 700;
+    var t0 = performance.now();
+    var startPos = null;
+    function setze(c, x, y) { c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); }
+    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+    function schweben(t) { // leichte Bewegung, damit es lebendig bleibt
+      return art === 'verstreut' ? function (i) { return [Math.sin(t / 900 + i * 1.7) * 14, Math.cos(t / 1100 + i * 2.3) * 14]; } : function () { return [0, 0]; };
+    }
+    function ende() {
+      pfad.style.transition = ruhig ? 'none' : 'stroke-dashoffset ' + LINIE + 'ms ease';
+      pfad.style.strokeDashoffset = 0;
+      setTimeout(function () { auswertung.classList.add('is-da'); fertig(); }, ruhig ? 0 : (d ? LINIE : 200));
+    }
+    if (ruhig) { punkte.forEach(function (c, i) { setze(c, ziel[i][0], ziel[i][1]); }); ende(); return; }
+
+    var gestartet = false;
+    function bild(jetzt) {
+      var t = jetzt - t0;
+      if (t < KREISEN) {
+        // Kreisen, das schneller wird: die Antworten werden sortiert
+        var dreh = Math.pow(t / KREISEN, 2) * 260;
+        punkte.forEach(function (c, i) {
+          var p = PLANETEN[i], w = (p[2] + dreh * (i % 2 ? -1 : 1) * (1 + i * 0.08)) * Math.PI / 180;
+          setze(c, 500 + p[0] * Math.cos(w), 500 + p[0] * Math.sin(w));
+        });
+      } else if (t < KREISEN + ZIEHEN) {
+        if (!startPos) startPos = punkte.map(function (c) { return [+c.getAttribute('cx'), +c.getAttribute('cy')]; });
+        var e = ease((t - KREISEN) / ZIEHEN), s = schweben(t);
+        punkte.forEach(function (c, i) {
+          var o = s(i);
+          setze(c, startPos[i][0] + (ziel[i][0] + o[0] * e - startPos[i][0]) * e, startPos[i][1] + (ziel[i][1] + o[1] * e - startPos[i][1]) * e);
+        });
+      } else {
+        if (!gestartet) { gestartet = true; ende(); }
+        if (art !== 'verstreut') { punkte.forEach(function (c, i) { setze(c, ziel[i][0], ziel[i][1]); }); laufend = null; return; }
+        var s2 = schweben(t);
+        punkte.forEach(function (c, i) { var o = s2(i); setze(c, ziel[i][0] + o[0], ziel[i][1] + o[1]); });
+      }
+      laufend = requestAnimationFrame(bild);
+    }
+    laufend = requestAnimationFrame(bild);
+  }
+
+  function senden(score, stufe, zeilen, liste, k) {
     var status = $('mc-sendestatus');
     status.textContent = '';
     if (!kontakt || !kontakt.einwilligung) return;
     var fd = new FormData();
-    fd.append('_subject', 'Markencheck: ' + kontakt.name + ' (' + score + ' von 100)');
+    fd.append('_subject', 'Markencheck: ' + kontakt.name + ' (' + k.titel + ', ' + score + ' von 100)');
     fd.append('_lang', 'de');
     fd.append('name', kontakt.name);
     fd.append('email', kontakt.email);
     fd.append('unternehmen', kontakt.unternehmen);
     fd.append('einwilligung', 'Ja, Kontakt per E-Mail zum Ergebnis gewünscht');
     fd.append('nachricht',
+      'Konstellation: ' + k.titel + '\n' +
       'Markenauftritt Potenzial: ' + score + ' von 100 (' + stufe.titel + ')\n\n' +
       zeilen.map(function (z) { return z[0] + ': ' + z[1]; }).join('\n') + '\n\nAntworten:\n' +
       liste.map(function (f, i) { return (i + 1) + '. ' + f.frage + '\n   ' + f.a[antworten[f.id]].t; }).join('\n'));
@@ -261,6 +401,7 @@
   }
 
   $('mc-neu').addEventListener('click', function () {
+    if (laufend) { cancelAnimationFrame(laufend); laufend = null; }
     antworten = {}; verlauf = []; aktuell = 0;
     zeige(start);
     oben();

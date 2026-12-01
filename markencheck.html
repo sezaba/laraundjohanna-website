@@ -20,7 +20,7 @@
 <link rel="stylesheet" href="css/booking.css">
 <link rel="stylesheet" href="css/instagram.css?v=20261124-flexibel">
 <link rel="stylesheet" href="css/service.css?v=20261118-leistungsseiten">
-<link rel="stylesheet" href="css/markencheck.css?v=1">
+<link rel="stylesheet" href="css/markencheck.css?v=2">
 <script>
 /* Ladeanimation einmal pro Besuch; Ende spätestens nach 6 s, auch wenn etwas hängt */
 (function () {
@@ -93,19 +93,26 @@
 </div>
 
 <div class="mcheck__schritt" id="mc-ergebnis" hidden>
-<p class="eyebrow">Euer Markenauftritt Potenzial</p>
-<div class="mcheck__score"><strong id="mc-score"></strong><span>von 100</span></div>
+<div class="sterne" id="mc-sterne" aria-hidden="true">
+<svg class="sterne__svg" viewBox="0 0 1000 1000"><g class="sterne__bahnen"></g><path class="sterne__linie" d=""></path><g class="sterne__planeten"></g></svg>
+<span class="coin sterne__sonne"><span class="coin__in"><svg class="coin__face coin__face--sonne"><use href="#lj-sonne"></use></svg><svg class="coin__face coin__face--mond"><use href="#lj-mond"></use></svg></span></span>
+</div>
+<div class="mcheck__auswertung" id="mc-auswertung">
+<p class="eyebrow">Dein Ergebnis</p>
 <h2 class="mcheck__frage" id="mc-titel" tabindex="-1"></h2>
 <p class="mcheck__text" id="mc-text"></p>
-<h3 class="mcheck__label">Euer kurzes Briefing</h3>
-<dl class="mcheck__briefing" id="mc-briefing"></dl>
-<details class="mcheck__antworten"><summary>Alle Antworten im Überblick</summary><ol id="mc-antworten"></ol></details>
-<p class="mcheck__hinweis" id="mc-sendestatus" aria-live="polite"></p>
+<p class="mcheck__aufruf" id="mc-aufruf"></p>
 <div class="mcheck__nav mcheck__nav--cta">
 <a data-booking class="btn btn--pink" href="https://cal.com/laraundjohanna/erstgespraech" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Besprich dein Ergebnis mit uns<span class="arr" aria-hidden="true">→</span></a>
 <a class="btn btn--outline" href="/#angebote">Erstmal selbst weiterdenken</a>
 </div>
+<p class="mcheck__hinweis" id="mc-sendestatus" aria-live="polite"></p>
+<div class="mcheck__potenzial"><p class="mcheck__label">Euer Markenauftritt Potenzial: <strong id="mc-score"></strong> von 100</p><p class="mcheck__klein"><b id="mc-stufe"></b> <span id="mc-stufentext"></span></p></div>
+<h3 class="mcheck__label">Dein kurzes Briefing</h3>
+<dl class="mcheck__briefing" id="mc-briefing"></dl>
+<details class="mcheck__antworten"><summary>Alle Antworten im Überblick</summary><ol id="mc-antworten"></ol></details>
 <button class="mcheck__zurueck" type="button" id="mc-neu">Check neu starten</button>
+</div>
 </div>
 
 </div>
@@ -174,7 +181,7 @@
 <script src="js/main.js?v=20261118-drehen"></script>
 <script src="js/booking.js" defer></script>
 <script src="js/instagram.js?v=20261124-flexibel" defer></script>
-<script src="js/markencheck.js?v=1" defer></script>
+<script src="js/markencheck.js?v=2" defer></script>
 <script src="js/klick.js?v=20261117-muenzen" defer></script>
 </body>
 </html>
