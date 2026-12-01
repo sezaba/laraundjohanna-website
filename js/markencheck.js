@@ -249,9 +249,6 @@
     $('mc-titel').textContent = k.titel;
     $('mc-text').textContent = k.text;
     $('mc-aufruf').textContent = k.aufruf;
-    $('mc-score').textContent = score;
-    $('mc-stufe').textContent = stufe.titel + '.';
-    $('mc-stufentext').textContent = stufe.text;
     var dl = $('mc-briefing');
     dl.innerHTML = '';
     zeilen.forEach(function (z) {

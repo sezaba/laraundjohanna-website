@@ -55,7 +55,4 @@
 .mcheck__auswertung .eyebrow{text-align:center}
 .mcheck__auswertung > .mcheck__frage{text-align:center}
 .mcheck__aufruf{margin:20px 0 0;font-size:18px;font-weight:600;line-height:1.5}
-.mcheck__potenzial{margin-top:40px;padding-top:24px;border-top:2px solid var(--hard)}
-.mcheck__potenzial .mcheck__label{margin:0 0 8px}
-.mcheck__klein{margin:0;color:var(--muted);line-height:1.55}
 @media (prefers-reduced-motion:reduce){.mcheck__auswertung{transition:none}}
