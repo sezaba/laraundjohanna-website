@@ -53,23 +53,38 @@
       try { localStorage.setItem('lj-modus', night ? 'nacht' : 'tag'); } catch (e) {}
     }
   };
-  function wechsleModus(ursprung) {
-    var night = !site.classList.contains('theme-nacht');
-    var o = ursprung || mitteVon(modeBtn);
+  // Klicks zählen sofort; nur ein View-Transition-Snapshot darf gleichzeitig aktiv sein.
+  var zielNacht = site.classList.contains('theme-nacht');
+  var aktiverWechsel = null;
+  var letzterUrsprung = null;
+  function zeigeZielModus() {
+    if (aktiverWechsel || zielNacht === site.classList.contains('theme-nacht')) return;
+    var night = zielNacht;
+    var o = letzterUrsprung || mitteVon(modeBtn);
     var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var html = document.documentElement;
     if (document.startViewTransition && !ruhig) {
+      clearTimeout(switchTimer);
+      site.classList.remove('is-switching');
       html.classList.add('vt-wechsel');
-      // Den Ziel-Modus erst beim tatsächlichen Umschalten bestimmen, damit schnelle Doppelklicks sauber zählen
-      var vt = document.startViewTransition(function () { setNight(!site.classList.contains('theme-nacht'), true); });
+      var vt = document.startViewTransition(function () { setNight(night, true); });
+      aktiverWechsel = vt;
+      var kreis = null;
       vt.ready.then(function () {
+        // Ein neuer Klick kann diesen Snapshot bereits übersprungen haben.
+        if (zielNacht !== night) return;
         var r = Math.hypot(Math.max(o.x, window.innerWidth - o.x), Math.max(o.y, window.innerHeight - o.y));
-        html.animate(
+        kreis = html.animate(
           { clipPath: ['circle(0px at ' + o.x + 'px ' + o.y + 'px)', 'circle(' + r + 'px at ' + o.x + 'px ' + o.y + 'px)'] },
           { duration: WECHSEL_MS, easing: 'cubic-bezier(.65,0,.35,1)', pseudoElement: '::view-transition-new(root)' }
         );
       }).catch(function () {});
-      var aufraeumen = function () { html.classList.remove('vt-wechsel'); };
+      var aufraeumen = function () {
+        if (kreis) kreis.cancel();
+        aktiverWechsel = null;
+        html.classList.remove('vt-wechsel');
+        zeigeZielModus();
+      };
       vt.finished.then(aufraeumen, aufraeumen);
       return;
     }
@@ -77,6 +92,12 @@
     clearTimeout(switchTimer);
     switchTimer = setTimeout(function () { site.classList.remove('is-switching'); }, 900);
     setNight(night, true);
+  }
+  function wechsleModus(ursprung) {
+    zielNacht = !zielNacht;
+    letzterUrsprung = ursprung;
+    if (aktiverWechsel) aktiverWechsel.skipTransition();
+    else zeigeZielModus();
   }
   modeBtn.addEventListener('click', function () {
     var o = wechselUrsprung;
