@@ -405,6 +405,9 @@
     oben();
   });
 
+  // Aus der Terminbuchung kommend (Hey Fenster, Assessment starten) geht es direkt mit Frage 1 los, ohne Vorseite
+  if (ausBuchung) { zeige(fragenBox); frageZeigen(); }
+
   // Nur zum Prüfen in der lokalen Vorschau: window.__assessment.typ(antworten)
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
     window.__assessment = { TYPEN: TYPEN, typ: function (a) { antworten = a; return TYPEN[typBestimmen()].name; } };

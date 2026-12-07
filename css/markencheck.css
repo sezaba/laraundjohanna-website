@@ -154,7 +154,7 @@
 .mcheck__start{text-align:center}
 .mcheck__start .mcheck__text{margin:0 auto;max-width:36rem}
 .mcheck__start .mcheck__nav{justify-content:center}
-.mcheck__start .mcheck__buchung{margin:20px auto 0;max-width:36rem;text-align:left}
+#mc-fragen .mcheck__buchung{margin:0 0 22px}
 .teaser{margin:0 calc(50% - 50vw) 44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .teaser__band{display:flex;width:max-content;margin:0;padding:8px 0 14px;list-style:none;animation:teaserLauf 46s linear infinite}
 @keyframes teaserLauf{to{transform:translateX(-50%)}}
