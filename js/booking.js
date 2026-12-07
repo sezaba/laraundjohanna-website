@@ -28,11 +28,11 @@
             <span><img src="/assets/img/schnelltest/02.png" alt="" loading="lazy"></span>
           </div>
           <p class="booking-dialog__eyebrow">Freiwillig · etwa drei Minuten</p>
-          <h3 id="booking-wahl-titel">Hey! Lust vorher einen kurzen Selbsttest zu machen?</h3>
-          <p>Zwölf kurze Fragen zu deinem Unternehmen, deinem Marketing und deinen Wünschen. So bekommen wir einen ersten Eindruck und können uns gut auf das Gespräch vorbereiten. Du kannst den Test auch einfach überspringen.</p>
+          <h3 id="booking-wahl-titel">Hey! Lust vorher ein kurzes Assessment zu machen?</h3>
+          <p>12 Fragen zu dir und deinen Wünschen für eine Zusammenarbeit. So bekommen wir einen ersten Eindruck und können uns gut auf das Gespräch vorbereiten. Du kannst das Assessment auch einfach überspringen.</p>
           <div class="booking-dialog__knoepfe">
-            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/schnelltest?buchung=1">Selbsttest starten</a>
-            <button class="booking-dialog__knopf" type="button" data-booking-weiter>Ohne Selbsttest zur Buchung</button>
+            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/schnelltest?buchung=1">Assessment starten</a>
+            <button class="booking-dialog__knopf" type="button" data-booking-weiter>Ohne Assessment zur Buchung</button>
           </div>
         </section>
       </div>
