@@ -15,7 +15,7 @@ impressum.html      Impressum
 datenschutz.html    Datenschutzerklärung
 css/style.css       Gestaltung inkl. Tag- und Nachtmodus
 css/booking.css     Fenster für die Terminbuchung
-content/service-pages.json  Einleitungen, Abläufe, Seitentitel und Links einzelner Leistungsseiten
+content/service-pages.json  Einleitungen, Abläufe, Übungsbeispiele, Seitentitel und Links einzelner Leistungsseiten
 js/data.js          INHALTE: Angebote, Pakete, Preise, Fragen & Antworten
 js/main.js          Interaktion (Tag/Nacht, Menü, Galerie, Kontaktformular, FAQ)
 css/service.css     Leistungsseiten und verlinkte Angebotskacheln
@@ -161,3 +161,9 @@ Besucherzahlen oder der ursprünglichen Suchmaschine. Es gibt keine zusätzliche
 Cookies, Besucherkennungen, Analytics-Pixel oder laufenden Analyseanfragen.
 Die Insights-Gesamtauswertung von Cal.com ist im aktuellen Konto kostenpflichtig;
 ein Upgrade wurde nicht aktiviert.
+
+## Social Media und Workshop-Beispiele
+
+`/social-media` beschreibt Strategie, Inhalte und laufende Betreuung mit individuellem Angebot. Umfang und Preis werden vor dem Start vereinbart. Die Übungen auf `/ki-schulungen` sind mögliche Workshop-Inhalte, keine Kunden-Cases. Sie stehen als optionaler `examples`-Block in `content/service-pages.json`.
+
+Der Seitengenerator ergänzt außerdem `Organization`-Daten mit dem Namen `laraundjohanna`, Website, E-Mail und den bestehenden Social-Profilen. Suchmaschinen-Sichtbarkeit oder KI-Zitate werden dadurch nicht garantiert. Die vorhandene robots.txt erlaubt Suchcrawler; HTTP-Prüfungen mit Googlebot-, Bingbot- und OAI-SearchBot-Kennung lieferten am 7. Dezember 2026 die Seite mit Status 200. Das ersetzt keine Prüfung von Zugriffen aus den tatsächlichen Crawler-IP-Netzen. Bing Webmaster Tools ist im GSC-Wizard-Konto noch nicht angebunden.

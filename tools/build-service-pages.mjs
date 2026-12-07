@@ -25,7 +25,19 @@ function bookingLinks(html, source) {
   return html.replace(/href="https:\/\/cal\.com\/laraundjohanna\/erstgespraech(?:\?[^"]*)?"/g, `href="${escape(url.href)}"`);
 }
 
-let home = read('index.html');
+let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261207-social-media"');
+const organization = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  '@id': 'https://laraundjohanna.de/#studio',
+  name: 'laraundjohanna',
+  url: 'https://laraundjohanna.de/',
+  description: 'Kreativstudio aus Hamburg für Branding, Websites, Kampagnen, Social Media, App-Design und KI-Schulungen.',
+  email: 'hallo@laraundjohanna.de',
+  sameAs: ['https://www.instagram.com/laraundjohanna/', 'https://www.linkedin.com/company/lara-johanna-gbr/']
+};
+home = home.replace(/<script type="application\/ld\+json" id="studio-data">[\s\S]*?<\/script>\n?/, '');
+home = home.replace('</head>', `<script type="application/ld+json" id="studio-data">${JSON.stringify(organization).replaceAll('<', '\\u003c')}</script>\n</head>`);
 const cards = offers.filter(o => o.key !== 'beratung-und-einstieg').map(o => {
   const linkLabel = servicePages[o.key]?.linkLabel || 'Pakete ansehen';
   const ariaLabel = servicePages[o.key]?.linkLabel || `Pakete ansehen: ${o.name}`;
@@ -66,7 +78,12 @@ const contact = home.match(/<section class="kontakt"[\s\S]*?<\/section>/)[0];
 for (const o of offers) {
   const tab = tabs.find(t => t.key === o.key);
   const content = servicePages[o.key];
-  const title = content?.title || `${o.name} · Lara & Johanna`;
+  const examples = content?.examples ? `<section class="service-details" aria-labelledby="service-examples-title"><div class="wrap">
+<h2 class="h2" id="service-examples-title">${escape(content.examples.heading)}</h2>
+<div class="service-details__steps"><p class="lead">${escape(content.examples.intro)}</p>
+${content.examples.items.map(item => `<div class="service-details__step"><h3>${escape(item.heading)}</h3><p>${escape(item.text)}</p></div>`).join('\n')}</div>
+</div></section>` : '';
+  const title = content?.title || `${o.name} · laraundjohanna`;
   const description = content?.description || o.short;
   const intro = content?.intro || o.intro;
   const details = content ? `<section class="service-details" aria-labelledby="service-details-title"><div class="wrap">
@@ -86,7 +103,7 @@ for (const o of offers) {
 <div class="${gridClass}">${o.packages.map(p => packageCard(o, p)).join('\n')}${one ? `<p class="pop__seite">${escape(o.note)}</p>` : ''}</div>
 <div class="pop__foot">${one ? '' : `<p class="pop__note">${escape(o.note)}</p>`}<span class="pop__foot-r"><a class="pop__qa" href="#fragen">${escape(faqLink)}</a>${o.cta ? `<a class="btn btn--pink" href="#kontakt" data-kontakt="${escape(o.name + ': ' + o.cta.replace(/ anfragen$/, ''))}">${escape(o.cta)}</a>` : ''}</span></div>
 </div></section>
-${details ? details + '\n' : ''}<section class="fragen" id="fragen"><div class="wrap"><div class="fragen__head"><h2 class="h2">Fragen &amp; Antworten</h2></div><div class="qa">${questions(tab)}</div></div></section>
+${details ? details + '\n' : ''}${examples ? examples + '\n' : ''}<section class="fragen" id="fragen"><div class="wrap"><div class="fragen__head"><h2 class="h2">Fragen &amp; Antworten</h2></div><div class="qa">${questions(tab)}</div></div></section>
 ${contact}
 </main>`;
   let page = home.replace(/<main id="inhalt"[\s\S]*?<\/main>/, main);
@@ -100,11 +117,11 @@ ${contact}
   page = page.replace(/href="#(galerie|angebote|ueber-uns)"/g, 'href="/#$1"');
   page = page.replace(/(<a class="wordmark" href=")#top/, '$1/');
   page = page.replace(/<!-- Galerie-Lightbox -->[\s\S]*?<\/dialog>\s*/, '');
-  if (content) page = page.replace('css/service.css?v=20261118-leistungsseiten', 'css/service.css?v=20261207-leistungsseiten');
+  if (content) page = page.replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-social-media');
   page = page.replace(/(<input type="hidden" name="anfrageseite" value=")[^"]*(">)/, `$1/${o.key}$2`);
   page = bookingLinks(page, o.key);
   write(`${o.key}.html`, page);
 }
 const urls = ['', 'impressum', 'datenschutz', ...offers.map(o => o.key)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(path => `  <url><loc>https://laraundjohanna.de/${path}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Generated ${offers.length} service pages, ${tabs.reduce((n,t) => n + t.qa.length, 0)} unchanged FAQ, homepage links and sitemap.`);
+console.log(`Generated ${offers.length} service pages, ${tabs.reduce((n,t) => n + t.qa.length, 0)} FAQ, homepage links and sitemap.`);

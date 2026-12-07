@@ -112,6 +112,49 @@ window.LJ_DATA = {
       "key": "meta-und-kampagnen"
     },
     {
+      "name": "Social Media",
+      "key": "social-media",
+      "short": "Strategie, Inhalte und laufende Betreuung für eure Kanäle",
+      "eyebrow": "So können wir euch unterstützen",
+      "intro": "Ihr wollt Social Media machen, aber im Alltag bleibt es liegen? Wir entwickeln mit euch eine Strategie, planen Inhalte und kümmern uns auf Wunsch um die laufende Betreuung. Gemeinsam schauen wir, was zu euch passt und was ihr selbst übernehmen möchtet.",
+      "note": "Umfang, Aufgabenverteilung und Preis legen wir vor dem Start in einem individuellen Angebot fest. Zusätzliche Produktionen und Werbebudget besprechen und kalkulieren wir separat.",
+      "cta": "Social-Media-Betreuung anfragen",
+      "packages": [
+        {
+          "name": "Erst mal sortieren",
+          "items": [
+            "Eure Kanäle und bisherigen Inhalte anschauen",
+            "Ziele und Zielgruppen gemeinsam klären",
+            "Aufgaben und Zuständigkeiten abstimmen"
+          ]
+        },
+        {
+          "name": "Strategie entwickeln",
+          "items": [
+            "Themen finden, zu denen ihr etwas zu sagen habt",
+            "Passende Kanäle und Formate auswählen",
+            "Tonalität und Gestaltung festlegen"
+          ]
+        },
+        {
+          "name": "Inhalte planen",
+          "items": [
+            "Einen Redaktionsplan aufstellen",
+            "Texte und Gestaltung für vereinbarte Beiträge",
+            "Inhalte mit euch abstimmen und freigeben"
+          ]
+        },
+        {
+          "name": "Dranbleiben",
+          "items": [
+            "Vereinbarte Beiträge einplanen und veröffentlichen",
+            "Eure Kanäle laufend betreuen",
+            "Ergebnisse besprechen und die Planung anpassen"
+          ]
+        }
+      ]
+    },
+    {
       "name": "LinkedIn",
       "short": "Eure Personal Brand auf LinkedIn stärken",
       "eyebrow": "Themen & Ablauf",
@@ -281,7 +324,7 @@ window.LJ_DATA = {
       "qa": [
         {
           "q": "Sind eure Preise wirklich fest?",
-          "a": "Ja. Vor der Buchung legen wir Leistungen, Ergebnis und Preis fest. Wenn wir dafür länger brauchen, bleibt euer Preis gleich. Zusätzliche Wünsche besprechen und kalkulieren wir vor der Umsetzung. Ausnahmen sind unsere KI-Schulungen und LinkedIn: Dort klären wir zuerst gemeinsam mit euch, was ihr braucht, und erstellen danach ein individuelles Angebot."
+          "a": "Ja. Vor der Buchung legen wir Leistungen, Ergebnis und Preis fest. Wenn wir dafür länger brauchen, bleibt euer Preis gleich. Zusätzliche Wünsche besprechen und kalkulieren wir vor der Umsetzung. Ausnahmen sind unsere KI-Schulungen, LinkedIn und Social Media: Dort klären wir zuerst gemeinsam mit euch, was ihr braucht, und erstellen danach ein individuelles Angebot."
         },
         {
           "q": "Können wir Leistungen kombinieren?",
@@ -424,6 +467,48 @@ window.LJ_DATA = {
         {
           "q": "Garantiert ihr eine bestimmte Anzahl an Verkäufen oder Anfragen?",
           "a": "Nein. Wir entwickeln Ziel, Idee und Creatives so, dass eure Kampagne die besten Voraussetzungen hat. Die Ergebnisse hängen aber auch von eurem Angebot, dem Budget, der Ausspielung, eurer Website und der Nachfrage ab."
+        }
+      ]
+    },
+    {
+      "key": "social-media",
+      "name": "Social Media",
+      "qa": [
+        {
+          "q": "Was gehört zur Social-Media-Betreuung?",
+          "a": "Das legen wir gemeinsam fest. Wir können euch bei Strategie, Redaktionsplanung, Texten, Gestaltung und Veröffentlichung unterstützen. Im Angebot steht, welche Kanäle wir betreuen, wie viele Inhalte entstehen und wer welche Aufgaben übernimmt."
+        },
+        {
+          "q": "Welche Kanäle betreut ihr?",
+          "a": "Wir schauen mit euch, wo ihr eure Zielgruppe erreicht und welche Kanäle ihr sinnvoll bespielen könnt. Das können zum Beispiel Instagram oder eure Unternehmensseite auf LinkedIn sein. Bei persönlichen LinkedIn-Profilen bleiben die Beiträge in eurer eigenen Stimme: Dafür gibt es unsere LinkedIn-Beratung für eure Personal Brand. Die Auswahl und den Umfang halten wir vor dem Start fest."
+        },
+        {
+          "q": "Was kostet die Betreuung?",
+          "a": "Das hängt davon ab, welche Kanäle, Inhalte und Aufgaben wir übernehmen. Nach dem Kennenlernen bekommt ihr ein individuelles Angebot mit klarem Umfang und Preis. Zusätzliche Wünsche kalkulieren wir vor der Umsetzung."
+        },
+        {
+          "q": "Können wir auch nur eine Strategie mit euch entwickeln?",
+          "a": "Ja. Wir können mit euch die Grundlage entwickeln, mit der ihr selbst weiterarbeitet: Ziele, Themen, Formate und einen Plan für eure Inhalte. Eine laufende Betreuung ist optional."
+        },
+        {
+          "q": "Können wir eigene Inhalte einbringen?",
+          "a": "Unbedingt. Ihr kennt euer Unternehmen und habt die Geschichten dazu. Wir schauen, was schon da ist, was wir daraus machen können und welche Inhalte noch fehlen. Wer Texte, Bilder und Videos liefert, vereinbaren wir gemeinsam."
+        },
+        {
+          "q": "Wer gibt die Beiträge frei?",
+          "a": "Ihr benennt eine Ansprechperson für Feedback und Freigaben. Gemeinsam legen wir einen Ablauf fest, damit Beiträge rechtzeitig abgestimmt und veröffentlicht werden können."
+        },
+        {
+          "q": "Beantwortet ihr auch Kommentare und Nachrichten?",
+          "a": "Wenn ihr Unterstützung beim Community Management braucht, sprechen wir über Umfang, Zuständigkeiten und Reaktionszeiten. Ob wir diese Aufgabe übernehmen, halten wir ausdrücklich im Angebot fest."
+        },
+        {
+          "q": "Sind Anzeigen und Werbebudget enthalten?",
+          "a": "Bezahlte Kampagnen und Werbebudget gehören nicht automatisch zur laufenden Betreuung. Wenn ihr Anzeigen einsetzen möchtet, besprechen wir das separat. Für Kampagnenkonzept und Creatives gibt es eine eigene Leistung."
+        },
+        {
+          "q": "Könnt ihr uns eine bestimmte Reichweite garantieren?",
+          "a": "Nein. Wir können Inhalte planen, gestalten, veröffentlichen und gemeinsam mit euch auswerten. Wie viele Menschen sie sehen oder darauf reagieren, lässt sich nicht verbindlich versprechen."
         }
       ]
     },

@@ -10,12 +10,17 @@ source = subprocess.check_output(['git', 'show', '1563b70:js/data.js'], cwd=root
 # Authorized SEO-scope correction; all other source content remains verbatim.
 source = source.replace('Laufende Suchmaschinenoptimierung bieten wir nicht an.'.encode(),
                         'Zusätzliche SEO-Leistungen besprechen und kalkulieren wir separat.'.encode())
-assert (root / 'js/data.js').read_bytes() == source, 'The agreed content source changed beyond the authorized SEO correction'
+source = source.replace('unsere KI-Schulungen und LinkedIn'.encode(),
+                        'unsere KI-Schulungen, LinkedIn und Social Media'.encode())
 data = json.loads(subprocess.check_output(['node', '-e', '''
 const fs=require('fs'),vm=require('vm'),c={window:{}};
 vm.runInNewContext(fs.readFileSync('js/data.js','utf8'),c);
 console.log(JSON.stringify(c.window.LJ_DATA));
 '''], cwd=root))
+baseline = json.loads(source.decode().split('window.LJ_DATA = ', 1)[1].strip().removesuffix(';'))
+for group in ['offers', 'tabs']:
+    assert [item for item in data[group] if item['key'] != 'social-media'] == baseline[group], \
+        f'Existing {group} changed beyond the authorized SEO and pricing clarifications'
 
 class Content(HTMLParser):
     def __init__(self):
@@ -93,4 +98,4 @@ for offer in data['offers']:
 home_parser = Content()
 home_parser.feed(home)
 assert home_parser.faq == [[q['q'], q['a']] for t in data['tabs'] for q in t['qa']]
-print('All 60 homepage FAQ verbatim; existing homepage sections and contact form unchanged.')
+print(f"All {sum(len(t['qa']) for t in data['tabs'])} homepage FAQ match the content source; existing homepage sections and contact form unchanged.")
