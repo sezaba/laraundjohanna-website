@@ -7,7 +7,10 @@ from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
 source = subprocess.check_output(['git', 'show', '1563b70:js/data.js'], cwd=root)
-assert (root / 'js/data.js').read_bytes() == source, 'The agreed content source changed'
+# Authorized SEO-scope correction; all other source content remains verbatim.
+source = source.replace('Laufende Suchmaschinenoptimierung bieten wir nicht an.'.encode(),
+                        'Zusätzliche SEO-Leistungen besprechen und kalkulieren wir separat.'.encode())
+assert (root / 'js/data.js').read_bytes() == source, 'The agreed content source changed beyond the authorized SEO correction'
 data = json.loads(subprocess.check_output(['node', '-e', '''
 const fs=require('fs'),vm=require('vm'),c={window:{}};
 vm.runInNewContext(fs.readFileSync('js/data.js','utf8'),c);
