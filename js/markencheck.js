@@ -112,7 +112,8 @@
     $('mc-mitschicken').firstChild.textContent = 'Zurück zur Buchung, Ergebnis mitschicken';
   }
 
-  function zeige(el) { [start, fragenBox, ergebnisBox].forEach(function (s) { s.hidden = s !== el; }); }
+  // Das Persona Karussell oben gehört nur zum Einstieg
+  function zeige(el) { [start, fragenBox, ergebnisBox].forEach(function (s) { s.hidden = s !== el; }); document.getElementById('mc-teaser').hidden = el !== start; }
   function oben() { $('mcheck').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   $('mc-los').addEventListener('click', function () {

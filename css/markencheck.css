@@ -155,15 +155,14 @@
 .mcheck__start .mcheck__text{margin:0 auto;max-width:36rem}
 .mcheck__start .mcheck__nav{justify-content:center}
 .mcheck__start .mcheck__buchung{margin:20px auto 0;max-width:36rem;text-align:left}
-.teaser{margin:-8px -44px 34px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.teaser{margin:0 calc(50% - 50vw) 44px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .teaser__band{display:flex;width:max-content;margin:0;padding:8px 0 14px;list-style:none;animation:teaserLauf 46s linear infinite}
 @keyframes teaserLauf{to{transform:translateX(-50%)}}
-.teaser__karte{flex:none;width:168px;margin-right:22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.teaser__karte{flex:none;width:190px;margin-right:26px;display:flex;flex-direction:column;align-items:center;gap:12px}
 .teaser__bild{position:relative;display:block;width:100%;aspect-ratio:5/6;padding:14px;background:#F3F3F4;border:2px solid var(--hard);border-radius:18px;box-shadow:4px 4px 0 var(--hard)}
 .teaser__bild img{position:absolute;top:8%;bottom:8%;left:50%;height:84%;width:auto;max-width:none;translate:-50% 0}
-.teaser__name{font:400 22px/1.1 "UnifrakturMaguntia","Old English Text MT",serif;color:var(--accent)}
+.teaser__name{white-space:nowrap;font:400 22px/1.1 "UnifrakturMaguntia","Old English Text MT",serif;color:var(--accent)}
 @media (max-width:700px){
-  .teaser{margin:-4px -20px 26px}
   .teaser__karte{width:132px;margin-right:16px}
   .teaser__bild{padding:10px;border-radius:14px;box-shadow:3px 3px 0 var(--hard)}
   .teaser__name{font-size:19px}
@@ -172,3 +171,9 @@
   .teaser{overflow-x:auto;scrollbar-width:none}
   .teaser__band{animation:none}
 }
+/* Karussell als Kopf der Seite, randlos über die ganze Breite; Karte darunter mittig */
+.mcheck{overflow-x:clip}
+.mcheck .mcheck__karte{margin:0 auto}
+.teaser[hidden]{display:none}
+.mcheck h1.mcheck__titel{font:400 clamp(36px,5vw,58px)/1.02 var(--f-display);margin:0 0 20px}
+@media (max-width:700px){ .teaser{margin-bottom:30px} }
