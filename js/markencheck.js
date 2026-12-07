@@ -209,9 +209,31 @@
     var weg = anzahlUebersprungen();
     var notiz = 'Assessment: ' + TYPEN[typ].name + (weg ? ' (' + weg + ' von ' + FRAGEN.length + ' Fragen übersprungen)' : '') + '\n\n' +
       FRAGEN.map(function (f, n) { return f.kurz + ': ' + antwortText(n); }).join('\n');
+    url.searchParams.delete('notes');
+    linkOhne = url.href;
     url.searchParams.set('notes', notiz);
-    link.href = url.href;
+    linkMit = url.href;
+    $('mc-einwilligung').checked = false;
+    einwilligungPruefen();
   }
+
+  /* Ohne Häkchen keine Übermittlung: der Link trägt die Notiz erst, wenn die Person zustimmt,
+     und ein Klick ohne Häkchen öffnet keine Buchung. */
+  var linkOhne = '', linkMit = '';
+  function einwilligungPruefen() {
+    var ok = $('mc-einwilligung').checked, link = $('mc-mitschicken');
+    link.href = ok ? linkMit : linkOhne;
+    link.setAttribute('aria-disabled', ok ? 'false' : 'true');
+    link.classList.toggle('is-gesperrt', !ok);
+    if (ok) $('mc-einwilligung-hinweis').hidden = true;
+  }
+  $('mc-einwilligung').addEventListener('change', einwilligungPruefen);
+  $('mc-mitschicken').addEventListener('click', function (e) {
+    if ($('mc-einwilligung').checked) return;
+    e.preventDefault();
+    $('mc-einwilligung-hinweis').hidden = false;
+    $('mc-einwilligung').focus();
+  });
 
   // PDF: der Browser speichert die Druckansicht als PDF. Gedruckt wird immer die eigene Persona.
   function druckVorbereiten(typ) {

@@ -140,6 +140,12 @@
 /* Nach dem Überblick: Ergebnistext und Buttons ganz unten */
 .mcheck__abschluss{margin-top:48px;padding-top:32px;border-top:2px solid var(--hard);text-align:center}
 .mcheck__auswertung .mcheck__label{text-align:left}
+/* Einwilligung vor dem Mitschicken */
+.mcheck__einwilligung{display:flex;gap:12px;align-items:flex-start;max-width:560px;margin:22px auto 0;text-align:left;font-size:14px;line-height:1.5;color:var(--ink);cursor:pointer}
+.mcheck__einwilligung input{flex:none;width:20px;height:20px;margin:1px 0 0;accent-color:var(--accent);cursor:pointer}
+.mcheck__einwilligung a{color:inherit;text-decoration:underline}
+.mcheck__einwilligung-hinweis{margin:10px auto 0;max-width:560px;font-size:13px;color:var(--accent);text-align:left}
+#mc-mitschicken.is-gesperrt{opacity:.45;cursor:not-allowed}
 #mc-neu{display:block;margin:18px auto 0}
 /* Überleitung vom Assessment zum Kontaktabschnitt */
 .mcheck__unddann{margin:clamp(64px,8vw,96px) 0 0;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
