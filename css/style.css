@@ -122,7 +122,7 @@ section,.footer{transition:background-color .7s ease}
 .hero h1 .l1{font-family:var(--f-display);line-height:1;font-size:min(104px,calc(100cqw / 8.1));white-space:nowrap}
 .hero h1 .l2{font-family:var(--f-serif);font-style:italic;line-height:1.05;font-size:min(72px,calc(100cqw / 6.7));white-space:nowrap}
 .hero .lead{max-width:34rem;font-size:19px}
-.hero__ctas{display:flex;flex-wrap:wrap;gap:16px}
+.hero__ctas{display:flex;flex-wrap:wrap;gap:14px 10px}
 .hero__orbit{flex:1 1 420px;min-width:0;max-width:580px;margin:0 auto}
 @media (max-width:900px){
   .topbar{position:relative;z-index:60;background:var(--page)}

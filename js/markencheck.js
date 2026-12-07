@@ -405,8 +405,8 @@
     oben();
   });
 
-  // Nur zum Prüfen in der lokalen Vorschau: window.__schnelltest.typ(antworten)
+  // Nur zum Prüfen in der lokalen Vorschau: window.__assessment.typ(antworten)
   if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
-    window.__schnelltest = { TYPEN: TYPEN, typ: function (a) { antworten = a; return TYPEN[typBestimmen()].name; } };
+    window.__assessment = { TYPEN: TYPEN, typ: function (a) { antworten = a; return TYPEN[typBestimmen()].name; } };
   }
 })();

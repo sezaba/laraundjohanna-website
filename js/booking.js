@@ -31,7 +31,7 @@
           <h3 id="booking-wahl-titel">Hey! Lust vorher ein kurzes Assessment zu machen?</h3>
           <p>12 Fragen zu dir und deinen Wünschen für eine Zusammenarbeit. So bekommen wir einen ersten Eindruck und können uns gut auf das Gespräch vorbereiten. Du kannst das Assessment auch einfach überspringen.</p>
           <div class="booking-dialog__knoepfe">
-            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/schnelltest?buchung=1">Assessment starten</a>
+            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/assessment?buchung=1">Assessment starten</a>
             <button class="booking-dialog__knopf" type="button" data-booking-weiter>Ohne Assessment zur Buchung</button>
           </div>
         </section>
@@ -113,7 +113,7 @@
     document.documentElement.style.overflow = 'hidden';
     // Optional zuerst das Self-Assessment anbieten. Nicht, wenn ein Ergebnis schon mitgeschickt wird
     // oder man gerade auf der Testseite ist.
-    const offerAssessment = !sourceUrl.searchParams.has('notes') && !location.pathname.startsWith('/schnelltest');
+    const offerAssessment = !sourceUrl.searchParams.has('notes') && !location.pathname.startsWith('/assessment');
     dialog.showModal();
     if (offerAssessment) {
       pendingUrl = sourceUrl;
