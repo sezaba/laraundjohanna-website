@@ -190,7 +190,7 @@
       [dl, druckDl].forEach(function (ziel) {
         var d = document.createElement('div');
         var dt = document.createElement('dt'); dt.textContent = f.kurz;
-        var dd = document.createElement('dd'); dd.textContent = antwortText(n);
+        var dd = document.createElement('dd'); dd.textContent = antworten[n] === UEBERSPRUNGEN ? '—' : antwortText(n);
         d.appendChild(dt); d.appendChild(dd); ziel.appendChild(d);
       });
     });
