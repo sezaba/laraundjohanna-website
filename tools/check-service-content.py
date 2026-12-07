@@ -19,7 +19,8 @@ console.log(JSON.stringify(c.window.LJ_DATA));
 '''], cwd=root))
 baseline = json.loads(source.decode().split('window.LJ_DATA = ', 1)[1].strip().removesuffix(';'))
 for group in ['offers', 'tabs']:
-    assert [item for item in data[group] if item['key'] != 'social-media'] == baseline[group], \
+    assert [{k: v for k, v in item.items() if k not in ['groupedUnder', 'navigationName', 'navigationShort']}
+            for item in data[group] if item['key'] != 'social-media'] == baseline[group], \
         f'Existing {group} changed beyond the authorized SEO and pricing clarifications'
 
 class Content(HTMLParser):
@@ -67,8 +68,17 @@ assert re.search(dialog, old_home)[0] == current_dialog, 'Contact form changed b
 service_pages = json.loads((root / 'content/service-pages.json').read_text())
 for offer in data['offers']:
     parser = Content()
-    html = (root / (offer['key'] + '.html')).read_text()
+    page_key = offer.get('groupedUnder', offer['key'])
+    html = (root / (page_key + '.html')).read_text()
     parser.feed(html)
+    section = next((part for part in service_pages.get(page_key, {}).get('sections', [])
+                    if part['key'] == offer['key']), None)
+    package_parser = parser
+    faq_parser = parser
+    if section:
+        package_parser, faq_parser = Content(), Content()
+        package_parser.feed(re.search(rf'<section class="service service--part" id="{section["id"]}"[\s\S]*?</section>', html)[0])
+        faq_parser.feed(re.search(rf'<div class="service-faq-group" id="fragen-{section["id"]}">[\s\S]*?(?=<div class="service-faq-group"|<nav class="service-details__links")', html)[0])
     expected = []
     for package in offer['packages']:
         fields = []
@@ -81,21 +91,36 @@ for offer in data['offers']:
         if package.get('price'):
             fields.append(package.get('button', 'Paket anfragen'))
         expected.append(fields)
-    assert parser.packages == expected, f"Package copy differs: {offer['key']}"
+    assert package_parser.packages == expected, f"Package copy differs: {offer['key']}"
     tab = next(t for t in data['tabs'] if t['key'] == offer['key'])
-    assert parser.faq == [[q['q'], q['a']] for q in tab['qa']], f"FAQ copy differs: {offer['key']}"
+    assert faq_parser.faq == [[q['q'], q['a']] for q in tab['qa']], f"FAQ copy differs: {offer['key']}"
     for key in ['name', 'short', 'intro', 'note', 'cta']:
         if offer.get(key):
+            if section and key == 'short':
+                continue  # The shared page uses one combined summary.
             page_field = {'name': 'heading', 'intro': 'intro'}.get(key)
             expected_copy = service_pages.get(offer['key'], {}).get(page_field, offer[key]) if page_field else offer[key]
             assert expected_copy in parser.texts, f"Missing copy: {offer['key']}, {key}"
     assert html.count('<h1>') == 1
-    assert f'<link rel="canonical" href="https://laraundjohanna.de/{offer["key"]}">' in html
+    assert f'<link rel="canonical" href="https://laraundjohanna.de/{page_key}">' in html
     assert 'id="pop"' not in html
-    assert f'href="/{offer["key"]}"' in home
+    assert f'href="/{page_key}"' in home
     print(f"{offer['key']}: {len(expected)} packages and {len(tab['qa'])} FAQ copied verbatim")
 
 home_parser = Content()
 home_parser.feed(home)
-assert home_parser.faq == [[q['q'], q['a']] for t in data['tabs'] for q in t['qa']]
+visible_tabs = [t for t in data['tabs'] if not any(o['key'] == t['key'] and o.get('groupedUnder') for o in data['offers'])]
+expected_home_faq = []
+for tab in visible_tabs:
+    expected_home_faq.extend([[q['q'], q['a']] for q in tab['qa']])
+    for child in data['offers']:
+        if child.get('groupedUnder') == tab['key']:
+            child_tab = next(t for t in data['tabs'] if t['key'] == child['key'])
+            expected_home_faq.extend([[q['q'], q['a']] for q in child_tab['qa']])
+assert home_parser.faq == expected_home_faq
+assert 'data-offer="meta-und-kampagnen"' not in home
+assert 'id="qa-meta-und-kampagnen"' not in home
+assert not (root / 'meta-und-kampagnen.html').exists()
+assert '/meta-und-kampagnen /social-media#kampagnen 301' in (root / '_redirects').read_text()
+assert '/meta-und-kampagnen' not in (root / 'sitemap.xml').read_text()
 print(f"All {sum(len(t['qa']) for t in data['tabs'])} homepage FAQ match the content source; existing homepage sections and contact form unchanged.")

@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, writeFileSync, rmSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { dirname, resolve } from 'node:path';
 import vm from 'node:vm';
@@ -9,12 +9,18 @@ const write = (path, text) => writeFileSync(resolve(root, path), text);
 const context = { window: {} };
 vm.runInNewContext(read('js/data.js'), context);
 const { offers, tabs } = context.window.LJ_DATA;
+const serviceOffers = offers.filter(o => !o.groupedUnder);
+const serviceTabs = tabs.filter(t => !offers.some(o => o.key === t.key && o.groupedUnder)).map(t => {
+  const offer = offers.find(o => o.key === t.key);
+  const children = offers.filter(o => o.groupedUnder === t.key);
+  return { ...t, name: offer?.navigationName || t.name, qa: [...t.qa, ...children.flatMap(o => tabs.find(tab => tab.key === o.key).qa)] };
+});
 const servicePages = JSON.parse(read('content/service-pages.json'));
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const plus = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>';
 const questions = tab => tab.qa.map(q => `<details><summary>${escape(q.q)}${plus}</summary><p>${escape(q.a)}</p></details>`).join('\n');
-const footerLinks = offers.map(o => `<li><a href="/${o.key}">${escape(o.name)}</a></li>`).join('');
+const footerLinks = serviceOffers.map(o => `<li><a href="/${o.key}">${escape(o.navigationName || o.name)}</a></li>`).join('');
 
 function bookingLinks(html, source) {
   const url = new URL('https://cal.com/laraundjohanna/erstgespraech');
@@ -25,7 +31,9 @@ function bookingLinks(html, source) {
   return html.replace(/href="https:\/\/cal\.com\/laraundjohanna\/erstgespraech(?:\?[^"]*)?"/g, `href="${escape(url.href)}"`);
 }
 
-let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261207-social-media"');
+let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261207-kampagnen-gruppe"')
+  .replace(/js\/main\.js(?:\?[^"\s]*)?"/g, 'js/main.js?v=20261207-kampagnen-gruppe"')
+  .replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-kampagnen-gruppe');
 const organization = {
   '@context': 'https://schema.org',
   '@type': 'Organization',
@@ -38,17 +46,17 @@ const organization = {
 };
 home = home.replace(/<script type="application\/ld\+json" id="studio-data">[\s\S]*?<\/script>\n?/, '');
 home = home.replace('</head>', `<script type="application/ld+json" id="studio-data">${JSON.stringify(organization).replaceAll('<', '\\u003c')}</script>\n</head>`);
-const cards = offers.filter(o => o.key !== 'beratung-und-einstieg').map(o => {
+const cards = serviceOffers.filter(o => o.key !== 'beratung-und-einstieg').map(o => {
   const linkLabel = servicePages[o.key]?.linkLabel || 'Pakete ansehen';
   const ariaLabel = servicePages[o.key]?.linkLabel || `Pakete ansehen: ${o.name}`;
-  return `<article class="kachel" data-offer="${o.key}"><h3 class="kachel__name">${escape(o.name)}</h3><p class="kachel__short">${escape(o.short)}</p><a class="kachel__more" href="/${o.key}" aria-label="${escape(ariaLabel)}">${escape(linkLabel)}${arrow}</a></article>`;
+  return `<article class="kachel" data-offer="${o.key}"><h3 class="kachel__name">${escape(o.navigationName || o.name)}</h3><p class="kachel__short">${escape(o.navigationShort || o.short)}</p><a class="kachel__more" href="/${o.key}" aria-label="${escape(ariaLabel)}">${escape(linkLabel)}${arrow}</a></article>`;
 }).join('\n');
 const cardBlock = `<!-- offers:start -->\n${cards}\n<!-- offers:end -->`;
 if (home.includes('<!-- offers:start -->')) home = home.replace(/<!-- offers:start -->[\s\S]*?<!-- offers:end -->/, cardBlock);
 else home = home.replace('<!-- Die Angebots-Kacheln werden aus js/data.js erzeugt -->', cardBlock);
 home = home.replace(/<button class="kachel__more" type="button" id="gespraech-more">([\s\S]*?)<\/button>/, '<a class="kachel__more" id="gespraech-more" href="/beratung-und-einstieg">$1</a>');
 home = home.replace(/<ul id="footer-leistungen">[\s\S]*?<\/ul>/, `<ul id="footer-leistungen">${footerLinks}</ul>`);
-const panels = tabs.map(t => `<div class="qa-panel" id="qa-${t.key}" role="tabpanel" aria-label="${escape(t.name)}">${questions(t)}</div>`).join('\n');
+const panels = serviceTabs.map(t => `<div class="qa-panel" id="qa-${t.key}" role="tabpanel" aria-label="${escape(t.name)}">${questions(t)}</div>`).join('\n');
 const faqBlock = `<!-- faq:start -->\n${panels}\n<!-- faq:end -->`;
 if (home.includes('<!-- faq:start -->')) home = home.replace(/<!-- faq:start -->[\s\S]*?<!-- faq:end -->/, faqBlock);
 else home = home.replace('<div class="qa" role="tabpanel" id="qa" aria-live="polite"></div>', `<div class="qa" id="qa">${faqBlock}</div>`);
@@ -75,7 +83,32 @@ function packageCard(o, p) {
 }
 
 const contact = home.match(/<section class="kontakt"[\s\S]*?<\/section>/)[0];
-for (const o of offers) {
+function combinedMain(o, content) {
+  const sections = content.sections.map(part => {
+    const offer = offers.find(item => item.key === part.key);
+    const page = servicePages[part.key];
+    const tab = tabs.find(item => item.key === part.key);
+    const one = offer.packages.length === 1;
+    const gridClass = `pop__grid${offer.packages.every(p => !p.price) ? ' pop__grid--themen' : ''}${one ? ' pop__grid--einzeln' : ''}`;
+    return `<section class="service service--part" id="${escape(part.id)}" aria-labelledby="${escape(part.id)}-title"><div class="wrap">
+<header class="service__head"><h2 class="h2" id="${escape(part.id)}-title">${escape(part.heading)}</h2><p class="pop__intro">${escape(part.intro)}</p></header>
+<div class="${gridClass}">${offer.packages.map(p => packageCard(offer, p)).join('\n')}${one ? `<p class="pop__seite">${escape(offer.note)}</p>` : ''}</div>
+<div class="pop__foot">${one ? '' : `<p class="pop__note">${escape(offer.note)}</p>`}<span class="pop__foot-r"><a class="pop__qa" href="#fragen-${escape(part.id)}">${tab.qa.length} Fragen &amp; Antworten →</a>${offer.cta ? `<a class="btn btn--pink" href="#kontakt" data-kontakt="${escape(offer.name + ': ' + offer.cta.replace(/ anfragen$/, ''))}">${escape(offer.cta)}</a>` : ''}</span></div>
+</div></section>
+<section class="service-details" aria-labelledby="ablauf-${escape(part.id)}"><div class="wrap"><h2 class="h2" id="ablauf-${escape(part.id)}">${escape(page.sectionHeading)}</h2>
+<div class="service-details__steps">${page.steps.map(step => `<div class="service-details__step"><h3>${escape(step.heading)}</h3><p>${escape(step.text)}</p></div>`).join('\n')}</div>
+</div></section>`;
+  }).join('\n');
+  const faqGroups = content.sections.map(part => `<div class="service-faq-group" id="fragen-${escape(part.id)}"><h3>${escape(part.faqHeading)}</h3><div class="qa">${questions(tabs.find(tab => tab.key === part.key))}</div></div>`).join('\n');
+  return `<main id="inhalt" tabindex="-1"><section class="service service--combined"><div class="wrap">
+<a class="service__back" href="/#angebote">← Zurück</a><header class="service__head"><h1>${escape(content.heading)}</h1><p class="lead">${escape(o.navigationShort)}</p><p class="pop__intro">${escape(content.intro)}</p>
+<nav class="service-details__links" aria-label="Leistungen auf dieser Seite">${content.sections.map(part => `<a href="#${escape(part.id)}">${escape(part.heading)}</a>`).join('\n')}</nav></header></div></section>
+${sections}
+<section class="fragen" id="fragen"><div class="wrap"><div class="fragen__head"><h2 class="h2">Fragen &amp; Antworten</h2></div>${faqGroups}
+<nav class="service-details__links" aria-label="Passend dazu">${content.related.map(link => `<a href="${escape(link.href)}">${escape(link.label)}</a>`).join('\n')}</nav></div></section>
+${contact}</main>`;
+}
+for (const o of serviceOffers) {
   const tab = tabs.find(t => t.key === o.key);
   const content = servicePages[o.key];
   const examples = content?.examples ? `<section class="service-details" aria-labelledby="service-examples-title"><div class="wrap">
@@ -95,7 +128,7 @@ ${content.examples.items.map(item => `<div class="service-details__step"><h3>${e
   const one = o.packages.length === 1;
   const faqLink = `${tab.qa.length} Fragen & Antworten zu ${o.name} →`;
   const gridClass = `pop__grid${o.packages.every(p => !p.price) ? ' pop__grid--themen' : ''}${one ? ' pop__grid--einzeln' : ''}`;
-  const main = `<main id="inhalt" tabindex="-1">
+  let main = `<main id="inhalt" tabindex="-1">
 <section class="service"><div class="wrap">
 <a class="service__back" href="/#angebote">← Zurück</a>
 <header class="service__head"><h1>${escape(content?.heading || o.name)}</h1><p class="lead">${escape(o.short)}</p>${intro ? `<p class="pop__intro">${escape(intro)}</p>` : ''}</header>
@@ -106,6 +139,7 @@ ${content.examples.items.map(item => `<div class="service-details__step"><h3>${e
 ${details ? details + '\n' : ''}${examples ? examples + '\n' : ''}<section class="fragen" id="fragen"><div class="wrap"><div class="fragen__head"><h2 class="h2">Fragen &amp; Antworten</h2></div><div class="qa">${questions(tab)}</div></div></section>
 ${contact}
 </main>`;
+  if (content?.sections) main = combinedMain(o, content);
   let page = home.replace(/<main id="inhalt"[\s\S]*?<\/main>/, main);
   page = page.replace('<body>', `<body data-service="${o.key}">`);
   page = page.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`);
@@ -117,11 +151,12 @@ ${contact}
   page = page.replace(/href="#(galerie|angebote|ueber-uns)"/g, 'href="/#$1"');
   page = page.replace(/(<a class="wordmark" href=")#top/, '$1/');
   page = page.replace(/<!-- Galerie-Lightbox -->[\s\S]*?<\/dialog>\s*/, '');
-  if (content) page = page.replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-social-media');
+  if (content) page = page.replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-kampagnen-gruppe');
   page = page.replace(/(<input type="hidden" name="anfrageseite" value=")[^"]*(">)/, `$1/${o.key}$2`);
   page = bookingLinks(page, o.key);
   write(`${o.key}.html`, page);
 }
-const urls = ['', 'impressum', 'datenschutz', ...offers.map(o => o.key)];
+for (const o of offers.filter(item => item.groupedUnder)) rmSync(resolve(root, `${o.key}.html`), { force: true });
+const urls = ['', 'impressum', 'datenschutz', ...serviceOffers.map(o => o.key)];
 write('sitemap.xml', `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map(path => `  <url><loc>https://laraundjohanna.de/${path}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log(`Generated ${offers.length} service pages, ${tabs.reduce((n,t) => n + t.qa.length, 0)} FAQ, homepage links and sitemap.`);
+console.log(`Generated ${serviceOffers.length} service pages, ${tabs.reduce((n,t) => n + t.qa.length, 0)} FAQ, homepage links and sitemap.`);

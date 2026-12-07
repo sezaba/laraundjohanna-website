@@ -167,3 +167,9 @@ ein Upgrade wurde nicht aktiviert.
 `/social-media` beschreibt Strategie, Inhalte und laufende Betreuung mit individuellem Angebot. Umfang und Preis werden vor dem Start vereinbart. Die Übungen auf `/ki-schulungen` sind mögliche Workshop-Inhalte, keine Kunden-Cases. Sie stehen als optionaler `examples`-Block in `content/service-pages.json`.
 
 Der Seitengenerator ergänzt außerdem `Organization`-Daten mit dem Namen `laraundjohanna`, Website, E-Mail und den bestehenden Social-Profilen. Suchmaschinen-Sichtbarkeit oder KI-Zitate werden dadurch nicht garantiert. Die vorhandene robots.txt erlaubt Suchcrawler; HTTP-Prüfungen mit Googlebot-, Bingbot- und OAI-SearchBot-Kennung lieferten am 7. Dezember 2026 die Seite mit Status 200. Das ersetzt keine Prüfung von Zugriffen aus den tatsächlichen Crawler-IP-Netzen. Bing Webmaster Tools ist im GSC-Wizard-Konto noch nicht angebunden.
+
+## Gemeinsamer Leistungspunkt Social Media & Kampagnen
+
+`/social-media` bündelt zwei eigenständige Leistungen: Strategie und laufende Betreuung sowie Kampagnenkonzept und Creatives. Die Preise und Leistungsumfänge bleiben getrennt. Das Feld `groupedUnder` in `js/data.js` ordnet das Kampagnenangebot dem gemeinsamen Navigationspunkt zu; `navigationName` und `navigationShort` benennen diesen Punkt. Die `sections` in `content/service-pages.json` definieren die Abschnitte der gemeinsamen Seite.
+
+Der Generator und `js/main.js` verwenden dieselbe Gruppierung für Startseitenkacheln, Footer, FAQ-Tabs und allgemeine Anfragen. Alle bisherigen Fragen und Pakete bleiben in der Inhaltsquelle erhalten. `_redirects` leitet die bisherige Kampagnenseite dauerhaft auf `/social-media#kampagnen` weiter; die Sitemap enthält nur die gemeinsame Seite. Cloudflare setzt die Weiterleitung beim Deployment um.

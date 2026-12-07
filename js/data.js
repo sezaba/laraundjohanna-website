@@ -109,7 +109,8 @@ window.LJ_DATA = {
           ]
         }
       ],
-      "key": "meta-und-kampagnen"
+      "key": "meta-und-kampagnen",
+      "groupedUnder": "social-media"
     },
     {
       "name": "Social Media",
@@ -152,7 +153,9 @@ window.LJ_DATA = {
             "Ergebnisse besprechen und die Planung anpassen"
           ]
         }
-      ]
+      ],
+      "navigationName": "Social Media & Kampagnen",
+      "navigationShort": "Strategie, laufende Betreuung und Kampagnen-Creatives"
     },
     {
       "name": "LinkedIn",
