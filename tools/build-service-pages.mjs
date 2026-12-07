@@ -9,6 +9,7 @@ const write = (path, text) => writeFileSync(resolve(root, path), text);
 const context = { window: {} };
 vm.runInNewContext(read('js/data.js'), context);
 const { offers, tabs } = context.window.LJ_DATA;
+const servicePages = JSON.parse(read('content/service-pages.json'));
 const escape = value => String(value).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
 const arrow = '<svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4l5 5-5 5" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"></path></svg>';
 const plus = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><path d="M11 3v16M3 11h16" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"></path></svg>';
@@ -16,7 +17,11 @@ const questions = tab => tab.qa.map(q => `<details><summary>${escape(q.q)}${plus
 const footerLinks = offers.map(o => `<li><a href="/${o.key}">${escape(o.name)}</a></li>`).join('');
 
 let home = read('index.html');
-const cards = offers.filter(o => o.key !== 'beratung-und-einstieg').map(o => `<article class="kachel" data-offer="${o.key}"><h3 class="kachel__name">${escape(o.name)}</h3><p class="kachel__short">${escape(o.short)}</p><a class="kachel__more" href="/${o.key}" aria-label="Pakete ansehen: ${escape(o.name)}">Pakete ansehen${arrow}</a></article>`).join('\n');
+const cards = offers.filter(o => o.key !== 'beratung-und-einstieg').map(o => {
+  const linkLabel = servicePages[o.key]?.linkLabel || 'Pakete ansehen';
+  const ariaLabel = servicePages[o.key]?.linkLabel || `Pakete ansehen: ${o.name}`;
+  return `<article class="kachel" data-offer="${o.key}"><h3 class="kachel__name">${escape(o.name)}</h3><p class="kachel__short">${escape(o.short)}</p><a class="kachel__more" href="/${o.key}" aria-label="${escape(ariaLabel)}">${escape(linkLabel)}${arrow}</a></article>`;
+}).join('\n');
 const cardBlock = `<!-- offers:start -->\n${cards}\n<!-- offers:end -->`;
 if (home.includes('<!-- offers:start -->')) home = home.replace(/<!-- offers:start -->[\s\S]*?<!-- offers:end -->/, cardBlock);
 else home = home.replace('<!-- Die Angebots-Kacheln werden aus js/data.js erzeugt -->', cardBlock);
@@ -50,6 +55,15 @@ function packageCard(o, p) {
 const contact = home.match(/<section class="kontakt"[\s\S]*?<\/section>/)[0];
 for (const o of offers) {
   const tab = tabs.find(t => t.key === o.key);
+  const content = servicePages[o.key];
+  const title = content?.title || `${o.name} · Lara & Johanna`;
+  const description = content?.description || o.short;
+  const intro = content?.intro || o.intro;
+  const details = content ? `<section class="service-details" aria-labelledby="service-details-title"><div class="wrap">
+<h2 class="h2" id="service-details-title">${escape(content.sectionHeading)}</h2>
+<div class="service-details__steps">${content.steps.map(step => `<div class="service-details__step"><h3>${escape(step.heading)}</h3><p>${escape(step.text)}</p></div>`).join('\n')}</div>
+<nav class="service-details__links" aria-label="Passend dazu">${content.related.map(link => `<a href="${escape(link.href)}">${escape(link.label)}</a>`).join('\n')}</nav>
+</div></section>` : '';
   const label = o.eyebrow || 'Pakete & Festpreise';
   const one = o.packages.length === 1;
   const faqLink = `${tab.qa.length} Fragen & Antworten zu ${o.name} →`;
@@ -57,25 +71,26 @@ for (const o of offers) {
   const main = `<main id="inhalt" tabindex="-1">
 <section class="service"><div class="wrap">
 <a class="service__back" href="/#angebote">← Zurück</a>
-<header class="service__head"><h1>${escape(o.name)}</h1><p class="lead">${escape(o.short)}</p>${o.intro ? `<p class="pop__intro">${escape(o.intro)}</p>` : ''}</header>
+<header class="service__head"><h1>${escape(content?.heading || o.name)}</h1><p class="lead">${escape(o.short)}</p>${intro ? `<p class="pop__intro">${escape(intro)}</p>` : ''}</header>
 <h2 class="service__label">${escape(label)}</h2>
 <div class="${gridClass}">${o.packages.map(p => packageCard(o, p)).join('\n')}${one ? `<p class="pop__seite">${escape(o.note)}</p>` : ''}</div>
 <div class="pop__foot">${one ? '' : `<p class="pop__note">${escape(o.note)}</p>`}<span class="pop__foot-r"><a class="pop__qa" href="#fragen">${escape(faqLink)}</a>${o.cta ? `<a class="btn btn--pink" href="#kontakt" data-kontakt="${escape(o.name + ': ' + o.cta.replace(/ anfragen$/, ''))}">${escape(o.cta)}</a>` : ''}</span></div>
 </div></section>
-<section class="fragen" id="fragen"><div class="wrap"><div class="fragen__head"><h2 class="h2">Fragen &amp; Antworten</h2></div><div class="qa">${questions(tab)}</div></div></section>
+${details ? details + '\n' : ''}<section class="fragen" id="fragen"><div class="wrap"><div class="fragen__head"><h2 class="h2">Fragen &amp; Antworten</h2></div><div class="qa">${questions(tab)}</div></div></section>
 ${contact}
 </main>`;
   let page = home.replace(/<main id="inhalt"[\s\S]*?<\/main>/, main);
   page = page.replace('<body>', `<body data-service="${o.key}">`);
-  page = page.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(o.name)} · Lara &amp; Johanna</title>`);
-  page = page.replace(/(<meta name="description" content=")[^"]*(">)/, `$1${escape(o.short)}$2`);
-  page = page.replace(/(<meta property="og:title" content=")[^"]*(">)/, `$1${escape(o.name)} · Lara &amp; Johanna$2`);
-  page = page.replace(/(<meta property="og:description" content=")[^"]*(">)/, `$1${escape(o.short)}$2`);
+  page = page.replace(/<title>[\s\S]*?<\/title>/, `<title>${escape(title)}</title>`);
+  page = page.replace(/(<meta name="description" content=")[^"]*(">)/, `$1${escape(description)}$2`);
+  page = page.replace(/(<meta property="og:title" content=")[^"]*(">)/, `$1${escape(title)}$2`);
+  page = page.replace(/(<meta property="og:description" content=")[^"]*(">)/, `$1${escape(description)}$2`);
   page = page.replace(/(<meta property="og:url" content=")[^"]*(">)/, `$1https://laraundjohanna.de/${o.key}$2`);
   page = page.replace(/(<link rel="canonical" href=")[^"]*(">)/, `$1https://laraundjohanna.de/${o.key}$2`);
   page = page.replace(/href="#(galerie|angebote|ueber-uns)"/g, 'href="/#$1"');
   page = page.replace(/(<a class="wordmark" href=")#top/, '$1/');
   page = page.replace(/<!-- Galerie-Lightbox -->[\s\S]*?<\/dialog>\s*/, '');
+  if (content) page = page.replace('css/service.css?v=20261118-leistungsseiten', 'css/service.css?v=20261207-leistungsseiten');
   write(`${o.key}.html`, page);
 }
 const urls = ['', 'impressum', 'datenschutz', ...offers.map(o => o.key)];

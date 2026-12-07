@@ -1,0 +1,66 @@
+{
+  "websites": {
+    "title": "Webdesign aus Hamburg · Lara & Johanna",
+    "description": "Ihr braucht eine neue Website? Wir entwickeln Onepager und Unternehmenswebsites. Mit Gestaltung, Texten und klaren Festpreisen. Aus Hamburg, für euch.",
+    "heading": "Webdesign aus Hamburg",
+    "intro": "Ihr braucht eine neue Website? Wir machen. Ob Onepager, Unternehmenswebsite oder Marke + Website: Wir schauen mit euch, was ihr braucht, denken mit und setzen es um.",
+    "linkLabel": "Webdesign & Website-Pakete",
+    "sectionHeading": "Von eurer Idee zur Website.",
+    "steps": [
+      {
+        "heading": "Erst mal kennenlernen.",
+        "text": "Ihr erzählt uns von eurem Unternehmen und eurem Vorhaben. Wir hören zu, fragen nach und empfehlen die passenden nächsten Schritte. Per Video oder persönlich bei euch in Hamburg."
+      },
+      {
+        "heading": "Was ist schon da?",
+        "text": "Wenn Branding, Texte und Bilder fertig sind, passt vielleicht die Website an einem Tag. Wenn ihr auch eine neue Struktur und neue Texte braucht, ist Website komplett der richtige Einstieg. Und wenn die Marke mit auf den Tisch soll, gibt es Marke + Website."
+      },
+      {
+        "heading": "Wir setzen es um.",
+        "text": "Bei Website komplett führen wir ein Interview mit euch und erarbeiten daraus die Texte. Wir bearbeiten eure Bilder, gestalten und erstellen die Website für Smartphone und Desktop. Was dazugehört und was es kostet, legen wir vor dem Start gemeinsam fest."
+      }
+    ],
+    "related": [
+      {
+        "label": "Arbeiten aus dem Studio ansehen",
+        "href": "/#galerie"
+      },
+      {
+        "label": "Mehr zu Branding",
+        "href": "/branding"
+      }
+    ]
+  },
+  "meta-und-kampagnen": {
+    "title": "Kampagnenkonzept & Meta Ads Creatives · Lara & Johanna",
+    "description": "Ihr wollt mehr Menschen erreichen? Wir entwickeln Konzept, Texte und Creatives für eure Kampagne auf Instagram und Facebook. Kreativstudio aus Hamburg.",
+    "heading": "Kampagnen & Creatives",
+    "intro": "Ihr wollt mehr Menschen erreichen? Wir entwickeln Ideen für eure Kampagne auf Instagram und Facebook. Vom Konzept über die Texte bis zu den fertigen Anzeigenmotiven. Ihr erzählt uns von eurem Vorhaben, wir denken mit und setzen die Gestaltung um.",
+    "linkLabel": "Kampagnenkonzept & Creatives",
+    "sectionHeading": "Von der Idee zum Anzeigenmotiv.",
+    "steps": [
+      {
+        "heading": "Was wollt ihr erreichen?",
+        "text": "Wir sprechen über euer Angebot und die Menschen, die ihr erreichen möchtet. Gemeinsam legen wir das Ziel fest und entwickeln erste Annahmen zur Zielgruppe. Darauf bauen wir die Kampagne auf."
+      },
+      {
+        "heading": "Wir bringen Ideen mit.",
+        "text": "Wir entwickeln eine Leitidee, Anzeigenideen und Texte. Mit Moods zeigen wir euch die visuelle Richtung: Bildsprache, Farben und Stimmung. So könnt ihr euch vorstellen, wie eure Kampagne aussehen wird."
+      },
+      {
+        "heading": "Dann wird gestaltet.",
+        "text": "Nach eurer Freigabe der Moods gestalten wir die fertigen Creatives als Bildmotive. Dazu bekommt ihr ein Briefing für die Umsetzung. Weitere Ideen, Motive oder Formate könnt ihr jederzeit einzeln bei uns anfragen."
+      }
+    ],
+    "related": [
+      {
+        "label": "Arbeiten aus dem Studio ansehen",
+        "href": "/#galerie"
+      },
+      {
+        "label": "Ihr braucht auch eine Website?",
+        "href": "/websites"
+      }
+    ]
+  }
+}

@@ -55,6 +55,7 @@ for section in ['galerie', 'ueber-uns', 'kontakt']:
 dialog = r'<dialog class="pop pop--kontakt"[\s\S]*?</dialog>'
 assert re.search(dialog, old_home)[0] == re.search(dialog, home)[0], 'Contact form changed'
 
+service_pages = json.loads((root / 'content/service-pages.json').read_text())
 for offer in data['offers']:
     parser = Content()
     html = (root / (offer['key'] + '.html')).read_text()
@@ -76,7 +77,8 @@ for offer in data['offers']:
     assert parser.faq == [[q['q'], q['a']] for q in tab['qa']], f"FAQ copy differs: {offer['key']}"
     for key in ['name', 'short', 'intro', 'note', 'cta']:
         if offer.get(key):
-            assert offer[key] in parser.texts, f"Missing copy: {offer['key']}, {key}"
+            expected_copy = service_pages.get(offer['key'], {}).get('heading', offer[key]) if key == 'name' else offer[key]
+            assert expected_copy in parser.texts, f"Missing copy: {offer['key']}, {key}"
     assert html.count('<h1>') == 1
     assert f'<link rel="canonical" href="https://laraundjohanna.de/{offer["key"]}">' in html
     assert 'id="pop"' not in html

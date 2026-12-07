@@ -15,6 +15,7 @@ impressum.html      Impressum
 datenschutz.html    Datenschutzerklärung
 css/style.css       Gestaltung inkl. Tag- und Nachtmodus
 css/booking.css     Fenster für die Terminbuchung
+content/service-pages.json  Einleitungen, Abläufe, Seitentitel und Links einzelner Leistungsseiten
 js/data.js          INHALTE: Angebote, Pakete, Preise, Fragen & Antworten
 js/main.js          Interaktion (Tag/Nacht, Menü, Galerie, Kontaktformular, FAQ)
 css/service.css     Leistungsseiten und verlinkte Angebotskacheln
@@ -35,6 +36,7 @@ assets/favicon.svg  Sonnen-Symbol als Favicon
   `sitemap.xml` mit committen. Das Skript erzeugt die statischen Kacheln, Leistungsseiten,
   Footer-Liste und FAQ-Inhalte. Welche Felder es gibt, steht oben in der Inhaltsdatei.
   Die Website benötigt zur Darstellung der Pakete und FAQ kein JavaScript.
+- **Einleitungen, Abläufe und Suchmaschinen-Texte der Leistungsseiten:** in `content/service-pages.json`. Danach `node tools/build-service-pages.mjs` ausführen. Preise, Pakete und FAQ bleiben in `js/data.js`.
 - **Texte der Abschnitte (Hero, Über uns, Kontakt …):** direkt in `index.html`.
 - **Galerie-Bilder:** Datei nach `assets/img/` legen und in `index.html` im Abschnitt
   `id="galerie"` eintragen. Bilder mit `tile--preview` erscheinen mobil in der Vorschau.
