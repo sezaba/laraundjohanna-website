@@ -1,127 +1,99 @@
-/* Markencheck: zwölf Fragen, Potenzial Score aus den Fragen 1 bis 6, kurzes Briefing aus allen Antworten.
+/* Schnelltest: zwölf Fragen, daraus einer von zehn Typen. Das Ergebnis erscheint auf der Sternbild Scheibe.
    Die Auswertung läuft nur im Browser. Daten gehen nur mit Einwilligung an Form.taxi. */
 (function () {
   'use strict';
 
   var ZIEL = 'https://form.taxi/s/46vfhlsv';
 
-  /* t: Antwort, p: Punkte für den Score (nur Fragen mit score: true), b: Baustein fürs Briefing */
+  /* Die zehn Typen, in der Reihenfolge der Scheibe (Bild 01 bis 10) */
+  var TYPEN = [
+    { key: 'V', name: 'Der Vorsichtige', text: 'Du gehst Veränderungen lieber Schritt für Schritt an. Vertrautes gibt dir Sicherheit, und du möchtest verstehen, was sich ändert, bevor du dich darauf einlässt. Entscheidungen denkst du gern in Ruhe durch. Dabei ist dir eine fundierte Meinung wichtig, auch wenn sie deine bisherigen Vorstellungen kritisch hinterfragt. Ein persönlicher Austausch gibt dir mehr Sicherheit als schnelle Entscheidungen.' },
+    { key: 'E', name: 'Der Entdecker', text: 'Du spürst, dass sich etwas verändern muss, aber die Richtung ist noch unklar. Du bist neugierig auf neue Möglichkeiten. Einen festen Plan hast du noch nicht und möchtest erst einmal herausfinden, welche Wege offenstehen. Du bist bereit, verschiedene Richtungen kennenzulernen. Nach und nach zeichnet sich ab, was dich anspricht.' },
+    { key: 'W', name: 'Die Weggefährten', text: 'Du möchtest mitreden und Entwicklungen aktiv begleiten. Austausch ist dir wichtig, und du bringst eigene Erfahrungen gern ein. Du hast schon Ideen oder erste Schritte gemacht und möchtest darauf aufbauen. Entscheidungen triffst du gern im Dialog. Eine Zusammenarbeit auf Augenhöhe ist dir wichtig.' },
+    { key: 'A', name: 'Der Auftraggeber', text: 'Du weißt, was du brauchst und welches Ziel du erreichen möchtest. Nach einer gemeinsamen Abstimmung gibst du die Umsetzung gern in erfahrene Hände. Klare Absprachen geben dir Sicherheit und lassen dich den Kopf für andere Dinge freihalten. Es ist erleichternd für dich, wenn jemand ein Vorhaben übernimmt.' },
+    { key: 'R', name: 'Der Regisseur', text: 'Du hast eine klare Vorstellung davon, wie dein Projekt aussehen soll. Du gibst die Richtung vor und möchtest, dass deine Ideen umgesetzt werden. Entscheidungen triffst du gern selbst und hast den Ablauf gern im Blick. Regelmäßige Absprachen kommen dir entgegen, und du möchtest dein Projekt Schritt für Schritt entstehen sehen.' },
+    { key: 'F', name: 'Die Fantasievolle', text: 'Du hast oft mehrere Ideen gleichzeitig im Kopf, und sie führen nicht immer in dieselbe Richtung. Neue Impulse begeistern dich schnell und können deine Pläne wieder verändern. Auch die Meinung anderer beschäftigt dich, besonders wenn du selbst noch unsicher bist. Dadurch fällt es dir manchmal schwer, dich festzulegen. Es kann passieren, dass viele Möglichkeiten offenbleiben und erst einmal nichts davon Form annimmt.' },
+    { key: 'Z', name: 'Der Verzettelte', text: 'Du setzt viele Dinge um, aber ein übergreifendes Konzept fehlt. Einzelne Maßnahmen entstehen nebeneinander, ohne dass alles auf ein gemeinsames Ziel einzahlt. So ist nach außen nicht immer klar, wofür du stehst und was du anbietest. Dabei weißt du oft, was du machen möchtest, kannst es aber nicht immer in eine klare Form bringen. Dein Auftritt wirkt dadurch möglicherweise unübersichtlich, obwohl hinter deinen Vorhaben mehr steckt.' },
+    { key: 'B', name: 'Das Bewährte', text: 'Du hast schon ein Angebot und einen Auftritt aufgebaut, die für dich funktionieren. Du kennst deine Abläufe und weißt, was sich bewährt hat. Gleichzeitig wächst der Wunsch, dein Angebot zu erweitern, mehr Menschen zu erreichen oder neue Impulse einzubringen. Du blickst auf das, was da ist, und entdeckst darin Möglichkeiten für mehr. Veränderung bedeutet für dich vor allem Weiterentwicklung.' },
+    { key: 'M', name: 'Der Baumeister', text: 'Du hast bisher vieles selbst gemacht und dir dein Unternehmen eigenständig aufgebaut. Mit der Zeit brauchen verschiedene Bereiche mehr Aufmerksamkeit. Du merkst, dass du nicht mehr alles allein stemmen kannst oder möchtest. Manche Aufgaben möchtest du abgeben, während du andere selbst weiterführst. Gerade sortierst du neu, wo deine Zeit und Energie gebraucht werden.' },
+    { key: 'L', name: 'Der Auftritt', text: 'Du hast ein klares Bild davon, wofür du oder dein Unternehmen stehen. Jetzt möchtest du sichtbarer werden und mehr Menschen erreichen. Du bist bereit, auch selbst stärker in Erscheinung zu treten. Vor der Kamera möchtest du dich so zeigen, wie du bist, statt eine Rolle zu spielen. Deine Persönlichkeit gehört für dich zu dem, was dein Unternehmen ausmacht.' }
+  ];
+
+  /* t: Antwort, p: Punkte für die Typen (Schlüssel siehe oben). Der Typ ergibt sich aus allen Antworten zusammen. */
   var FRAGEN = [
-    { id: 'alter', score: true, frage: 'Wie alt ist deine Website?', a: [
-      { t: 'Unter einem Jahr', p: 0, b: 'Die Website ist unter einem Jahr alt' },
-      { t: '1 bis 3 Jahre', p: 1, b: 'Die Website ist 1 bis 3 Jahre alt' },
-      { t: '4 bis 6 Jahre', p: 2, b: 'Die Website ist 4 bis 6 Jahre alt' },
-      { t: 'Älter als 6 Jahre', p: 3, b: 'Die Website ist älter als 6 Jahre' },
-      { t: 'Ich habe keine Website', p: 3, b: 'Es gibt noch keine Website', ohneWebsite: true }
+    { kurz: 'Marketingauftritt', frage: 'Wie fühlt sich dein aktueller Marketingauftritt an?', a: [
+      { t: 'Er funktioniert, und ich möchte ihn weiterentwickeln', p: { B: 2 } },
+      { t: 'Ich merke, dass sich etwas ändern muss, kenne die Richtung aber noch nicht', p: { E: 2 } },
+      { t: 'Es gibt viele einzelne Maßnahmen, aber keinen klaren roten Faden', p: { Z: 2 } },
+      { t: 'Mein Angebot ist klar, ich möchte damit sichtbarer werden', p: { L: 2 } }
     ] },
-    { id: 'ueberarbeitet', score: true, website: true, frage: 'Wann wurde sie zuletzt inhaltlich oder gestalterisch überarbeitet?', a: [
-      { t: 'In den letzten 6 Monaten', p: 0, b: 'und wurde in den letzten 6 Monaten überarbeitet' },
-      { t: 'Vor 1 bis 2 Jahren', p: 1, b: 'und wurde vor 1 bis 2 Jahren zuletzt überarbeitet' },
-      { t: 'Vor mehr als 2 Jahren', p: 3, b: 'und wurde länger als 2 Jahre nicht überarbeitet' },
-      { t: 'Weiß ich nicht mehr', p: 2, b: 'und die letzte Überarbeitung liegt eine Weile zurück' }
+    { kurz: 'Ziel', frage: 'Wie klar ist dein Ziel für ein neues Projekt?', a: [
+      { t: 'Ich weiß ziemlich genau, was am Ende entstehen soll', p: { R: 2, A: 1 } },
+      { t: 'Ich weiß, dass sich etwas verändern muss, möchte aber erst Möglichkeiten erkunden', p: { E: 2, V: 1 } },
+      { t: 'Ich habe viele Ideen und kann mich schwer festlegen', p: { F: 2 } },
+      { t: 'Ich weiß, was ich meine, kann es aber nicht leicht in Worte fassen', p: { Z: 2 } }
     ] },
-    { id: 'smartphone', score: true, website: true, frage: 'Wie gut funktioniert deine Website auf dem Smartphone?', a: [
-      { t: 'Sehr gut', p: 0, b: 'Auf dem Smartphone funktioniert sie sehr gut' },
-      { t: 'Ganz okay', p: 1, b: 'Auf dem Smartphone funktioniert sie ganz okay' },
-      { t: 'Eher holprig', p: 3, b: 'Auf dem Smartphone läuft sie eher holprig' },
-      { t: 'Ich habe sie länger nicht geprüft', p: 2, b: 'Auf dem Smartphone wurde sie länger nicht geprüft' }
+    { kurz: 'Bestehendes Design', frage: 'Wie stehst du zu deinem bestehenden Design oder Corporate Design?', a: [
+      { t: 'Ich hänge daran und möchte Veränderungen erst einmal in Ruhe verstehen', p: { V: 2, B: 1 } },
+      { t: 'Ich bin offen für neue Richtungen', p: { E: 1, W: 1, F: 1 } },
+      { t: 'Ich bin zufrieden damit und möchte es gezielt ergänzen', p: { B: 2 } },
+      { t: 'Ich habe klare Vorstellungen, was angepasst werden soll', p: { R: 2 } }
     ] },
-    { id: 'logo', score: true, frage: 'Wie zufrieden bist du mit deinem Logo?', a: [
-      { t: 'Es passt noch richtig gut', p: 0, b: 'Das Logo passt noch richtig gut' },
-      { t: 'Es könnte einen kleinen Feinschliff vertragen', p: 1, b: 'Das Logo könnte einen kleinen Feinschliff vertragen' },
-      { t: 'Es fühlt sich nicht mehr nach uns an', p: 3, b: 'Das Logo fühlt sich nicht mehr nach euch an' },
-      { t: 'Wir haben noch kein festes Logo', p: 3, b: 'Es gibt noch kein festes Logo' }
+    { kurz: 'Neue Ideen', frage: 'Was passiert meistens, wenn du neue Ideen entwickelst?', a: [
+      { t: 'Ich verfolge eine klare Idee und bleibe gern bei meiner Richtung', p: { R: 2 } },
+      { t: 'Mir kommen viele Ideen, die sich manchmal gegenseitig überholen', p: { F: 2 } },
+      { t: 'Ich sammle erst einmal Möglichkeiten, bevor ich mich entscheide', p: { E: 1, V: 1 } },
+      { t: 'Ich setze Verschiedenes um, ohne immer ein gemeinsames Konzept zu haben', p: { Z: 2, M: 1 } }
     ] },
-    { id: 'design', score: true, frage: 'Wie stimmig wirkt dein Corporate Design über Website, Social Media und andere Materialien hinweg?', a: [
-      { t: 'Sehr einheitlich', p: 0, b: 'das Design wirkt sehr einheitlich' },
-      { t: 'Meistens erkennbar, aber nicht immer konsequent', p: 1, b: 'das Design ist meistens erkennbar, aber nicht immer konsequent' },
-      { t: 'Unterschiedlich je nach Medium', p: 2, b: 'das Design unterscheidet sich je nach Medium' },
-      { t: 'Wir haben noch kein richtiges System', p: 3, b: 'ein richtiges Designsystem fehlt noch' }
+    { kurz: 'Rolle im Projekt', frage: 'Welche Rolle möchtest du im Projekt übernehmen?', a: [
+      { t: 'Ich möchte bei den einzelnen Schritten mitreden und mitgestalten', p: { W: 3 } },
+      { t: 'Ich möchte die Richtung vorgeben und die Umsetzung beauftragen', p: { R: 2 } },
+      { t: 'Ich möchte nach der Abstimmung möglichst viel abgeben', p: { A: 2, M: 1 } },
+      { t: 'Ich möchte erst einmal verstehen, welche Möglichkeiten es gibt', p: { E: 1, V: 1 } }
     ] },
-    { id: 'ziel', score: true, frage: 'Was soll sich durch eine Veränderung vor allem verbessern?', a: [
-      { t: 'Moderner wirken', p: 2, b: 'Moderner wirken' },
-      { t: 'Klarer zeigen, was wir anbieten', p: 2, b: 'Klarer zeigen, was ihr anbietet' },
-      { t: 'Mehr auffallen', p: 2, b: 'Mehr auffallen' },
-      { t: 'Besser passende Kundinnen und Kunden erreichen', p: 2, b: 'Besser passende Kundinnen und Kunden erreichen' },
-      { t: 'Ich bin noch am Sortieren', p: 1, b: 'Ihr seid noch am Sortieren' }
+    { kurz: 'Projektverlauf', frage: 'Wie möchtest du über den Projektverlauf informiert werden?', a: [
+      { t: 'Ich möchte bei wichtigen Schritten regelmäßig auf dem Laufenden bleiben', p: { R: 1, V: 1 } },
+      { t: 'Ich möchte die Entwicklung eng begleiten und zwischendurch mitentscheiden', p: { W: 3 } },
+      { t: 'Mir reichen Absprachen zu den wichtigsten Meilensteinen', p: { A: 1, M: 1 } },
+      { t: 'Ich möchte nach der Abstimmung am liebsten das fertige Ergebnis sehen', p: { A: 2 } }
     ] },
-    { id: 'stand', frage: 'Wie viel steht für dich schon fest?', a: [
-      { t: 'Ich habe konkrete Ideen und möchte sie umsetzen lassen', b: 'Ihr habt konkrete Ideen und möchtet sie umsetzen lassen' },
-      { t: 'Ich weiß ungefähr, was ich möchte', b: 'Ihr wisst ungefähr, was ihr möchtet' },
-      { t: 'Ich weiß nur, dass sich etwas ändern soll', b: 'Ihr wisst, dass sich etwas ändern soll' },
-      { t: 'Ich möchte Vorschläge und eine klare Richtung', b: 'Ihr wünscht euch Vorschläge und eine klare Richtung' }
+    { kurz: 'Bei Veränderungen hilft', frage: 'Was hilft dir, dich auf Veränderungen einzulassen?', a: [
+      { t: 'Eine ruhige Erklärung und Zeit, darüber nachzudenken', p: { V: 2 } },
+      { t: 'Eine fundierte Einschätzung und konstruktive Kritik', p: { V: 1, W: 1 } },
+      { t: 'Verschiedene Möglichkeiten, die ich erst einmal kennenlernen kann', p: { E: 2, F: 1 } },
+      { t: 'Ein klarer Plan, an dem ich mich orientieren kann', p: { A: 1, M: 1 } }
     ] },
-    { id: 'zusammenarbeit', frage: 'Wie möchtest du am liebsten mit uns arbeiten?', a: [
-      { t: 'Ich gebe die Richtung vor, ihr setzt um', b: 'ihr gebt die Richtung vor und wir setzen um' },
-      { t: 'Wir entwickeln die Richtung gemeinsam', b: 'die Richtung möchtet ihr gemeinsam mit uns entwickeln' },
-      { t: 'Ich gebe das Thema in eure Hände und möchte Vorschläge', b: 'ihr gebt das Thema gern in unsere Hände' },
-      { t: 'Das kommt aufs Projekt an', b: 'die Arbeitsweise hängt vom Projekt ab' }
+    { kurz: 'Angebot erklären', frage: 'Wie leicht kannst du erklären, was dein Unternehmen anbietet?', a: [
+      { t: 'Das kann ich gut auf den Punkt bringen', p: { B: 1, L: 1 } },
+      { t: 'Ich weiß, was ich meine, finde aber nicht immer die passenden Worte', p: { Z: 2 } },
+      { t: 'Je nachdem, woran ich gerade arbeite, klingt mein Angebot anders', p: { F: 2, Z: 1 } },
+      { t: 'Mein Angebot ist klar, ich möchte mehr Menschen damit erreichen', p: { L: 2, B: 1 } }
     ] },
-    { id: 'social', frage: 'Wie aktiv seid ihr aktuell auf Social Media?', a: [
-      { t: 'Wir posten regelmäßig', b: 'Ihr postet regelmäßig' },
-      { t: 'Wir posten ab und zu', b: 'Ihr postet ab und zu' },
-      { t: 'Wir haben Accounts, nutzen sie aber kaum', b: 'Ihr habt Accounts, nutzt sie aber kaum' },
-      { t: 'Wir sind noch nicht aktiv', b: 'Ihr seid noch nicht aktiv' }
+    { kurz: 'Größte Herausforderung', frage: 'Wo liegt gerade die größte Herausforderung?', a: [
+      { t: 'Ich habe vieles selbst aufgebaut und kann nicht mehr alles allein machen', p: { M: 3 } },
+      { t: 'Ich brauche Unterstützung bei einer klar umrissenen Aufgabe', p: { A: 2, R: 1 } },
+      { t: 'Ich möchte meine bestehenden Angebote oder Kanäle erweitern', p: { B: 2 } },
+      { t: 'Ich weiß noch nicht genau, wo ich anfangen soll', p: { E: 1, F: 1, Z: 1 } }
     ] },
-    { id: 'socialRolle', frage: 'Welche Rolle soll Social Media künftig für euer Unternehmen spielen?', a: [
-      { t: 'Wir möchten selbst aktiver werden', b: 'und möchtet selbst aktiver werden', social: true },
-      { t: 'Wir können uns Social Media vorstellen, wissen aber noch nicht genau, wie', b: 'und könnt euch mehr vorstellen, wisst aber noch nicht genau, wie', social: true },
-      { t: 'Wir möchten die Inhalte gern von jemand anderem planen und umsetzen lassen', b: 'und möchtet Planung und Umsetzung gern abgeben', social: true },
-      { t: 'Social Media ist für uns gerade kein Thema', b: 'aber Social Media ist gerade kein Thema' }
+    { kurz: 'Website', frage: 'Wann wurde deine Website zuletzt aktualisiert?', a: [
+      { t: 'In den letzten zwölf Monaten', p: { B: 1 } },
+      { t: 'Vor ein bis drei Jahren', p: {} },
+      { t: 'Vor mehr als drei Jahren', p: { M: 1 } },
+      { t: 'Ich weiß es nicht genau oder habe noch keine Website', p: { E: 1 } }
     ] },
-    { id: 'kamera', frage: 'Könntest du dir vorstellen, selbst vor der Kamera aufzutreten?', a: [
-      { t: 'Ja, gerne', b: 'Sehr gern' },
-      { t: 'Mit einem guten Briefing könnte ich mir das vorstellen', b: 'Mit einem guten Briefing denkbar' },
-      { t: 'Vielleicht, aber ich müsste es erst ausprobieren', b: 'Vielleicht, erst einmal ausprobieren' },
-      { t: 'Lieber nicht, ich möchte nicht selbst vor die Kamera', b: 'Lieber nicht selbst vor der Kamera' },
-      { t: 'Eine andere Person aus unserem Team könnte vor die Kamera', b: 'Eine andere Person aus dem Team könnte vor die Kamera' }
+    { kurz: 'Social Media', frage: 'Wie aktiv bist du aktuell auf Social Media?', a: [
+      { t: 'Ich poste regelmäßig und möchte meinen Auftritt weiterentwickeln', p: { L: 1, B: 1 } },
+      { t: 'Ich poste unregelmäßig und mir fehlt ein klarer Plan', p: { Z: 1, M: 1 } },
+      { t: 'Ich bin dort kaum aktiv, könnte mir Unterstützung aber vorstellen', p: { M: 1, A: 1 } },
+      { t: 'Social Media spielt für mein Unternehmen derzeit keine große Rolle', p: { V: 1 } }
     ] },
-    { id: 'timing', frage: 'Wann soll es losgehen?', a: [
-      { t: 'So bald wie möglich', b: 'So bald wie möglich' },
-      { t: 'In den nächsten 1 bis 3 Monaten', b: 'In den nächsten 1 bis 3 Monaten' },
-      { t: 'In 3 bis 6 Monaten', b: 'In 3 bis 6 Monaten' },
-      { t: 'Ich sammle gerade erstmal Ideen', b: 'Ihr sammelt gerade erst Ideen' }
+    { kurz: 'Vor der Kamera', frage: 'Wie möchtest du in deinen Inhalten sichtbar sein?', a: [
+      { t: 'Ich trete gern selbst vor die Kamera', p: { L: 3 } },
+      { t: 'Mit einem guten Briefing kann ich mir das vorstellen', p: { L: 1, W: 1 } },
+      { t: 'Lieber soll jemand anderes vor der Kamera stehen', p: { A: 1 } },
+      { t: 'Ich möchte selbst nicht vor die Kamera treten', p: { V: 1 } }
     ] }
   ];
-
-  var STUFEN = [
-    { bis: 24, titel: 'Gute Basis, kleine Stellschrauben', text: 'Euer Auftritt scheint grundsätzlich zu funktionieren. Ein gezielter Feinschliff könnte helfen, ihn an eure nächsten Ziele anzupassen.' },
-    { bis: 49, titel: 'Hier steckt sichtbares Potenzial', text: 'Einzelne Teile wirken nicht mehr ganz aktuell oder einheitlich. Es könnte sich lohnen, Website und Gestaltung einmal zusammen anzuschauen.' },
-    { bis: 74, titel: 'Zeit, den Auftritt neu zu sortieren', text: 'Eure Antworten zeigen mehrere Ansatzpunkte. Eine klarere Gestaltung und eine überarbeitete Website könnten eure Angebote besser auf den Punkt bringen.' },
-    { bis: 100, titel: 'Da darf sich richtig etwas bewegen', text: 'Es gibt offenbar mehrere Dinge, die nicht mehr zu eurem Unternehmen passen. Ein gemeinsamer Neustart könnte Klarheit und einen roten Faden schaffen.' }
-  ];
-
-  /* Wie gut passen Wünsche und unsere Arbeitsweise zusammen? Drei Konstellationen. */
-  var KONSTELLATIONEN = {
-    guenstig: {
-      titel: 'Die Sterne stehen günstig',
-      text: 'Deine Vorstellungen passen gut zu unserer Arbeitsweise. Du bist offen dafür, gemeinsam nach einer passenden Lösung zu suchen, und wir können unsere Ideen und Erfahrung einbringen. Dabei entscheidest natürlich weiterhin du, was sich richtig anfühlt. Klingt nach einer Konstellation, in der wir viel zusammen bewegen können.',
-      aufruf: 'Lass uns darüber sprechen, was aus deinen Ideen werden kann.'
-    },
-    reihe: {
-      titel: 'Die Sterne stehen in einer Reihe',
-      text: 'Du weißt schon ziemlich genau, was du brauchst. Wenn die gestalterische Grundlage zu deinem Projekt passt, können wir auch als Freelancerinnen mitarbeiten und ein konkretes Vorhaben gemeinsam umsetzen. Wir steigen gern in ein bestehendes Design ein, wenn es eine gute Basis bietet und die Aufgabe dazu passt.',
-      aufruf: 'Erzähl uns, was du vorhast. Dann schauen wir gemeinsam, ob es passt.'
-    },
-    verstreut: {
-      titel: 'Die Sterne sind noch verstreut',
-      text: 'Bei deinen Antworten ist noch nicht ganz klar, was du dir von uns wünschst. Vielleicht möchtest du möglichst wenig verändern und suchst vor allem jemanden für die Umsetzung. Unser Schwerpunkt liegt aber darauf, mitzudenken, Ideen weiterzuentwickeln und passende Gestaltungslösungen zu finden. Wenn du offen bist, gemeinsam zu schauen, was dein Projekt wirklich braucht, können wir die Sterne vielleicht noch sortieren.',
-      aufruf: 'Lass uns unverbindlich darüber sprechen.'
-    }
-  };
-
-  /* Drei Fragen hinter der Einordnung:
-     Raum: wie viel Platz gibt es für unsere Ideen und Einschätzung? (Fragen 7 und 8)
-     Klarheit: wie klar ist das Projekt? (Fragen 6, 7 und 12)
-     Basis: gibt es eine gestalterische Grundlage, in die wir einsteigen können? (Fragen 4 und 5) */
-  function einordnen() {
-    var raum = [0, 2, 2, 3][antworten.stand] + [0, 3, 3, 1][antworten.zusammenarbeit];
-    var klar = [3, 2, 0, 1][antworten.stand] + [2, 2, 1, 0][antworten.timing] + (wahl('ziel').p === 1 ? 0 : 1);
-    var basis = 6 - (wahl('logo').p + wahl('design').p);
-    if (klar >= 4 && basis >= 3 && raum <= 3) return 'reihe';
-    if (raum >= 3) return 'guenstig';
-    return 'verstreut';
-  }
 
   var $ = function (id) { return document.getElementById(id); };
   var start = $('mc-start');
@@ -130,13 +102,10 @@
   var frageEl = $('mc-frage'), optionenEl = $('mc-optionen'), zaehlerEl = $('mc-zaehler'), balkenEl = $('mc-balken');
   var zurueckBtn = $('mc-zurueck');
 
-  var antworten = {};   // id -> Index der Antwort
-  var verlauf = [];     // besuchte Fragen, für Zurück
+  var antworten = [];   // Index der Antwort je Frage
   var aktuell = 0;
   var kontakt = null;
 
-  function ohneWebsite() { return antworten.alter !== undefined && FRAGEN[0].a[antworten.alter].ohneWebsite; }
-  function sichtbar() { return FRAGEN.filter(function (f) { return !(f.website && ohneWebsite()); }); }
   function zeige(el) { [start, fragenBox, ergebnisBox].forEach(function (s) { s.hidden = s !== el; }); }
   function oben() { $('mcheck').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
@@ -157,7 +126,7 @@
       email: start.elements.email.value,
       einwilligung: start.elements.einwilligung.checked
     };
-    antworten = {}; verlauf = []; aktuell = 0;
+    antworten = []; aktuell = 0;
     zeige(fragenBox);
     frageZeigen();
     oben();
@@ -165,10 +134,8 @@
 
   function frageZeigen() {
     var f = FRAGEN[aktuell];
-    var liste = sichtbar();
-    var nr = liste.indexOf(f) + 1;
-    zaehlerEl.textContent = 'Frage ' + nr + ' von ' + liste.length;
-    balkenEl.style.width = ((nr - 1) / liste.length * 100) + '%';
+    zaehlerEl.textContent = 'Frage ' + (aktuell + 1) + ' von ' + FRAGEN.length;
+    balkenEl.style.width = (aktuell / FRAGEN.length * 100) + '%';
     frageEl.textContent = f.frage;
     optionenEl.innerHTML = '';
     f.a.forEach(function (a, i) {
@@ -176,220 +143,237 @@
       b.type = 'button';
       b.className = 'mcheck__option';
       b.textContent = a.t;
-      b.setAttribute('aria-pressed', antworten[f.id] === i ? 'true' : 'false');
+      b.setAttribute('aria-pressed', antworten[aktuell] === i ? 'true' : 'false');
       b.addEventListener('click', function () { waehlen(i); });
       optionenEl.appendChild(b);
     });
-    zurueckBtn.hidden = false;
     frageEl.focus({ preventScroll: true });
   }
 
   function waehlen(i) {
-    var f = FRAGEN[aktuell];
-    antworten[f.id] = i;
+    antworten[aktuell] = i;
     optionenEl.querySelectorAll('.mcheck__option').forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
-    var liste = sichtbar();
-    var pos = liste.indexOf(f);
     setTimeout(function () {
-      verlauf.push(aktuell);
-      if (pos + 1 < liste.length) {
-        aktuell = FRAGEN.indexOf(liste[pos + 1]);
-        frageZeigen();
-      } else {
-        ergebnis();
-      }
+      if (aktuell + 1 < FRAGEN.length) { aktuell++; frageZeigen(); } else { ergebnis(); }
     }, 220);
   }
 
   zurueckBtn.addEventListener('click', function () {
-    if (!verlauf.length) { zeige(start); return; }
-    aktuell = verlauf.pop();
+    if (aktuell === 0) { zeige(start); return; }
+    aktuell--;
     frageZeigen();
   });
 
-  function wahl(id) { return FRAGEN.filter(function (f) { return f.id === id; })[0].a[antworten[id]]; }
-
-  function berechnen() {
-    var punkte = 0, max = 0;
-    FRAGEN.forEach(function (f) {
-      if (!f.score) return;
-      max += 3;
-      // Ohne Website zählen die beiden Website Fragen als volles Potenzial
-      punkte += (f.website && ohneWebsite()) ? 3 : f.a[antworten[f.id]].p;
+  /* Punkte zusammenzählen. Bei Gleichstand gewinnt der Typ, der in den Fragen 1, 2 und 5 mehr Punkte hat
+     (dort zeigt sich die Arbeitsweise am deutlichsten), danach die Reihenfolge der Scheibe. */
+  function typBestimmen() {
+    var summe = {}, kern = {};
+    TYPEN.forEach(function (t) { summe[t.key] = 0; kern[t.key] = 0; });
+    FRAGEN.forEach(function (f, n) {
+      var p = f.a[antworten[n]].p;
+      Object.keys(p).forEach(function (k) { summe[k] += p[k]; if (n === 0 || n === 1 || n === 4) kern[k] += p[k]; });
     });
-    return Math.round(punkte / max * 100);
-  }
-
-  function briefing() {
-    var web = ohneWebsite() ? 9 : wahl('alter').p + wahl('ueberarbeitet').p + wahl('smartphone').p;
-    var cd = wahl('logo').p + wahl('design').p;
-    var fokus = [];
-    if (web >= 4) fokus.push('Website');
-    if (cd >= 3) fokus.push('Corporate Design');
-    if (wahl('socialRolle').social) fokus.push('Social Media');
-    var ausgangslage = ohneWebsite() ? wahl('alter').b : wahl('alter').b + ' ' + wahl('ueberarbeitet').b + '. ' + wahl('smartphone').b;
-    return [
-      ['Euer aktueller Fokus', fokus.length ? fokus.join(', ').replace(/, ([^,]*)$/, ' und $1') : 'Feinschliff am bestehenden Auftritt'],
-      ['Was sich verändern soll', wahl('ziel').b],
-      ['Eure Ausgangslage', ausgangslage],
-      ['Logo und Design', wahl('logo').b + ', ' + wahl('design').b],
-      ['Eure Arbeitsweise', wahl('stand').b + ', ' + wahl('zusammenarbeit').b],
-      ['Social Media', wahl('social').b + ' ' + wahl('socialRolle').b],
-      ['Vor der Kamera', wahl('kamera').b],
-      ['Euer Timing', wahl('timing').b]
-    ];
+    var best = 0;
+    TYPEN.forEach(function (t, i) {
+      var b = TYPEN[best];
+      if (summe[t.key] > summe[b.key] || (summe[t.key] === summe[b.key] && kern[t.key] > kern[b.key])) best = i;
+    });
+    return best;
   }
 
   function ergebnis() {
-    var score = berechnen();
-    var stufe = STUFEN.filter(function (s) { return score <= s.bis; })[0];
-    var zeilen = briefing();
-    var art = einordnen();
-    var k = KONSTELLATIONEN[art];
-    $('mc-titel').textContent = k.titel;
-    $('mc-text').textContent = k.text;
-    $('mc-aufruf').textContent = k.aufruf;
+    var typ = typBestimmen();
     var dl = $('mc-briefing');
     dl.innerHTML = '';
-    zeilen.forEach(function (z) {
+    FRAGEN.forEach(function (f, n) {
       var d = document.createElement('div');
-      var dt = document.createElement('dt'); dt.textContent = z[0];
-      var dd = document.createElement('dd'); dd.textContent = z[1];
+      var dt = document.createElement('dt'); dt.textContent = f.kurz;
+      var dd = document.createElement('dd'); dd.textContent = f.a[antworten[n]].t;
       d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
-    });
-    var ol = $('mc-antworten');
-    ol.innerHTML = '';
-    var liste = sichtbar();
-    liste.forEach(function (f) {
-      var li = document.createElement('li');
-      li.textContent = f.frage;
-      var s = document.createElement('span'); s.textContent = f.a[antworten[f.id]].t;
-      li.appendChild(s); ol.appendChild(li);
     });
     zeige(ergebnisBox);
     oben();
-    sterne(art, function () { $('mc-titel').focus({ preventScroll: true }); });
-    senden(score, stufe, zeilen, liste, k);
+    rad.zeigen(typ);
+    senden(typ);
   }
 
-  /* Sternensystem wie im Hero: Sonne in der Mitte, fünf Bahnen, sieben Planeten.
-     Erst kreisen die Planeten, dann ziehen sie in die Konstellation, danach erscheint der Text. */
-  var BAHNEN = [178, 246, 322, 402, 478];
-  var PLANETEN = [ // Bahnradius, Größe, Startwinkel (wie im Hero)
-    [178, 8, 35], [246, 13, 200], [246, 6, 20], [322, 7, 110], [322, 11, 290], [402, 17, 60], [478, 5, 240]
-  ];
-  var NS = 'http://www.w3.org/2000/svg';
-  var laufend = null;
+  /* ---------- Sternbild Scheibe ----------
+     Hinten eine drehbare Scheibe mit den zehn Figuren, davor eine dunkle Platte mit einem Fenster.
+     Beim Ergebnis dreht sich nichts: die Scheibe steht schon richtig, Platte, Figur und Text erscheinen nacheinander.
+     Danach kann man selbst drehen (Pfeile, Wischen, Pfeiltasten). */
+  var rad = (function () {
+    var W = 1080, CX = 540, CY = 1400;
+    var R_DISC = 1120, R_PLATE = 1060, R_FIG = 760, R_TXT = 1083;
+    var HOLE_Y = CY - R_FIG, HOLE_W = 360, HOLE_H = 470, HOLE_RAD = 36;
+    var STEP = 360 / TYPEN.length, SUN = R_PLATE * 2 - 40;
+    var OBEN = 150, UNTEN = 930; // sichtbarer Ausschnitt der Bühne
+    var NS = 'http://www.w3.org/2000/svg';
 
-  function ziele(art) {
-    var rad = Math.PI / 180;
-    if (art === 'reihe') {
-      // Alle auf ihrer eigenen Bahn, aber auf einer Linie durch die Sonne
-      return PLANETEN.map(function (p, i) { var w = (i % 2 ? 160 : -20) * rad; return [500 + p[0] * Math.cos(w), 500 + p[0] * Math.sin(w)]; });
+    var box = $('mc-rad'), buehne = box.querySelector('.rad__buehne'), welt = box.querySelector('.rad__welt');
+    var nameEl = $('mc-titel'), textEl = $('mc-text'), markeEl = $('mc-marke'), heimBtn = $('mc-heim');
+    var scheibe, muster, ergebnisIdx = 0, pos = 0, ziel = 0, anim = null, gebaut = false;
+
+    function rrect(o) {
+      var w = HOLE_W / 2 + o, h = HOLE_H / 2 + o, r = HOLE_RAD + o, x0 = CX - w, y0 = HOLE_Y - h;
+      return 'M ' + (x0 + r) + ' ' + y0 + ' H ' + (CX + w - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (CX + w) + ' ' + (y0 + r) +
+        ' V ' + (HOLE_Y + h - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (CX + w - r) + ' ' + (HOLE_Y + h) +
+        ' H ' + (x0 + r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x0 + ' ' + (HOLE_Y + h - r) + ' V ' + (y0 + r) +
+        ' A ' + r + ' ' + r + ' 0 0 1 ' + (x0 + r) + ' ' + y0 + ' Z';
     }
-    if (art === 'guenstig') {
-      // Gleichmäßig verteilt, jede auf ihrer Bahn: ein ausgewogenes Sternbild
-      var reihenfolge = [0, 3, 5, 1, 6, 4, 2];
-      return PLANETEN.map(function (p, i) { var w = (-90 + reihenfolge[i] * 360 / 7) * rad; return [500 + p[0] * Math.cos(w), 500 + p[0] * Math.sin(w)]; });
+    var PLATTE = 'M ' + (CX - R_PLATE) + ' ' + CY + ' a ' + R_PLATE + ' ' + R_PLATE + ' 0 1 0 ' + (R_PLATE * 2) + ' 0 a ' + R_PLATE + ' ' + R_PLATE + ' 0 1 0 ' + (-R_PLATE * 2) + ' 0 Z';
+
+    function bauen() {
+      if (gebaut) return;
+      gebaut = true;
+      var html = '<div class="rad__scheibe" style="left:' + (CX - R_DISC) + 'px;top:' + (CY - R_DISC) + 'px;width:' + (R_DISC * 2) + 'px;height:' + (R_DISC * 2) + 'px">';
+      TYPEN.forEach(function (t, i) {
+        html += '<div class="rad__figur" style="left:' + (R_DISC - 165) + 'px;top:' + (R_DISC - R_FIG - 215) + 'px;transform-origin:165px ' + (R_FIG + 215) + 'px;transform:rotate(' + (i * STEP) + 'deg)">' +
+          '<img src="assets/img/schnelltest/' + (i < 9 ? '0' : '') + (i + 1) + '.png" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"></div>' +
+          '<i class="rad__strich" style="left:' + (R_DISC - 0.75) + 'px;transform-origin:0.75px ' + (R_DISC - 8) + 'px;transform:rotate(' + (i * STEP + STEP / 2) + 'deg)"></i>';
+      });
+      html += '<svg class="rad__rand" width="' + (R_DISC * 2) + '" height="' + (R_DISC * 2) + '"><defs><path id="rad-bogen" d="M ' + (R_DISC - R_TXT) + ' ' + R_DISC + ' A ' + R_TXT + ' ' + R_TXT + ' 0 0 1 ' + (R_DISC + R_TXT) + ' ' + R_DISC + '"/></defs>';
+      TYPEN.forEach(function (t, i) {
+        html += '<g transform="rotate(' + (i * STEP) + ' ' + R_DISC + ' ' + R_DISC + ')"><text><textPath href="#rad-bogen" startOffset="50%" text-anchor="middle">' + t.name + '</textPath></text></g>';
+      });
+      html += '</svg></div>';
+      // Zeiger über dem Fenster
+      html += '<svg class="rad__zeiger" viewBox="0 0 72 60" style="left:' + (CX - 36) + 'px;top:' + (CY - R_DISC - 92) + 'px"><path d="M6 6 H66 L36 54 Z"/></svg>';
+      // Platte mit Fenster, Sonnenmuster dreht mit der Scheibe
+      html += '<svg class="rad__platte" width="' + W + '" height="1350" viewBox="0 0 ' + W + ' 1350">' +
+        '<defs><linearGradient id="rad-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="' + (HOLE_Y - 40) + '" x2="0" y2="' + (UNTEN - 20) + '"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="rad-maske"><rect width="' + W + '" height="1350" fill="url(#rad-verlauf)"/></mask><clipPath id="rad-clip"><path clip-rule="evenodd" d="' + PLATTE + ' ' + rrect(40) + '"/></clipPath></defs>' +
+        '<path class="rad__platte-flaeche" fill-rule="evenodd" d="' + PLATTE + ' ' + rrect(0) + '"/>' +
+        '<g clip-path="url(#rad-clip)" mask="url(#rad-maske)"><g class="rad__muster"><use href="#lj-sonne" x="' + (CX - SUN / 2) + '" y="' + (CY - SUN / 2) + '" width="' + SUN + '" height="' + SUN + '"/></g></g>' +
+        '<path class="rad__linie" pathLength="1" d="' + rrect(0) + '"/><path class="rad__linie rad__linie--hell rad__linie--zieh" pathLength="1" d="' + rrect(16) + '"/>' +
+        '<path class="rad__linie rad__linie--hell rad__linie--lauf" d="' + rrect(32) + '"/></svg>';
+      welt.innerHTML = html;
+      scheibe = welt.querySelector('.rad__scheibe');
+      muster = welt.querySelector('.rad__muster');
+      new ResizeObserver(skalieren).observe(buehne);
+      skalieren();
+      bedienung();
     }
-    // Verstreut: aus der Bahn geraten, ohne Ordnung
-    return [[300, 180], [820, 300], [140, 640], [700, 780], [930, 560], [420, 930], [90, 330]];
-  }
 
-  function linie(art, pos) {
-    if (art === 'verstreut') return '';
-    var folge = art === 'reihe'
-      ? pos.map(function (p, i) { return i; }).sort(function (a, b) { return pos[a][0] - pos[b][0]; })
-      : pos.map(function (p, i) { return i; }).sort(function (a, b) { return Math.atan2(pos[a][1] - 500, pos[a][0] - 500) - Math.atan2(pos[b][1] - 500, pos[b][0] - 500); });
-    var d = folge.map(function (i, n) { return (n ? 'L' : 'M') + pos[i][0].toFixed(1) + ' ' + pos[i][1].toFixed(1); }).join(' ');
-    return art === 'guenstig' ? d + ' Z' : d;
-  }
-
-  function sterne(art, fertig) {
-    var box = $('mc-sterne'), auswertung = $('mc-auswertung');
-    var bahnenG = box.querySelector('.sterne__bahnen'), planetenG = box.querySelector('.sterne__planeten'), pfad = box.querySelector('.sterne__linie');
-    if (laufend) cancelAnimationFrame(laufend);
-    box.className = 'sterne sterne--' + art;
-    auswertung.classList.remove('is-da');
-    bahnenG.innerHTML = ''; planetenG.innerHTML = '';
-    BAHNEN.forEach(function (r, i) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('cx', 500); c.setAttribute('cy', 500); c.setAttribute('r', r);
-      if (i === BAHNEN.length - 1) c.setAttribute('stroke-dasharray', '2 7');
-      bahnenG.appendChild(c);
-    });
-    var punkte = PLANETEN.map(function (p) {
-      var c = document.createElementNS(NS, 'circle');
-      c.setAttribute('r', p[1]);
-      planetenG.appendChild(c);
-      return c;
-    });
-    var ziel = ziele(art);
-    var d = linie(art, ziel);
-    pfad.setAttribute('d', d);
-    var laenge = d ? pfad.getTotalLength() : 0;
-    pfad.style.strokeDasharray = laenge; pfad.style.strokeDashoffset = laenge;
-
-    var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var KREISEN = 1400, ZIEHEN = 1500, LINIE = 700;
-    var t0 = performance.now();
-    var startPos = null;
-    function setze(c, x, y) { c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', y.toFixed(1)); }
-    function ease(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
-    function schweben(t) { // leichte Bewegung, damit es lebendig bleibt
-      return art === 'verstreut' ? function (i) { return [Math.sin(t / 900 + i * 1.7) * 14, Math.cos(t / 1100 + i * 2.3) * 14]; } : function () { return [0, 0]; };
+    // Auf schmalen Bildschirmen wird enger um das Fenster geschnitten, damit die Figur groß genug bleibt
+    function skalieren() {
+      var breite = buehne.clientWidth < 520 ? 720 : W, x0 = (W - breite) / 2, k = buehne.clientWidth / breite;
+      buehne.style.height = ((UNTEN - OBEN) * k) + 'px';
+      welt.style.transform = 'scale(' + k + ') translate(' + (-x0) + 'px,' + (-OBEN) + 'px)';
     }
-    function ende() {
-      pfad.style.transition = ruhig ? 'none' : 'stroke-dashoffset ' + LINIE + 'ms ease';
-      pfad.style.strokeDashoffset = 0;
-      setTimeout(function () { auswertung.classList.add('is-da'); fertig(); }, ruhig ? 0 : (d ? LINIE : 200));
-    }
-    if (ruhig) { punkte.forEach(function (c, i) { setze(c, ziel[i][0], ziel[i][1]); }); ende(); return; }
 
-    var gestartet = false;
-    function bild(jetzt) {
-      var t = jetzt - t0;
-      if (t < KREISEN) {
-        // Kreisen, das schneller wird: die Antworten werden sortiert
-        var dreh = Math.pow(t / KREISEN, 2) * 260;
-        punkte.forEach(function (c, i) {
-          var p = PLANETEN[i], w = (p[2] + dreh * (i % 2 ? -1 : 1) * (1 + i * 0.08)) * Math.PI / 180;
-          setze(c, 500 + p[0] * Math.cos(w), 500 + p[0] * Math.sin(w));
-        });
-      } else if (t < KREISEN + ZIEHEN) {
-        if (!startPos) startPos = punkte.map(function (c) { return [+c.getAttribute('cx'), +c.getAttribute('cy')]; });
-        var e = ease((t - KREISEN) / ZIEHEN), s = schweben(t);
-        punkte.forEach(function (c, i) {
-          var o = s(i);
-          setze(c, startPos[i][0] + (ziel[i][0] + o[0] * e - startPos[i][0]) * e, startPos[i][1] + (ziel[i][1] + o[1] * e - startPos[i][1]) * e);
-        });
-      } else {
-        if (!gestartet) { gestartet = true; ende(); }
-        if (art !== 'verstreut') { punkte.forEach(function (c, i) { setze(c, ziel[i][0], ziel[i][1]); }); laufend = null; return; }
-        var s2 = schweben(t);
-        punkte.forEach(function (c, i) { var o = s2(i); setze(c, ziel[i][0] + o[0], ziel[i][1] + o[1]); });
+    function drehen(p) {
+      pos = p;
+      scheibe.style.transform = 'rotate(' + (-p * STEP) + 'deg)';
+      muster.setAttribute('transform', 'rotate(' + (-p * STEP) + ' ' + CX + ' ' + CY + ')');
+    }
+
+    function idxVon(p) { return ((Math.round(p) % TYPEN.length) + TYPEN.length) % TYPEN.length; }
+
+    var textIdx = -1, textTimer;
+    function textSetzen(i, sofort) {
+      if (i === textIdx) return;
+      textIdx = i;
+      var anzeigen = function () {
+        nameEl.textContent = TYPEN[i].name;
+        textEl.textContent = TYPEN[i].text;
+        var eigenes = i === ergebnisIdx;
+        markeEl.textContent = eigenes ? 'Dein Ergebnis' : 'Ein anderer Typ';
+        heimBtn.hidden = eigenes;
+        box.classList.toggle('rad--fremd', !eigenes);
+        box.querySelector('.rad__text').classList.remove('is-weg');
+      };
+      clearTimeout(textTimer);
+      if (sofort) { anzeigen(); return; }
+      box.querySelector('.rad__text').classList.add('is-weg');
+      textTimer = setTimeout(anzeigen, 220);
+    }
+
+    function easeInOutQuart(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
+
+    function nach(z, dauer) {
+      ziel = z;
+      if (anim) cancelAnimationFrame(anim);
+      var von = pos, t0 = performance.now();
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) dauer = 0;
+      textSetzen(idxVon(z));
+      function bild(t) {
+        var e = dauer ? Math.min(1, (t - t0) / dauer) : 1;
+        drehen(von + (z - von) * easeInOutQuart(e));
+        anim = e < 1 ? requestAnimationFrame(bild) : null;
       }
-      laufend = requestAnimationFrame(bild);
+      anim = requestAnimationFrame(bild);
     }
-    laufend = requestAnimationFrame(bild);
-  }
 
-  function senden(score, stufe, zeilen, liste, k) {
+    function bedienung() {
+      box.querySelector('.rad__pfeil--zurueck').addEventListener('click', function () { nach(Math.round(ziel) - 1, 900); });
+      box.querySelector('.rad__pfeil--weiter').addEventListener('click', function () { nach(Math.round(ziel) + 1, 900); });
+      heimBtn.addEventListener('click', function () {
+        // kürzester Weg zurück zum eigenen Ergebnis
+        var d = ((ergebnisIdx - idxVon(ziel)) % TYPEN.length + TYPEN.length) % TYPEN.length;
+        if (d > TYPEN.length / 2) d -= TYPEN.length;
+        nach(Math.round(ziel) + d, 700 + Math.abs(d) * 120);
+      });
+      buehne.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowRight') { e.preventDefault(); nach(Math.round(ziel) + 1, 900); }
+        if (e.key === 'ArrowLeft') { e.preventDefault(); nach(Math.round(ziel) - 1, 900); }
+      });
+      // Wischen oder Ziehen: waagerecht dreht die Scheibe, senkrecht scrollt die Seite
+      var x0 = null, p0 = 0, gezogen = false;
+      buehne.addEventListener('pointerdown', function (e) {
+        if (e.target.closest('button')) return;
+        x0 = e.clientX; p0 = pos; gezogen = false;
+        if (anim) { cancelAnimationFrame(anim); anim = null; }
+      });
+      buehne.addEventListener('pointermove', function (e) {
+        if (x0 === null) return;
+        var dx = e.clientX - x0;
+        if (!gezogen && Math.abs(dx) < 6) return;
+        if (!gezogen) { gezogen = true; buehne.setPointerCapture(e.pointerId); }
+        // eine Fensterbreite Ziehen entspricht einem Typ
+        var p = p0 - dx / (HOLE_W * parseFloat(welt.style.transform.slice(6)));
+        drehen(p);
+        textSetzen(idxVon(p));
+      });
+      function loslassen() {
+        if (x0 === null) return;
+        x0 = null;
+        if (gezogen) nach(Math.round(pos), 450);
+      }
+      buehne.addEventListener('pointerup', loslassen);
+      buehne.addEventListener('pointercancel', loslassen);
+    }
+
+    return {
+      zeigen: function (i) {
+        bauen();
+        ergebnisIdx = i;
+        if (anim) { cancelAnimationFrame(anim); anim = null; }
+        drehen(i); ziel = i;
+        textIdx = -1;
+        textSetzen(i, true);
+        // Reveal ohne Drehung: Platte steigt auf, Figur erscheint im Fenster, dann Name und Text
+        box.classList.remove('is-da');
+        $('mc-auswertung').classList.remove('is-da');
+        void box.offsetWidth;
+        box.classList.add('is-da');
+        var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        setTimeout(function () { $('mc-auswertung').classList.add('is-da'); nameEl.focus({ preventScroll: true }); }, ruhig ? 0 : 2600);
+      }
+    };
+  })();
+
+  function senden(typ) {
     var status = $('mc-sendestatus');
     status.textContent = '';
     if (!kontakt || !kontakt.einwilligung) return;
     var fd = new FormData();
-    fd.append('_subject', 'Schnelltest: ' + kontakt.name + ' (' + k.titel + ', ' + score + ' von 100)');
+    fd.append('_subject', 'Schnelltest: ' + kontakt.name + ' (' + TYPEN[typ].name + ')');
     fd.append('_lang', 'de');
     fd.append('name', kontakt.name);
     fd.append('email', kontakt.email);
     fd.append('unternehmen', kontakt.unternehmen);
     fd.append('einwilligung', 'Ja, Kontakt per E-Mail zum Ergebnis gewünscht');
-    fd.append('nachricht',
-      'Konstellation: ' + k.titel + '\n' +
-      'Markenauftritt Potenzial: ' + score + ' von 100 (' + stufe.titel + ')\n\n' +
-      zeilen.map(function (z) { return z[0] + ': ' + z[1]; }).join('\n') + '\n\nAntworten:\n' +
-      liste.map(function (f, i) { return (i + 1) + '. ' + f.frage + '\n   ' + f.a[antworten[f.id]].t; }).join('\n'));
+    fd.append('nachricht', 'Ergebnis: ' + TYPEN[typ].name + '\n\nAntworten:\n' +
+      FRAGEN.map(function (f, n) { return (n + 1) + '. ' + f.frage + '\n   ' + f.a[antworten[n]].t; }).join('\n'));
     status.textContent = 'Dein Ergebnis wird an uns gesendet …';
     fetch(ZIEL, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'omit' })
       .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success !== true) throw new Error(); }); })
@@ -398,9 +382,13 @@
   }
 
   $('mc-neu').addEventListener('click', function () {
-    if (laufend) { cancelAnimationFrame(laufend); laufend = null; }
-    antworten = {}; verlauf = []; aktuell = 0;
+    antworten = []; aktuell = 0;
     zeige(start);
     oben();
   });
+
+  // Nur zum Prüfen in der lokalen Vorschau: window.__schnelltest.typ(antworten)
+  if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+    window.__schnelltest = { TYPEN: TYPEN, typ: function (a) { antworten = a; return TYPEN[typBestimmen()].name; } };
+  }
 })();
