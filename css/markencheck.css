@@ -148,3 +148,28 @@
   .druck__antworten dd{margin:0}
   .druck__fuss{margin:6mm 0 0;font-size:8.5pt;color:#6B6B75;text-align:center}
 }
+
+/* Vorab: Karussell mit einigen Personas als Teaser, nur Bild und Name. Läuft langsam endlos, hält beim Darüberfahren an. */
+.mcheck__start{text-align:center}
+.mcheck__start .mcheck__text{margin:0 auto;max-width:36rem}
+.mcheck__start .mcheck__nav{justify-content:center}
+.mcheck__start .mcheck__buchung{margin:20px auto 0;max-width:36rem;text-align:left}
+.teaser{margin:-8px -44px 34px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.teaser__band{display:flex;width:max-content;margin:0;padding:8px 0 14px;list-style:none;animation:teaserLauf 46s linear infinite}
+.teaser:hover .teaser__band{animation-play-state:paused}
+@keyframes teaserLauf{to{transform:translateX(-50%)}}
+.teaser__karte{flex:none;width:168px;margin-right:22px;display:flex;flex-direction:column;align-items:center;gap:12px}
+.teaser__karte:nth-child(odd){translate:0 10px}
+.teaser__bild{display:block;width:100%;aspect-ratio:3/4;padding:14px;background:#F3F3F4;border:2px solid var(--hard);border-radius:18px;box-shadow:4px 4px 0 var(--hard)}
+.teaser__bild img{display:block;width:100%;height:100%;object-fit:contain}
+.teaser__name{font:400 22px/1.1 "UnifrakturMaguntia","Old English Text MT",serif;color:var(--accent)}
+@media (max-width:700px){
+  .teaser{margin:-4px -20px 26px}
+  .teaser__karte{width:132px;margin-right:16px}
+  .teaser__bild{padding:10px;border-radius:14px;box-shadow:3px 3px 0 var(--hard)}
+  .teaser__name{font-size:19px}
+}
+@media (prefers-reduced-motion:reduce){
+  .teaser{overflow-x:auto;scrollbar-width:none}
+  .teaser__band{animation:none}
+}
