@@ -137,8 +137,6 @@
 .mcheck__skip{border:0;background:none;padding:10px 0;font:500 16px/1 var(--f-sans);color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
 .mcheck__skip:hover{color:var(--ink)}
 .mcheck__skiphinweis{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
-.mcheck__geschaetzt{margin:0 auto 14px;max-width:40rem;text-align:center}
-.mcheck__geschaetzt[hidden]{display:none}
 /* Nach dem Überblick: Ergebnistext und Buttons ganz unten */
 .mcheck__abschluss{margin-top:48px;padding-top:32px;border-top:2px solid var(--hard);text-align:center}
 .mcheck__auswertung .mcheck__label{text-align:left}

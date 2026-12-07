@@ -194,12 +194,6 @@
         d.appendChild(dt); d.appendChild(dd); ziel.appendChild(d);
       });
     });
-    var weg = anzahlUebersprungen();
-    var geschaetzt = $('mc-geschaetzt');
-    geschaetzt.hidden = !weg;
-    geschaetzt.textContent = weg === FRAGEN.length
-      ? '(Du hast alle Fragen übersprungen, diese Persona ist also frei geschätzt. Nimm sie mit einem Augenzwinkern.)'
-      : '(Du hast ' + (weg === 1 ? 'eine Frage' : weg + ' Fragen') + ' übersprungen, das Ergebnis ist deshalb etwas mehr geschätzt. Ohnehin ist es eher ein spielerischer Eindruck als eine endgültige Einordnung.)';
     mitschickenVorbereiten(typ);
     druckVorbereiten(typ);
     zeige(ergebnisBox);
