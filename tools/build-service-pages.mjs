@@ -16,6 +16,15 @@ const plus = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"
 const questions = tab => tab.qa.map(q => `<details><summary>${escape(q.q)}${plus}</summary><p>${escape(q.a)}</p></details>`).join('\n');
 const footerLinks = offers.map(o => `<li><a href="/${o.key}">${escape(o.name)}</a></li>`).join('');
 
+function bookingLinks(html, source) {
+  const url = new URL('https://cal.com/laraundjohanna/erstgespraech');
+  url.searchParams.set('utm_source', 'laraundjohanna.de');
+  url.searchParams.set('utm_medium', 'website');
+  url.searchParams.set('utm_campaign', 'erstgespraech');
+  url.searchParams.set('utm_content', source);
+  return html.replace(/href="https:\/\/cal\.com\/laraundjohanna\/erstgespraech(?:\?[^"]*)?"/g, `href="${escape(url.href)}"`);
+}
+
 let home = read('index.html');
 const cards = offers.filter(o => o.key !== 'beratung-und-einstieg').map(o => {
   const linkLabel = servicePages[o.key]?.linkLabel || 'Pakete ansehen';
@@ -33,6 +42,7 @@ if (home.includes('<!-- faq:start -->')) home = home.replace(/<!-- faq:start -->
 else home = home.replace('<div class="qa" role="tabpanel" id="qa" aria-live="polite"></div>', `<div class="qa" id="qa">${faqBlock}</div>`);
 home = home.replace(/<!-- Paket-Popup -->[\s\S]*?<\/dialog>\s*/, '');
 if (!home.includes('css/service.css')) home = home.replace('</head>', '<link rel="stylesheet" href="css/service.css?v=20261118-leistungsseiten">\n</head>');
+home = bookingLinks(home, 'startseite');
 write('index.html', home);
 
 function packageCard(o, p) {
@@ -91,6 +101,8 @@ ${contact}
   page = page.replace(/(<a class="wordmark" href=")#top/, '$1/');
   page = page.replace(/<!-- Galerie-Lightbox -->[\s\S]*?<\/dialog>\s*/, '');
   if (content) page = page.replace('css/service.css?v=20261118-leistungsseiten', 'css/service.css?v=20261207-leistungsseiten');
+  page = page.replace(/(<input type="hidden" name="anfrageseite" value=")[^"]*(">)/, `$1/${o.key}$2`);
+  page = bookingLinks(page, o.key);
   write(`${o.key}.html`, page);
 }
 const urls = ['', 'impressum', 'datenschutz', ...offers.map(o => o.key)];
