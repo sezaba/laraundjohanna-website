@@ -640,3 +640,12 @@ html.is-loading body{overflow:hidden}
 .ai-badge:hover{transform:translateY(50%) scale(1.05)}
 @media (max-width:900px){.ai-badge{width:76px;right:20px}}
 @media (prefers-reduced-motion:reduce){.ai-badge{transition:none}}
+/* Mini Knopf für den Klick-Sound: laut, leise, aus */
+.ton{position:fixed;left:16px;bottom:16px;z-index:50;width:36px;height:36px;display:flex;align-items:center;justify-content:center;padding:0;border:2px solid var(--ink);border-radius:50%;background:var(--page);color:var(--ink);cursor:pointer;box-shadow:2px 2px 0 var(--hard);transition:transform .2s ease}
+.ton:hover,.ton:focus-visible{transform:scale(1.08)}
+.ton .ton__aus{display:none}
+.ton[data-stufe="leise"] .ton__welle2{display:none}
+.ton[data-stufe="aus"] .ton__welle1,.ton[data-stufe="aus"] .ton__welle2{display:none}
+.ton[data-stufe="aus"] .ton__aus{display:inline}
+@media (max-width:640px){.ton{left:12px;bottom:12px;width:32px;height:32px}}
+@media print{.ton{display:none}}
