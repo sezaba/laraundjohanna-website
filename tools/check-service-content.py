@@ -50,10 +50,6 @@ for section in ['galerie', 'ueber-uns', 'kontakt']:
     old_section, new_section = Content(), Content()
     old_section.feed(re.search(pattern, old_home)[0])
     current_section = re.search(pattern, home)[0]
-    # The portfolio link is the only authorized addition to the existing gallery.
-    if section == 'galerie':
-        current_section, removed = re.subn(r'<div class="gal-portfolio"[^>]*><a class="btn btn--outline" href="/portfolio">Mehr anzeigen</a></div>', '', current_section)
-        assert removed == 1, 'Expected exactly one portfolio link'
     new_section.feed(current_section)
     assert old_section.texts == new_section.texts and old_section.alts == new_section.alts, section
 dialog = r'<dialog class="pop pop--kontakt"[\s\S]*?</dialog>'
