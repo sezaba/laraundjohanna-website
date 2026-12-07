@@ -139,3 +139,25 @@ Rechtstexte anpassen, wenn sich Anbieterangaben, Hosting oder eingesetzte Dienst
 erteilte Umsatzsteuer-/Wirtschafts-Identifikationsnummern und Registerangaben sowie die
 bestehenden Auftragsverarbeitungsvereinbarungen. Keine Zugangsdaten, Vertragsunterlagen
 oder internen Projektdateien hochladen.
+
+## Anfragen und Buchungen den Seiten zuordnen
+
+Das Kontaktformular enthält das Feld `anfrageseite` mit dem festen Pfad der Seite,
+z. B. `/branding`. Form.taxi erhält das Feld erst zusammen mit einer abgeschickten
+Anfrage. Erfolgreich gespeicherte Anfragen lassen sich im Form.taxi-Posteingang
+oder dessen Export nach diesem Feld zuordnen. Angefangene oder fehlgeschlagene
+Anfragen zählen nicht als bestätigte Kontakte.
+
+Die Cal.com-Links tragen feste UTM-Angaben: `utm_source=laraundjohanna.de`,
+`utm_medium=website`, `utm_campaign=erstgespraech`, `utm_content=<Seite>`.
+Der Generator setzt sie je Seite; Startseite heißt `startseite`. Sowohl das
+Buchungsfenster als auch der Link zum Öffnen im neuen Tab behalten diese Angaben.
+Cal.com speichert die Standard-UTM-Werte bei Buchungen; sie stehen für den Host
+in den Buchungsdetails. Abgesagte und verschobene Termine bei Auswertungen
+berücksichtigen, keine Mehrfachzählung desselben Gesprächs.
+
+Das ist eine Zuordnung nach auslösender Website-Seite, keine Messung von
+Besucherzahlen oder der ursprünglichen Suchmaschine. Es gibt keine zusätzlichen
+Cookies, Besucherkennungen, Analytics-Pixel oder laufenden Analyseanfragen.
+Die Insights-Gesamtauswertung von Cal.com ist im aktuellen Konto kostenpflichtig;
+ein Upgrade wurde nicht aktiviert.

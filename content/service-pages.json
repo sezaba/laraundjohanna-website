@@ -17,7 +17,7 @@
       },
       {
         "heading": "Wir setzen es um.",
-        "text": "Bei Website komplett führen wir ein Interview mit euch und erarbeiten daraus die Texte. Wir bearbeiten eure Bilder, gestalten und erstellen die Website für Smartphone und Desktop. Was dazugehört und was es kostet, legen wir vor dem Start gemeinsam fest."
+        "text": "Bei Website komplett führen wir ein Interview mit euch und erarbeiten daraus die Texte. Wir bearbeiten eure Bilder, gestalten und erstellen die Website für Smartphone und Desktop. Der Paketpreis steht fest. Die Details klären wir vor dem Start. Zusätzliche Leistungen besprechen und kalkulieren wir separat."
       }
     ],
     "related": [
@@ -123,6 +123,70 @@
       },
       {
         "label": "Konzept und Creatives für eure Kampagne",
+        "href": "/meta-und-kampagnen"
+      }
+    ]
+  },
+  "linkedin": {
+    "title": "LinkedIn-Beratung & Personal Branding · Lara & Johanna",
+    "description": "Eure Gedanken, eure Sprache, euer Gesicht. Wir unterstützen eure Personal Brand auf LinkedIn mit Konzept, Videosetup und Begleitung. Kreativstudio aus Hamburg.",
+    "heading": "LinkedIn-Beratung",
+    "intro": "Ihr möchtet auf LinkedIn sichtbarer werden? Wir helfen euch, eure Personal Brand zu stärken. Mit euren Gedanken, eurer Sprache und eurem Gesicht. Im Kickoff schauen wir, wo ihr steht und welche Unterstützung zu euch passt.",
+    "linkLabel": "LinkedIn-Beratung ansehen",
+    "sectionHeading": "Euer Auftritt. Eure Stimme.",
+    "steps": [
+      {
+        "heading": "Mit euch anfangen.",
+        "text": "Wie nutzt ihr LinkedIn bisher? Was möchtet ihr zeigen und wen erreichen? Wir schauen gemeinsam auf euren Auftritt und klären, wo wir euch unterstützen können. Danach bekommt ihr ein individuelles Angebot mit klarem Umfang und Preis."
+      },
+      {
+        "heading": "Die Grundlage schaffen.",
+        "text": "Wir entwickeln ein Konzept für eure Personal Brand und helfen euch beim Einrichten eures Videosetups oder von Agenten mit KI. Wenn bezahlte Reichweite ein Thema ist, sprechen wir über Ziele, Budget und die nächsten Schritte."
+      },
+      {
+        "heading": "Dranbleiben.",
+        "text": "Wenn ihr Begleitung möchtet, können wir einmal im Monat zu euch kommen und Fotos oder Videos aufnehmen. Wir unterstützen euch dabei mit Regie und Beratung. Was dazugehört und was es kostet, steht in eurem Angebot."
+      }
+    ],
+    "related": [
+      {
+        "label": "Mehr zu KI-Schulungen fürs Team",
+        "href": "/ki-schulungen"
+      },
+      {
+        "label": "Mehr zu Branding",
+        "href": "/branding"
+      }
+    ]
+  },
+  "app-design": {
+    "title": "App-Design & klickbare Prototypen · Lara & Johanna",
+    "description": "Ihr habt eine Idee für eine App? Wir entwickeln Gestaltung, Moods und klickbare Prototypen. Mit klaren Paketen und Festpreisen. Kreativstudio aus Hamburg.",
+    "heading": "App-Design & Prototypen",
+    "intro": "Ihr habt eine Idee für eine App? Wir machen sie sichtbar. Mit einem Gestaltungskonzept, ersten Ansichten und einem klickbaren Prototypen. Gemeinsam schauen wir, was eure App braucht und welches Paket zu euch passt.",
+    "linkLabel": "App-Design & Prototypen",
+    "sectionHeading": "Von eurer Idee zum Prototypen.",
+    "steps": [
+      {
+        "heading": "Was soll eure App können?",
+        "text": "Wir starten mit einem gemeinsamen Workshop. Ihr erzählt von eurer Idee, wir fragen nach und denken mit. Welche Ansichten eure App braucht, halten wir vor der Umsetzung gemeinsam in einer Liste fest."
+      },
+      {
+        "heading": "Die Richtung festlegen.",
+        "text": "Mit Moods entwickeln wir Brandingansätze für eure App. Ein statischer Teaser zeigt, wie sie aussehen könnte. Das ist der Inhalt des App Design Konzepts und zugleich die Grundlage für den App Prototyp."
+      },
+      {
+        "heading": "Abläufe ausprobieren.",
+        "text": "Im Paket App Prototyp übertragen wir die freigegebene Gestaltung auf die vereinbarten Screens und verbinden sie zu einem klickbaren Prototypen. Damit könnt ihr die Abläufe ausprobieren, zeigen und besprechen. Der Paketpreis steht fest. Zusätzliche Leistungen wie App Store Vorschaubilder oder eine Kampagne vereinbaren wir separat."
+      }
+    ],
+    "related": [
+      {
+        "label": "Arbeiten aus dem Studio ansehen",
+        "href": "/#galerie"
+      },
+      {
+        "label": "Konzept und Creatives für euren App-Start",
         "href": "/meta-und-kampagnen"
       }
     ]

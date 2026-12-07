@@ -53,7 +53,8 @@ for section in ['galerie', 'ueber-uns', 'kontakt']:
     new_section.feed(current_section)
     assert old_section.texts == new_section.texts and old_section.alts == new_section.alts, section
 dialog = r'<dialog class="pop pop--kontakt"[\s\S]*?</dialog>'
-assert re.search(dialog, old_home)[0] == re.search(dialog, home)[0], 'Contact form changed'
+current_dialog = re.sub(r'\n<input type="hidden" name="anfrageseite" value="/">', '', re.search(dialog, home)[0])
+assert re.search(dialog, old_home)[0] == current_dialog, 'Contact form changed beyond source attribution'
 
 service_pages = json.loads((root / 'content/service-pages.json').read_text())
 for offer in data['offers']:

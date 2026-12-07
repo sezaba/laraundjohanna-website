@@ -23,7 +23,7 @@
       </div>
       <footer class="booking-dialog__footer">
         <span>Buchung über Cal.com · <a href="datenschutz.html#terminbuchung" target="_blank" rel="noopener">Datenschutz</a></span>
-        <a href="${bookingUrl}" target="_blank" rel="noopener noreferrer">Buchung in neuem Tab öffnen</a>
+        <a data-booking-external href="${bookingUrl}" target="_blank" rel="noopener noreferrer">Buchung in neuem Tab öffnen</a>
       </footer>`;
     document.body.append(dialog);
     dialog.querySelector('button').addEventListener('click', () => dialog.close());
@@ -53,6 +53,11 @@
     if (!dialog) createDialog();
     if (dialog.open) return;
 
+    // Use the page-specific link for both the iframe and its external fallback.
+    // These tags describe our own page, never a visitor or their URL parameters.
+    const sourceUrl = new URL(trigger.href);
+    if (sourceUrl.origin !== 'https://cal.com' || sourceUrl.pathname !== '/laraundjohanna/erstgespraech') return;
+    dialog.querySelector('[data-booking-external]').href = sourceUrl.href;
     opener = trigger;
     previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
@@ -73,7 +78,11 @@
       status.textContent = 'Die Termine konnten nicht geladen werden. Bitte öffnet die Buchung über den Link unten in einem neuen Tab.';
     }, { once: true });
     // No Cal.com connection is made until the visitor opens the booking window.
-    frame.src = `${bookingUrl}?embed=true&theme=light&layout=month_view`;
+    const frameUrl = new URL(sourceUrl.href);
+    frameUrl.searchParams.set('embed', 'true');
+    frameUrl.searchParams.set('theme', 'light');
+    frameUrl.searchParams.set('layout', 'month_view');
+    frame.src = frameUrl.href;
     dialog.querySelector('.booking-dialog__content').append(frame);
     dialog.showModal();
     loadingTimer = setTimeout(() => {
