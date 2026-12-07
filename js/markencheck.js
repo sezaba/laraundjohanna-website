@@ -213,7 +213,7 @@
     var link = $('mc-mitschicken');
     var url = new URL(link.href);
     var weg = anzahlUebersprungen();
-    var notiz = 'Schnelltest: ' + TYPEN[typ].name + (weg ? ' (' + weg + ' von ' + FRAGEN.length + ' Fragen übersprungen)' : '') + '\n\n' +
+    var notiz = 'Assessment: ' + TYPEN[typ].name + (weg ? ' (' + weg + ' von ' + FRAGEN.length + ' Fragen übersprungen)' : '') + '\n\n' +
       FRAGEN.map(function (f, n) { return f.kurz + ': ' + antwortText(n); }).join('\n');
     url.searchParams.set('notes', notiz);
     link.href = url.href;
@@ -229,7 +229,7 @@
   }
   $('mc-pdf').addEventListener('click', function () {
     var titel = document.title;
-    document.title = 'Schnelltest ' + TYPEN[ergebnisTyp].name + ' · Lara & Johanna';
+    document.title = 'Assessment ' + TYPEN[ergebnisTyp].name + ' · Lara & Johanna';
     var bild = $('mc-druck-bild');
     var drucken = function () { window.print(); document.title = titel; };
     if (bild.complete) drucken(); else bild.addEventListener('load', drucken, { once: true });
