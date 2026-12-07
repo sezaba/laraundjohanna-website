@@ -113,7 +113,7 @@
   }
 
   // Das Persona Karussell oben gehört nur zum Einstieg
-  function zeige(el) { [start, fragenBox, ergebnisBox].forEach(function (s) { s.hidden = s !== el; }); document.getElementById('mc-teaser').hidden = el !== start; }
+  function zeige(el) { [start, fragenBox, ergebnisBox].forEach(function (s) { s.hidden = s !== el; }); document.getElementById('mc-teaser').hidden = el !== start; $('mcheck').classList.toggle('mcheck__karte--frei', el === ergebnisBox); }
   function oben() { $('mcheck').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
   $('mc-los').addEventListener('click', function () {
@@ -204,7 +204,7 @@
     druckVorbereiten(typ);
     zeige(ergebnisBox);
     oben();
-    rad.zeigen(typ);
+    personaZeigen(typ);
   }
 
   /* Weg 1: Ergebnis beim Erstgespräch mitschicken. Cal.com füllt das Notizfeld über den Parameter notes vor.
@@ -235,169 +235,25 @@
     if (bild.complete) drucken(); else bild.addEventListener('load', drucken, { once: true });
   });
 
-  /* ---------- Sternbild Scheibe ----------
-     Hinten eine drehbare Scheibe mit den zehn Figuren, davor eine dunkle Platte mit einem Fenster.
-     Beim Ergebnis dreht sich nichts: die Scheibe steht schon richtig, Platte, Figur und Text erscheinen nacheinander.
-     Danach kann man selbst drehen (Pfeile, Wischen, Pfeiltasten). */
-  var rad = (function () {
-    var W = 1080, CX = 540, CY = 1400;
-    var R_DISC = 1120, R_PLATE = 1060, R_FIG = 760, R_TXT = 1083;
-    var HOLE_Y = CY - R_FIG, HOLE_W = 360, HOLE_H = 470, HOLE_RAD = 36;
-    var STEP = 360 / TYPEN.length, SUN = R_PLATE * 2 - 40;
-    var OBEN = 150, UNTEN = 930; // sichtbarer Ausschnitt der Bühne
-    var NS = 'http://www.w3.org/2000/svg';
-
-    var box = $('mc-rad'), buehne = box.querySelector('.rad__buehne'), welt = box.querySelector('.rad__welt');
-    var nameEl = $('mc-titel'), textEl = $('mc-text'), markeEl = $('mc-marke'), heimBtn = $('mc-heim');
-    var scheibe, muster, ergebnisIdx = 0, pos = 0, ziel = 0, anim = null, gebaut = false;
-
-    function rrect(o) {
-      var w = HOLE_W / 2 + o, h = HOLE_H / 2 + o, r = HOLE_RAD + o, x0 = CX - w, y0 = HOLE_Y - h;
-      return 'M ' + (x0 + r) + ' ' + y0 + ' H ' + (CX + w - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (CX + w) + ' ' + (y0 + r) +
-        ' V ' + (HOLE_Y + h - r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + (CX + w - r) + ' ' + (HOLE_Y + h) +
-        ' H ' + (x0 + r) + ' A ' + r + ' ' + r + ' 0 0 1 ' + x0 + ' ' + (HOLE_Y + h - r) + ' V ' + (y0 + r) +
-        ' A ' + r + ' ' + r + ' 0 0 1 ' + (x0 + r) + ' ' + y0 + ' Z';
-    }
-    var PLATTE = 'M ' + (CX - R_PLATE) + ' ' + CY + ' a ' + R_PLATE + ' ' + R_PLATE + ' 0 1 0 ' + (R_PLATE * 2) + ' 0 a ' + R_PLATE + ' ' + R_PLATE + ' 0 1 0 ' + (-R_PLATE * 2) + ' 0 Z';
-
-    function bauen() {
-      if (gebaut) return;
-      gebaut = true;
-      var html = '<div class="rad__scheibe" style="left:' + (CX - R_DISC) + 'px;top:' + (CY - R_DISC) + 'px;width:' + (R_DISC * 2) + 'px;height:' + (R_DISC * 2) + 'px">';
-      TYPEN.forEach(function (t, i) {
-        html += '<div class="rad__figur" style="left:' + (R_DISC - 165) + 'px;top:' + (R_DISC - R_FIG - 215) + 'px;transform-origin:165px ' + (R_FIG + 215) + 'px;transform:rotate(' + (i * STEP) + 'deg)">' +
-          '<img src="assets/img/schnelltest/' + (i < 9 ? '0' : '') + (i + 1) + '.png" alt="" loading="' + (i ? 'lazy' : 'eager') + '" decoding="async"></div>' +
-          '<i class="rad__strich" style="left:' + (R_DISC - 0.75) + 'px;transform-origin:0.75px ' + (R_DISC - 8) + 'px;transform:rotate(' + (i * STEP + STEP / 2) + 'deg)"></i>';
-      });
-      html += '<svg class="rad__rand" width="' + (R_DISC * 2) + '" height="' + (R_DISC * 2) + '"><defs><path id="rad-bogen" d="M ' + (R_DISC - R_TXT) + ' ' + R_DISC + ' A ' + R_TXT + ' ' + R_TXT + ' 0 0 1 ' + (R_DISC + R_TXT) + ' ' + R_DISC + '"/></defs>';
-      TYPEN.forEach(function (t, i) {
-        html += '<g transform="rotate(' + (i * STEP) + ' ' + R_DISC + ' ' + R_DISC + ')"><text><textPath href="#rad-bogen" startOffset="50%" text-anchor="middle">' + t.name + '</textPath></text></g>';
-      });
-      html += '</svg></div>';
-      // Zeiger über dem Fenster
-      html += '<img class="rad__zeiger" src="assets/img/schnelltest/pfeil.png" alt="" width="72" height="113" style="left:' + (CX - 36) + 'px;top:' + (CY - R_DISC - 96) + 'px">';
-      // Platte mit Fenster, Sonnenmuster dreht mit der Scheibe
-      html += '<svg class="rad__platte" width="' + W + '" height="1350" viewBox="0 0 ' + W + ' 1350">' +
-        '<defs><linearGradient id="rad-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="' + (HOLE_Y - 40) + '" x2="0" y2="' + (UNTEN - 20) + '"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="rad-maske"><rect width="' + W + '" height="1350" fill="url(#rad-verlauf)"/></mask><clipPath id="rad-clip"><path clip-rule="evenodd" d="' + PLATTE + ' ' + rrect(40) + '"/></clipPath></defs>' +
-        '<path class="rad__platte-flaeche" fill-rule="evenodd" d="' + PLATTE + ' ' + rrect(0) + '"/>' +
-        '<g clip-path="url(#rad-clip)" mask="url(#rad-maske)"><g class="rad__muster"><image href="assets/img/schnelltest/muster.png" x="' + (CX - SUN / 2) + '" y="' + (CY - SUN / 2) + '" width="' + SUN + '" height="' + SUN + '"/></g></g>' +
-        '<path class="rad__linie" pathLength="1" d="' + rrect(0) + '"/><path class="rad__linie rad__linie--hell rad__linie--zieh" pathLength="1" d="' + rrect(16) + '"/>' +
-        '<path class="rad__linie rad__linie--hell rad__linie--lauf" d="' + rrect(32) + '"/></svg>';
-      welt.innerHTML = html;
-      scheibe = welt.querySelector('.rad__scheibe');
-      muster = welt.querySelector('.rad__muster');
-      new ResizeObserver(skalieren).observe(buehne);
-      skalieren();
-      bedienung();
-    }
-
-    // Auf schmalen Bildschirmen wird enger um das Fenster geschnitten, damit die Figur groß genug bleibt
-    function skalieren() {
-      var breite = buehne.clientWidth < 520 ? 720 : W, x0 = (W - breite) / 2, k = buehne.clientWidth / breite;
-      buehne.style.height = ((UNTEN - OBEN) * k) + 'px';
-      welt.style.transform = 'scale(' + k + ') translate(' + (-x0) + 'px,' + (-OBEN) + 'px)';
-    }
-
-    function drehen(p) {
-      pos = p;
-      scheibe.style.transform = 'rotate(' + (-p * STEP) + 'deg)';
-      muster.setAttribute('transform', 'rotate(' + (-p * STEP) + ' ' + CX + ' ' + CY + ')');
-    }
-
-    function idxVon(p) { return ((Math.round(p) % TYPEN.length) + TYPEN.length) % TYPEN.length; }
-
-    var textIdx = -1, textTimer;
-    function textSetzen(i, sofort) {
-      if (i === textIdx) return;
-      textIdx = i;
-      var anzeigen = function () {
-        nameEl.textContent = TYPEN[i].name;
-        textEl.textContent = TYPEN[i].text;
-        var eigenes = i === ergebnisIdx;
-        markeEl.textContent = eigenes ? 'Deine Persona' : 'Eine andere Persona';
-        heimBtn.hidden = eigenes;
-        box.classList.toggle('rad--fremd', !eigenes);
-        box.querySelector('.rad__text').classList.remove('is-weg');
-      };
-      clearTimeout(textTimer);
-      if (sofort) { anzeigen(); return; }
-      box.querySelector('.rad__text').classList.add('is-weg');
-      textTimer = setTimeout(anzeigen, 220);
-    }
-
-    function easeInOutQuart(t) { return t < .5 ? 8 * t * t * t * t : 1 - Math.pow(-2 * t + 2, 4) / 2; }
-
-    function nach(z, dauer) {
-      ziel = z;
-      if (anim) cancelAnimationFrame(anim);
-      var von = pos, t0 = performance.now();
-      if (matchMedia('(prefers-reduced-motion: reduce)').matches) dauer = 0;
-      textSetzen(idxVon(z));
-      function bild(t) {
-        var e = dauer ? Math.min(1, (t - t0) / dauer) : 1;
-        drehen(von + (z - von) * easeInOutQuart(e));
-        anim = e < 1 ? requestAnimationFrame(bild) : null;
-      }
-      anim = requestAnimationFrame(bild);
-    }
-
-    function bedienung() {
-      box.querySelector('.rad__pfeil--zurueck').addEventListener('click', function () { nach(Math.round(ziel) - 1, 900); });
-      box.querySelector('.rad__pfeil--weiter').addEventListener('click', function () { nach(Math.round(ziel) + 1, 900); });
-      heimBtn.addEventListener('click', function () {
-        // kürzester Weg zurück zum eigenen Ergebnis
-        var d = ((ergebnisIdx - idxVon(ziel)) % TYPEN.length + TYPEN.length) % TYPEN.length;
-        if (d > TYPEN.length / 2) d -= TYPEN.length;
-        nach(Math.round(ziel) + d, 700 + Math.abs(d) * 120);
-      });
-      buehne.addEventListener('keydown', function (e) {
-        if (e.key === 'ArrowRight') { e.preventDefault(); nach(Math.round(ziel) + 1, 900); }
-        if (e.key === 'ArrowLeft') { e.preventDefault(); nach(Math.round(ziel) - 1, 900); }
-      });
-      // Wischen oder Ziehen: waagerecht dreht die Scheibe, senkrecht scrollt die Seite
-      var x0 = null, p0 = 0, gezogen = false;
-      buehne.addEventListener('pointerdown', function (e) {
-        if (e.target.closest('button')) return;
-        x0 = e.clientX; p0 = pos; gezogen = false;
-        if (anim) { cancelAnimationFrame(anim); anim = null; }
-      });
-      buehne.addEventListener('pointermove', function (e) {
-        if (x0 === null) return;
-        var dx = e.clientX - x0;
-        if (!gezogen && Math.abs(dx) < 6) return;
-        if (!gezogen) { gezogen = true; buehne.setPointerCapture(e.pointerId); }
-        // eine Fensterbreite Ziehen entspricht einem Typ
-        var p = p0 - dx / (HOLE_W * parseFloat(welt.style.transform.slice(6)));
-        drehen(p);
-        textSetzen(idxVon(p));
-      });
-      function loslassen() {
-        if (x0 === null) return;
-        x0 = null;
-        if (gezogen) nach(Math.round(pos), 450);
-      }
-      buehne.addEventListener('pointerup', loslassen);
-      buehne.addEventListener('pointercancel', loslassen);
-    }
-
-    return {
-      zeigen: function (i) {
-        bauen();
-        ergebnisIdx = i;
-        if (anim) { cancelAnimationFrame(anim); anim = null; }
-        drehen(i); ziel = i;
-        textIdx = -1;
-        textSetzen(i, true);
-        // Reveal ohne Drehung: Platte steigt auf, Figur erscheint im Fenster, dann Name und Text
-        box.classList.remove('is-da');
-        $('mc-auswertung').classList.remove('is-da');
-        void box.offsetWidth;
-        box.classList.add('is-da');
-        var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
-        setTimeout(function () { $('mc-auswertung').classList.add('is-da'); nameEl.focus({ preventScroll: true }); }, ruhig ? 0 : 2600);
-      }
+  /* ---------- Ergebnis: schlicht die Illustration der Persona, darunter Name und Beschreibung ----------
+     Kleiner Auftritt: Bild blendet weich ein, dann Name und Text, danach der Rest. */
+  function personaZeigen(i) {
+    var box = $('mc-persona'), bild = $('mc-bild');
+    bild.src = 'assets/img/schnelltest/' + (i < 9 ? '0' : '') + (i + 1) + '.png';
+    bild.alt = 'Illustration: ' + TYPEN[i].name;
+    $('mc-titel').textContent = TYPEN[i].name;
+    $('mc-text').textContent = TYPEN[i].text;
+    box.classList.remove('is-da');
+    $('mc-auswertung').classList.remove('is-da');
+    void box.offsetWidth;
+    var los = function () {
+      box.classList.add('is-da');
+      var ruhig = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      setTimeout(function () { $('mc-auswertung').classList.add('is-da'); $('mc-titel').focus({ preventScroll: true }); }, ruhig ? 0 : 1500);
     };
-  })();
+    // erst zeigen, wenn das Bild geladen ist, damit der Auftritt nicht ins Leere geht
+    if (bild.complete && bild.naturalWidth) los(); else { bild.addEventListener('load', los, { once: true }); bild.addEventListener('error', los, { once: true }); }
+  }
 
   $('mc-neu').addEventListener('click', function () {
     antworten = []; aktuell = 0;
