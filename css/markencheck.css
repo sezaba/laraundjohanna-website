@@ -139,3 +139,7 @@
 .mcheck__skiphinweis{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
 .mcheck__geschaetzt{margin:0 auto 14px;max-width:40rem;text-align:center}
 .mcheck__geschaetzt[hidden]{display:none}
+/* Nach dem Überblick: Ergebnistext und Buttons ganz unten */
+.mcheck__abschluss{margin-top:48px;padding-top:32px;border-top:2px solid var(--hard);text-align:center}
+.mcheck__auswertung .mcheck__label{text-align:left}
+#mc-neu{display:block;margin:18px auto 0}
