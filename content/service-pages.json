@@ -62,5 +62,69 @@
         "href": "/websites"
       }
     ]
+  },
+  "branding": {
+    "title": "Branding & Corporate Design aus Hamburg · Lara & Johanna",
+    "description": "Ein neues Logo oder ein neuer Auftritt? Wir entwickeln Branding und Corporate Design. Mit klaren Paketen und Festpreisen. Kreativstudio aus Hamburg.",
+    "heading": "Branding aus Hamburg",
+    "intro": "Ihr braucht ein Logo? Oder einen neuen Auftritt? Wir entwickeln mit euch, was zu eurem Unternehmen passt. Vom Logo über Farben und Schriften bis zu den Anwendungen. Ihr erzählt, wir denken mit und gestalten.",
+    "linkLabel": "Branding & Corporate Design",
+    "sectionHeading": "Von eurer Idee zum Auftritt.",
+    "steps": [
+      {
+        "heading": "Wo steht ihr gerade?",
+        "text": "Wir sprechen über euer Unternehmen, eure Ideen und das, was schon da ist. Braucht ihr einen neuen Anfang oder soll euer bestehendes Branding weiterentwickelt werden? Gemeinsam schauen wir, was sinnvoll ist."
+      },
+      {
+        "heading": "Was braucht eure Marke?",
+        "text": "Logo kompakt passt, wenn eure Ausrichtung schon steht und ihr ein Logo braucht. Mit der Markenbasis entwickeln wir ein zusammenhängendes Erscheinungsbild. In der Markenwelt gehen wir tiefer in Strategie und Tonalität und gestalten mehr Anwendungen."
+      },
+      {
+        "heading": "Damit ihr damit arbeiten könnt.",
+        "text": "Ihr bekommt die finalen Dateien für die vereinbarten Anwendungen. Bei der Markenbasis und der Markenwelt halten wir Farben, Schriften und Bildsprache in einem Styleguide fest. Welche Anwendungen dazugehören, legen wir vor dem Start gemeinsam fest."
+      }
+    ],
+    "related": [
+      {
+        "label": "Arbeiten aus dem Studio ansehen",
+        "href": "/#galerie"
+      },
+      {
+        "label": "Ihr braucht auch eine Website?",
+        "href": "/websites"
+      }
+    ]
+  },
+  "ki-schulungen": {
+    "title": "KI-Schulungen für Teams in Hamburg · Lara & Johanna",
+    "description": "KI für Ideen, Bilder, Texte und Gestaltung: Wir zeigen eurem Team passende Werkzeuge und konkrete Abläufe. Workshops bei euch in Hamburg oder online.",
+    "heading": "KI-Schulungen für euer Team",
+    "intro": "Ihr wollt KI in eurem Team nutzen? Wir zeigen euch, was damit im kreativen Alltag möglich ist. Mit Workshops zu Ideen, Bildern, Texten und Gestaltung. Bei euch in Hamburg oder online.",
+    "linkLabel": "KI-Workshops fürs Team",
+    "sectionHeading": "Mit euren Aufgaben anfangen.",
+    "steps": [
+      {
+        "heading": "Erst mal schauen, wo ihr steht.",
+        "text": "Welche Erfahrungen habt ihr mit KI? Welche Aufgaben kosten euch Zeit? Und was möchtet ihr selbst ausprobieren? Wir sprechen über euer Team und eure Abläufe. Danach bekommt ihr ein Angebot mit passenden Themen, klarem Umfang und Preis."
+      },
+      {
+        "heading": "An konkreten Aufgaben üben.",
+        "text": "Zum Beispiel Ideen zu einem Moodboard entwickeln, Bilder passend zu eurer Marke gestalten oder Varianten für Headlines erarbeiten. Wir wählen die Werkzeuge und Übungen passend zu euren Zielen. Wenn es dazu passt, arbeiten wir mit eurem Branding und ausgewählten Aufgaben aus eurem Unternehmen."
+      },
+      {
+        "heading": "Selbst machen. Besser beurteilen.",
+        "text": "Ihr probiert die Abläufe selbst aus und lernt, Ergebnisse gezielter zu beurteilen und zu verbessern. Dazu gehört auch der Umgang mit Urheberrechten, Datenschutz und vertraulichen Inhalten. Welche Materialien ihr mitnehmt und ob eine Nachbereitung dazugehört, vereinbaren wir vorab."
+      }
+    ],
+    "related": [
+      {
+        "label": "Mehr zu Branding",
+        "href": "/branding"
+      },
+      {
+        "label": "Konzept und Creatives für eure Kampagne",
+        "href": "/meta-und-kampagnen"
+      }
+    ]
   }
 }

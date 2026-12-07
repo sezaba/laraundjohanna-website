@@ -77,7 +77,8 @@ for offer in data['offers']:
     assert parser.faq == [[q['q'], q['a']] for q in tab['qa']], f"FAQ copy differs: {offer['key']}"
     for key in ['name', 'short', 'intro', 'note', 'cta']:
         if offer.get(key):
-            expected_copy = service_pages.get(offer['key'], {}).get('heading', offer[key]) if key == 'name' else offer[key]
+            page_field = {'name': 'heading', 'intro': 'intro'}.get(key)
+            expected_copy = service_pages.get(offer['key'], {}).get(page_field, offer[key]) if page_field else offer[key]
             assert expected_copy in parser.texts, f"Missing copy: {offer['key']}, {key}"
     assert html.count('<h1>') == 1
     assert f'<link rel="canonical" href="https://laraundjohanna.de/{offer["key"]}">' in html
