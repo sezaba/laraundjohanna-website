@@ -123,7 +123,7 @@
       },
       {
         "label": "Konzept und Creatives für eure Kampagne",
-        "href": "/meta-und-kampagnen"
+        "href": "/social-media#kampagnen"
       },
       {
         "label": "Strategie und Betreuung für eure Social-Media-Kanäle",
@@ -209,16 +209,16 @@
       },
       {
         "label": "Konzept und Creatives für euren App-Start",
-        "href": "/meta-und-kampagnen"
+        "href": "/social-media#kampagnen"
       }
     ]
   },
   "social-media": {
-    "title": "Social-Media-Strategie & Betreuung aus Hamburg · laraundjohanna",
-    "description": "Ihr wollt Social Media machen? Wir helfen mit Strategie, Redaktionsplanung, Texten, Gestaltung und laufender Betreuung. Kreativstudio aus Hamburg.",
-    "heading": "Social Media für euer Unternehmen",
-    "intro": "Ihr wollt Social Media machen, aber im Alltag bleibt es liegen? Wir entwickeln mit euch eine Strategie, planen Inhalte und kümmern uns auf Wunsch um die laufende Betreuung. Gemeinsam schauen wir, was zu euch passt und was ihr selbst übernehmen möchtet.",
-    "linkLabel": "Social-Media-Strategie & Betreuung",
+    "title": "Social Media, Betreuung & Kampagnen aus Hamburg · laraundjohanna",
+    "description": "Strategie und laufende Betreuung für eure Social-Media-Kanäle oder Konzept und Creatives für eure Kampagne. Zwei Leistungen, ein Kreativstudio aus Hamburg.",
+    "heading": "Social Media & Kampagnen",
+    "intro": "Ihr wollt regelmäßig etwas von euch zeigen? Oder plant ihr eine Kampagne? Wir unterstützen euch bei beidem. Hier findet ihr zwei unterschiedliche Leistungen: Strategie und laufende Betreuung für eure Kanäle sowie Konzept und Creatives für eure Anzeigen.",
+    "linkLabel": "Social Media & Kampagnen ansehen",
     "sectionHeading": "Ein Plan, der in euren Alltag passt.",
     "steps": [
       {
@@ -238,10 +238,22 @@
       {
         "label": "LinkedIn für eure Personal Brand",
         "href": "/linkedin"
+      }
+    ],
+    "sections": [
+      {
+        "key": "social-media",
+        "id": "betreuung",
+        "heading": "Strategie & laufende Betreuung",
+        "intro": "Ihr wollt Social Media machen, aber im Alltag bleibt es liegen? Wir entwickeln mit euch eine Strategie, planen Inhalte und kümmern uns auf Wunsch um die laufende Betreuung. Gemeinsam schauen wir, was zu euch passt und was ihr selbst übernehmen möchtet.",
+        "faqHeading": "Fragen zur Strategie & Betreuung"
       },
       {
-        "label": "Konzept und Creatives für Anzeigen",
-        "href": "/meta-und-kampagnen"
+        "key": "meta-und-kampagnen",
+        "id": "kampagnen",
+        "heading": "Kampagnen & Creatives",
+        "intro": "Ihr wollt mehr Menschen erreichen? Wir entwickeln Ideen für eure Kampagne auf Instagram und Facebook. Vom Konzept über die Texte bis zu den fertigen Anzeigenmotiven. Ihr erzählt uns von eurem Vorhaben, wir denken mit und setzen die Gestaltung um.",
+        "faqHeading": "Fragen zu Kampagnen & Creatives"
       }
     ]
   }

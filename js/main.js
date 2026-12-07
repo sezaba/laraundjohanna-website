@@ -3,6 +3,10 @@
   'use strict';
 
   var D = window.LJ_DATA;
+  var serviceOffers = D.offers.filter(function (o) { return !o.groupedUnder; });
+  var serviceTabs = D.tabs.filter(function (t) {
+    return !D.offers.some(function (o) { return o.key === t.key && o.groupedUnder; });
+  });
   var site = document.getElementById('site');
   var body = document.body;
   var $ = function (id) { return document.getElementById(id); };
@@ -360,8 +364,9 @@
   var tabsEl = $('tabs');
   if (tabsEl) {
   var qaEl = $('qa');
-  var tabBtns = D.tabs.map(function (t, i) {
-    var b = el('button', 'btn btn--klein tab', t.name);
+  var tabBtns = serviceTabs.map(function (t, i) {
+    var offer = serviceOffers.find(function (o) { return o.key === t.key; });
+    var b = el('button', 'btn btn--klein tab', offer && offer.navigationName || t.name);
     b.type = 'button';
     b.setAttribute('role', 'tab');
     b.id = 'tab-' + t.key;
@@ -383,7 +388,7 @@
       b.setAttribute('aria-selected', i === j ? 'true' : 'false');
       b.tabIndex = i === j ? 0 : -1;
     });
-    D.tabs.forEach(function (t, j) {
+    serviceTabs.forEach(function (t, j) {
       var panel = $('qa-' + t.key);
       panel.hidden = i !== j;
     });
@@ -410,7 +415,7 @@
   var kDanke = $('kform-danke');
   var kOpener = null;
   var kSending = false;
-  var STANDARD = ['Allgemeine Anfrage'].concat(D.offers.map(function (o) { return o.name; }), ['Individuelles Angebot', 'Etwas anderes']);
+  var STANDARD = ['Allgemeine Anfrage'].concat(serviceOffers.map(function (o) { return o.navigationName || o.name; }), ['Individuelles Angebot', 'Etwas anderes']);
   function fillSelect(extra) {
     kSelect.innerHTML = '';
     var list = extra && STANDARD.indexOf(extra) < 0 ? [extra].concat(STANDARD) : STANDARD;
