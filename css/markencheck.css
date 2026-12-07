@@ -141,3 +141,5 @@
 .mcheck__abschluss{margin-top:48px;padding-top:32px;border-top:2px solid var(--hard);text-align:center}
 .mcheck__auswertung .mcheck__label{text-align:left}
 #mc-neu{display:block;margin:18px auto 0}
+/* Überleitung vom Assessment zum Kontaktabschnitt */
+.mcheck__unddann{margin:clamp(72px,10vw,120px) 0 0;text-align:center;font:400 clamp(64px,11vw,148px)/.9 var(--f-display);text-transform:uppercase;letter-spacing:.01em}
