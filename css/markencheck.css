@@ -58,10 +58,10 @@
 .rad__strich{position:absolute;top:8px;width:1.5px;height:36px;background:#25252D;opacity:.35}
 .rad__rand{position:absolute;inset:0;overflow:visible}
 .rad__rand text{font:400 26px "UnifrakturMaguntia","Old English Text MT","Goudy Old Style",serif;letter-spacing:.02em;fill:var(--accent);stroke:var(--accent);stroke-width:.9;stroke-linejoin:round;paint-order:stroke}
-.rad__zeiger{position:absolute;width:72px;height:60px;fill:var(--accent)}
+.rad__zeiger{position:absolute;width:72px;height:auto}
 .rad__platte{position:absolute;left:0;top:0;overflow:visible}
 .rad__platte-flaeche{fill:var(--rad-platte)}
-.rad__muster{color:#fff;opacity:.09}
+.rad__muster{opacity:.09}
 .rad__linie{fill:none;stroke:#25252D;stroke-width:1.5}
 .rad__linie--hell{stroke:rgba(255,255,255,.22);stroke-width:1}
 .rad__linie--lauf{stroke-dasharray:1.5 7;animation:radLauf 1.4s linear infinite}
@@ -94,7 +94,7 @@
 .rad.is-da .rad__beschreibung,.rad.is-da .rad__heim{animation-delay:1.9s}
 .rad.is-da .rad__pfeil,.rad.is-da .rad__hinweis{animation:radAuf .6s ease 2.4s forwards}
 @keyframes radAuf{to{opacity:1}}
-@keyframes radMuster{to{opacity:.07}}
+@keyframes radMuster{to{opacity:.09}}
 @keyframes radZeichnen{to{stroke-dashoffset:0}}
 @keyframes radFigur{to{opacity:1;scale:1;filter:none}}
 @keyframes radZeiger{to{opacity:1;translate:0 0}}
@@ -113,7 +113,7 @@
 @media (prefers-reduced-motion:reduce){
   .rad *,.mcheck__auswertung{animation:none!important;transition:none!important}
   .rad .rad__scheibe,.rad .rad__platte,.rad .rad__unten,.rad .rad__zeiger,.rad .rad__pfeil,.rad .rad__hinweis,.rad .rad__figur img,.rad .rad__text > *{opacity:1;translate:none;scale:none;filter:none}
-  .rad .rad__muster{opacity:.07}
+  .rad .rad__muster{opacity:.09}
 }
 @media (max-width:700px){
   /* Scheibe randlos in der Karte */

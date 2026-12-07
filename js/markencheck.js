@@ -258,12 +258,12 @@
       });
       html += '</svg></div>';
       // Zeiger über dem Fenster
-      html += '<svg class="rad__zeiger" viewBox="0 0 72 60" style="left:' + (CX - 36) + 'px;top:' + (CY - R_DISC - 92) + 'px"><path d="M6 6 H66 L36 54 Z"/></svg>';
+      html += '<img class="rad__zeiger" src="assets/img/schnelltest/pfeil.png" alt="" width="72" height="113" style="left:' + (CX - 36) + 'px;top:' + (CY - R_DISC - 96) + 'px">';
       // Platte mit Fenster, Sonnenmuster dreht mit der Scheibe
       html += '<svg class="rad__platte" width="' + W + '" height="1350" viewBox="0 0 ' + W + ' 1350">' +
         '<defs><linearGradient id="rad-verlauf" gradientUnits="userSpaceOnUse" x1="0" y1="' + (HOLE_Y - 40) + '" x2="0" y2="' + (UNTEN - 20) + '"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/></linearGradient><mask id="rad-maske"><rect width="' + W + '" height="1350" fill="url(#rad-verlauf)"/></mask><clipPath id="rad-clip"><path clip-rule="evenodd" d="' + PLATTE + ' ' + rrect(40) + '"/></clipPath></defs>' +
         '<path class="rad__platte-flaeche" fill-rule="evenodd" d="' + PLATTE + ' ' + rrect(0) + '"/>' +
-        '<g clip-path="url(#rad-clip)" mask="url(#rad-maske)"><g class="rad__muster"><use href="#lj-sonne" x="' + (CX - SUN / 2) + '" y="' + (CY - SUN / 2) + '" width="' + SUN + '" height="' + SUN + '"/></g></g>' +
+        '<g clip-path="url(#rad-clip)" mask="url(#rad-maske)"><g class="rad__muster"><image href="assets/img/schnelltest/muster.png" x="' + (CX - SUN / 2) + '" y="' + (CY - SUN / 2) + '" width="' + SUN + '" height="' + SUN + '"/></g></g>' +
         '<path class="rad__linie" pathLength="1" d="' + rrect(0) + '"/><path class="rad__linie rad__linie--hell rad__linie--zieh" pathLength="1" d="' + rrect(16) + '"/>' +
         '<path class="rad__linie rad__linie--hell rad__linie--lauf" d="' + rrect(32) + '"/></svg>';
       welt.innerHTML = html;
