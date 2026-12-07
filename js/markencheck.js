@@ -1,9 +1,8 @@
-/* Schnelltest: zwölf Fragen, daraus einer von zehn Typen. Das Ergebnis erscheint auf der Sternbild Scheibe.
-   Die Auswertung läuft nur im Browser. Daten gehen nur mit Einwilligung an Form.taxi. */
+/* Schnelltest: zwölf Fragen, daraus eine von zehn Personas. Das Ergebnis erscheint auf der Sternbild Scheibe.
+   Die Auswertung läuft nur im Browser. Nur wenn die Person ihr Ergebnis beim Erstgespräch mitschickt,
+   geht es als Notiz an die Terminbuchung (Cal.com). */
 (function () {
   'use strict';
-
-  var ZIEL = 'https://form.taxi/s/46vfhlsv';
 
   /* Die zehn Typen, in der Reihenfolge der Scheibe (Bild 01 bis 10) */
   var TYPEN = [
@@ -104,28 +103,19 @@
 
   var antworten = [];   // Index der Antwort je Frage
   var aktuell = 0;
-  var kontakt = null;
+  var ergebnisTyp = 0;
+
+  // Weg 2: aus der Terminbuchung hierher gekommen (?buchung=1). Danach geht es zurück zur Buchung.
+  var ausBuchung = new URLSearchParams(location.search).get('buchung') === '1';
+  if (ausBuchung) {
+    $('mc-buchungshinweis').hidden = false;
+    $('mc-mitschicken').firstChild.textContent = 'Zurück zur Buchung, Ergebnis mitschicken';
+  }
 
   function zeige(el) { [start, fragenBox, ergebnisBox].forEach(function (s) { s.hidden = s !== el; }); }
   function oben() { $('mcheck').scrollIntoView({ behavior: 'smooth', block: 'start' }); }
 
-  start.addEventListener('submit', function (e) {
-    e.preventDefault();
-    ['name', 'email', 'unternehmen'].forEach(function (n) { start.elements[n].value = start.elements[n].value.trim(); });
-    start.classList.add('is-checked');
-    if (!start.checkValidity()) {
-      $('mc-fehler').textContent = 'Bitte gib deinen Namen und eine gültige E-Mail-Adresse an.';
-      $('mc-fehler').hidden = false;
-      start.querySelector(':invalid').focus();
-      return;
-    }
-    $('mc-fehler').hidden = true;
-    kontakt = {
-      name: start.elements.name.value,
-      unternehmen: start.elements.unternehmen.value,
-      email: start.elements.email.value,
-      einwilligung: start.elements.einwilligung.checked
-    };
+  $('mc-los').addEventListener('click', function () {
     antworten = []; aktuell = 0;
     zeige(fragenBox);
     frageZeigen();
@@ -183,19 +173,50 @@
 
   function ergebnis() {
     var typ = typBestimmen();
-    var dl = $('mc-briefing');
-    dl.innerHTML = '';
+    ergebnisTyp = typ;
+    var dl = $('mc-briefing'), druckDl = $('mc-druck-antworten');
+    dl.innerHTML = ''; druckDl.innerHTML = '';
     FRAGEN.forEach(function (f, n) {
-      var d = document.createElement('div');
-      var dt = document.createElement('dt'); dt.textContent = f.kurz;
-      var dd = document.createElement('dd'); dd.textContent = f.a[antworten[n]].t;
-      d.appendChild(dt); d.appendChild(dd); dl.appendChild(d);
+      [dl, druckDl].forEach(function (ziel) {
+        var d = document.createElement('div');
+        var dt = document.createElement('dt'); dt.textContent = f.kurz;
+        var dd = document.createElement('dd'); dd.textContent = f.a[antworten[n]].t;
+        d.appendChild(dt); d.appendChild(dd); ziel.appendChild(d);
+      });
     });
+    mitschickenVorbereiten(typ);
+    druckVorbereiten(typ);
     zeige(ergebnisBox);
     oben();
     rad.zeigen(typ);
-    senden(typ);
   }
+
+  /* Weg 1: Ergebnis beim Erstgespräch mitschicken. Cal.com füllt das Notizfeld über den Parameter notes vor.
+     Die Person sieht den Text im Buchungsformular und kann ihn vor dem Absenden noch ändern oder löschen. */
+  function mitschickenVorbereiten(typ) {
+    var link = $('mc-mitschicken');
+    var url = new URL(link.href);
+    var notiz = 'Schnelltest: ' + TYPEN[typ].name + '\n\n' +
+      FRAGEN.map(function (f, n) { return f.kurz + ': ' + f.a[antworten[n]].t; }).join('\n');
+    url.searchParams.set('notes', notiz);
+    link.href = url.href;
+  }
+
+  // PDF: der Browser speichert die Druckansicht als PDF. Gedruckt wird immer die eigene Persona.
+  function druckVorbereiten(typ) {
+    var bild = $('mc-druck-bild');
+    bild.src = 'assets/img/schnelltest/' + (typ < 9 ? '0' : '') + (typ + 1) + '.png';
+    bild.alt = 'Illustration: ' + TYPEN[typ].name;
+    $('mc-druck-name').textContent = TYPEN[typ].name;
+    $('mc-druck-text').textContent = TYPEN[typ].text;
+  }
+  $('mc-pdf').addEventListener('click', function () {
+    var titel = document.title;
+    document.title = 'Schnelltest ' + TYPEN[ergebnisTyp].name + ' · Lara & Johanna';
+    var bild = $('mc-druck-bild');
+    var drucken = function () { window.print(); document.title = titel; };
+    if (bild.complete) drucken(); else bild.addEventListener('load', drucken, { once: true });
+  });
 
   /* ---------- Sternbild Scheibe ----------
      Hinten eine drehbare Scheibe mit den zehn Figuren, davor eine dunkle Platte mit einem Fenster.
@@ -276,7 +297,7 @@
         nameEl.textContent = TYPEN[i].name;
         textEl.textContent = TYPEN[i].text;
         var eigenes = i === ergebnisIdx;
-        markeEl.textContent = eigenes ? 'Dein Ergebnis' : 'Ein anderer Typ';
+        markeEl.textContent = eigenes ? 'Deine Persona' : 'Eine andere Persona';
         heimBtn.hidden = eigenes;
         box.classList.toggle('rad--fremd', !eigenes);
         box.querySelector('.rad__text').classList.remove('is-weg');
@@ -360,26 +381,6 @@
       }
     };
   })();
-
-  function senden(typ) {
-    var status = $('mc-sendestatus');
-    status.textContent = '';
-    if (!kontakt || !kontakt.einwilligung) return;
-    var fd = new FormData();
-    fd.append('_subject', 'Schnelltest: ' + kontakt.name + ' (' + TYPEN[typ].name + ')');
-    fd.append('_lang', 'de');
-    fd.append('name', kontakt.name);
-    fd.append('email', kontakt.email);
-    fd.append('unternehmen', kontakt.unternehmen);
-    fd.append('einwilligung', 'Ja, Kontakt per E-Mail zum Ergebnis gewünscht');
-    fd.append('nachricht', 'Ergebnis: ' + TYPEN[typ].name + '\n\nAntworten:\n' +
-      FRAGEN.map(function (f, n) { return (n + 1) + '. ' + f.frage + '\n   ' + f.a[antworten[n]].t; }).join('\n'));
-    status.textContent = 'Dein Ergebnis wird an uns gesendet …';
-    fetch(ZIEL, { method: 'POST', body: fd, headers: { Accept: 'application/json' }, credentials: 'omit' })
-      .then(function (r) { return r.json().then(function (j) { if (!r.ok || j.success !== true) throw new Error(); }); })
-      .then(function () { status.textContent = 'Danke! Dein Ergebnis ist bei uns angekommen, wir melden uns bei dir.'; })
-      .catch(function () { status.textContent = 'Dein Ergebnis konnte leider nicht gesendet werden. Buch dir gern direkt ein Gespräch oder schreib uns an hallo@laraundjohanna.de.'; });
-  }
 
   $('mc-neu').addEventListener('click', function () {
     antworten = []; aktuell = 0;

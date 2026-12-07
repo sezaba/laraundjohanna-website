@@ -6,6 +6,7 @@
   let opener;
   let previousOverflow;
   let loadingTimer;
+  let pendingUrl;
 
   function createDialog() {
     dialog = document.createElement('dialog');
@@ -20,6 +21,15 @@
       </header>
       <div class="booking-dialog__content">
         <p class="booking-dialog__status" role="status">Verfügbare Termine werden geladen …</p>
+        <section class="booking-dialog__wahl" aria-labelledby="booking-wahl-titel" hidden>
+          <p class="booking-dialog__eyebrow">Optional</p>
+          <h3 id="booking-wahl-titel">Self-Assessment vor dem Gespräch</h3>
+          <p>Möchtest du uns vorab ein paar Fragen zu deinem Unternehmen, deinem Marketing und deinen Wünschen beantworten? So bekommen wir einen ersten Eindruck und können uns auf das Gespräch vorbereiten. Das Self-Assessment ist freiwillig und kann auch übersprungen werden.</p>
+          <div class="booking-dialog__knoepfe">
+            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/schnelltest?buchung=1">Self-Assessment starten (optional)</a>
+            <button class="booking-dialog__knopf" type="button" data-booking-weiter>Ohne Self-Assessment fortfahren</button>
+          </div>
+        </section>
       </div>
       <footer class="booking-dialog__footer">
         <span>Buchung über Cal.com · <a href="datenschutz.html#terminbuchung" target="_blank" rel="noopener">Datenschutz</a></span>
@@ -33,34 +43,21 @@
       if (event.clientX < bounds.left || event.clientX > bounds.right ||
           event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
     });
+    dialog.querySelector('[data-booking-weiter]').addEventListener('click', () => {
+      dialog.querySelector('.booking-dialog__wahl').hidden = true;
+      if (pendingUrl) loadFrame(pendingUrl);
+    });
     dialog.addEventListener('close', () => {
       clearTimeout(loadingTimer);
+      pendingUrl = null;
+      dialog.querySelector('.booking-dialog__wahl').hidden = true;
       dialog.querySelector('iframe')?.remove();
       document.documentElement.style.overflow = previousOverflow;
       if (opener?.isConnected) opener.focus();
     });
   }
 
-  // composedPath supports the design export’s encapsulated components
-  // as well as links in ordinary HTML.
-  document.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
-        event.ctrlKey || event.shiftKey || event.altKey) return;
-    const trigger = event.composedPath().find((node) =>
-      node instanceof HTMLAnchorElement && node.hasAttribute('data-booking'));
-    if (!trigger || !('showModal' in HTMLDialogElement.prototype)) return;
-    event.preventDefault();
-    if (!dialog) createDialog();
-    if (dialog.open) return;
-
-    // Use the page-specific link for both the iframe and its external fallback.
-    // These tags describe our own page, never a visitor or their URL parameters.
-    const sourceUrl = new URL(trigger.href);
-    if (sourceUrl.origin !== 'https://cal.com' || sourceUrl.pathname !== '/laraundjohanna/erstgespraech') return;
-    dialog.querySelector('[data-booking-external]').href = sourceUrl.href;
-    opener = trigger;
-    previousOverflow = document.documentElement.style.overflow;
-    document.documentElement.style.overflow = 'hidden';
+  function loadFrame(sourceUrl) {
     const status = dialog.querySelector('[role="status"]');
     status.textContent = 'Verfügbare Termine werden geladen …';
     status.hidden = false;
@@ -84,9 +81,42 @@
     frameUrl.searchParams.set('layout', 'month_view');
     frame.src = frameUrl.href;
     dialog.querySelector('.booking-dialog__content').append(frame);
-    dialog.showModal();
     loadingTimer = setTimeout(() => {
       status.textContent = 'Das Laden dauert länger. Ihr könnt die Buchung auch über den Link unten in einem neuen Tab öffnen.';
     }, 12000);
+  }
+
+  // composedPath supports the design export’s encapsulated components
+  // as well as links in ordinary HTML.
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey ||
+        event.ctrlKey || event.shiftKey || event.altKey) return;
+    const trigger = event.composedPath().find((node) =>
+      node instanceof HTMLAnchorElement && node.hasAttribute('data-booking'));
+    if (!trigger || !('showModal' in HTMLDialogElement.prototype)) return;
+    event.preventDefault();
+    if (!dialog) createDialog();
+    if (dialog.open) return;
+
+    // Use the page-specific link for both the iframe and its external fallback.
+    // These tags describe our own page, never a visitor or their URL parameters.
+    const sourceUrl = new URL(trigger.href);
+    if (sourceUrl.origin !== 'https://cal.com' || sourceUrl.pathname !== '/laraundjohanna/erstgespraech') return;
+    dialog.querySelector('[data-booking-external]').href = sourceUrl.href;
+    opener = trigger;
+    previousOverflow = document.documentElement.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    // Optional zuerst das Self-Assessment anbieten. Nicht, wenn ein Ergebnis schon mitgeschickt wird
+    // oder man gerade auf der Testseite ist.
+    const offerAssessment = !sourceUrl.searchParams.has('notes') && !location.pathname.startsWith('/schnelltest');
+    dialog.showModal();
+    if (offerAssessment) {
+      pendingUrl = sourceUrl;
+      dialog.querySelector('[role="status"]').hidden = true;
+      dialog.querySelector('.booking-dialog__wahl').hidden = false;
+      dialog.querySelector('.booking-dialog__knopf--voll').focus();
+    } else {
+      loadFrame(sourceUrl);
+    }
   });
 })();
