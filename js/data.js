@@ -339,7 +339,7 @@ window.LJ_DATA = {
         },
         {
           "q": "Sind SEO, Hosting und rechtliche Texte enthalten?",
-          "a": "Eine klare Seitenstruktur, Seitentitel und eine technisch sorgfältige Umsetzung gehören dazu. Laufende Suchmaschinenoptimierung bieten wir nicht an. Hosting und Domain laufen nicht über uns, die bucht ihr direkt bei einem Anbieter eurer Wahl. Freigegebene Texte für Impressum und Datenschutzhinweise stellt ihr bereit. Den Einbau berücksichtigen wir im Angebot."
+          "a": "Eine klare Seitenstruktur, Seitentitel und eine technisch sorgfältige Umsetzung gehören dazu. Zusätzliche SEO-Leistungen besprechen und kalkulieren wir separat. Hosting und Domain laufen nicht über uns, die bucht ihr direkt bei einem Anbieter eurer Wahl. Freigegebene Texte für Impressum und Datenschutzhinweise stellt ihr bereit. Den Einbau berücksichtigen wir im Angebot."
         },
         {
           "q": "Können wir die Website später selbst bearbeiten?",
