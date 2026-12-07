@@ -22,12 +22,17 @@
       <div class="booking-dialog__content">
         <p class="booking-dialog__status" role="status">Verfügbare Termine werden geladen …</p>
         <section class="booking-dialog__wahl" aria-labelledby="booking-wahl-titel" hidden>
-          <p class="booking-dialog__eyebrow">Optional</p>
-          <h3 id="booking-wahl-titel">Self-Assessment vor dem Gespräch</h3>
-          <p>Möchtest du uns vorab ein paar Fragen zu deinem Unternehmen, deinem Marketing und deinen Wünschen beantworten? So bekommen wir einen ersten Eindruck und können uns auf das Gespräch vorbereiten. Das Self-Assessment ist freiwillig und kann auch übersprungen werden.</p>
+          <div class="booking-dialog__faecher" aria-hidden="true">
+            <span><img src="/assets/img/schnelltest/06.png" alt="" loading="lazy"></span>
+            <span><img src="/assets/img/schnelltest/05.png" alt="" loading="lazy"></span>
+            <span><img src="/assets/img/schnelltest/02.png" alt="" loading="lazy"></span>
+          </div>
+          <p class="booking-dialog__eyebrow">Freiwillig · etwa drei Minuten</p>
+          <h3 id="booking-wahl-titel">Hey! Lust vorher einen kurzen Selbsttest zu machen?</h3>
+          <p>Zwölf kurze Fragen zu deinem Unternehmen, deinem Marketing und deinen Wünschen. So bekommen wir einen ersten Eindruck und können uns gut auf das Gespräch vorbereiten. Du kannst den Test auch einfach überspringen.</p>
           <div class="booking-dialog__knoepfe">
-            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/schnelltest?buchung=1">Self-Assessment starten (optional)</a>
-            <button class="booking-dialog__knopf" type="button" data-booking-weiter>Ohne Self-Assessment fortfahren</button>
+            <a class="booking-dialog__knopf booking-dialog__knopf--voll" href="/schnelltest?buchung=1">Selbsttest starten</a>
+            <button class="booking-dialog__knopf" type="button" data-booking-weiter>Ohne Selbsttest zur Buchung</button>
           </div>
         </section>
       </div>

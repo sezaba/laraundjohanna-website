@@ -18,10 +18,10 @@
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css?v=20261118-siegel2">
-<link rel="stylesheet" href="css/booking.css?v=20261207-assessment">
+<link rel="stylesheet" href="css/booking.css?v=20261207-selbsttest3">
 <link rel="stylesheet" href="css/instagram.css?v=20261124-flexibel">
 <link rel="stylesheet" href="css/service.css?v=20261207-kampagnen-gruppe">
-<link rel="stylesheet" href="css/markencheck.css?v=15">
+<link rel="stylesheet" href="css/markencheck.css?v=16">
 <script>
 /* Ladeanimation einmal pro Besuch; Ende spätestens nach 6 s, auch wenn etwas hängt */
 (function () {
@@ -88,7 +88,8 @@
 <div class="mcheck__schritt" id="mc-fragen" hidden>
 <div class="mcheck__fortschritt"><span id="mc-zaehler" aria-live="polite"></span><div class="mcheck__balken" aria-hidden="true"><i id="mc-balken"></i></div></div>
 <fieldset class="mcheck__set"><legend class="mcheck__frage" id="mc-frage" tabindex="-1"></legend><div class="mcheck__optionen" id="mc-optionen"></div></fieldset>
-<div class="mcheck__nav"><button class="mcheck__zurueck" type="button" id="mc-zurueck">← Zurück</button></div>
+<div class="mcheck__nav mcheck__nav--fragen"><button class="mcheck__zurueck" type="button" id="mc-zurueck">← Zurück</button><button class="mcheck__skip" type="button" id="mc-ueberspringen">Frage überspringen →</button></div>
+<p class="mcheck__skiphinweis">(Du kannst Fragen auch überspringen. Dann müssen wir dein Ergebnis mehr schätzen. Es ist ohnehin eher ein spielerischer Eindruck und keine endgültige Einordnung.)</p>
 </div>
 
 <div class="mcheck__schritt" id="mc-ergebnis" hidden>
@@ -109,6 +110,7 @@
 <p class="rad__hinweis">Dreh die Scheibe, um die anderen Personas kennenzulernen.</p>
 </div>
 <div class="mcheck__auswertung" id="mc-auswertung">
+<p class="mcheck__hinweis mcheck__geschaetzt" id="mc-geschaetzt" hidden></p>
 <p class="mcheck__text">Das ist deine Persona. Wenn du ein Erstgespräch buchst, kannst du dein Ergebnis direkt mitschicken. So wissen wir schon vorher ein bisschen, was dich beschäftigt.</p>
 <div class="mcheck__nav mcheck__nav--cta">
 <a data-booking class="btn btn--pink" id="mc-mitschicken" href="https://cal.com/laraundjohanna/erstgespraech?utm_source=laraundjohanna.de&amp;utm_medium=website&amp;utm_campaign=erstgespraech&amp;utm_content=schnelltest" target="_blank" rel="noopener noreferrer" aria-haspopup="dialog">Ergebnis beim Erstgespräch mitschicken<span class="arr" aria-hidden="true">→</span></a>
@@ -197,9 +199,9 @@
 </div>
 <script src="js/data.js?v=20261207-kampagnen-gruppe"></script>
 <script src="js/main.js?v=20261207-kampagnen-gruppe"></script>
-<script src="js/booking.js?v=20261207-assessment" defer></script>
+<script src="js/booking.js?v=20261207-selbsttest" defer></script>
 <script src="js/instagram.js?v=20261124-flexibel" defer></script>
-<script src="js/markencheck.js?v=10" defer></script>
+<script src="js/markencheck.js?v=11" defer></script>
 <script src="js/klick.js?v=20261117-muenzen" defer></script>
 </body>
 </html>

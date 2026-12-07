@@ -177,3 +177,10 @@
 .teaser[hidden]{display:none}
 .mcheck h1.mcheck__titel{font:400 clamp(36px,5vw,58px)/1.02 var(--f-display);margin:0 0 20px}
 @media (max-width:700px){ .teaser{margin-bottom:30px} }
+/* Fragen überspringen */
+.mcheck__nav--fragen{justify-content:space-between}
+.mcheck__skip{border:0;background:none;padding:10px 0;font:500 16px/1 var(--f-sans);color:var(--muted);cursor:pointer;text-decoration:underline;text-underline-offset:4px}
+.mcheck__skip:hover{color:var(--ink)}
+.mcheck__skiphinweis{margin:14px 0 0;font-size:13px;line-height:1.5;color:var(--muted)}
+.mcheck__geschaetzt{margin:0 auto 14px;max-width:40rem;text-align:center}
+.mcheck__geschaetzt[hidden]{display:none}

@@ -141,6 +141,13 @@
     frageEl.focus({ preventScroll: true });
   }
 
+  // Übersprungene Fragen stehen als -1 in den Antworten und zählen nicht mit
+  var UEBERSPRUNGEN = -1;
+  function antwortText(n) { return antworten[n] === UEBERSPRUNGEN ? 'übersprungen' : FRAGEN[n].a[antworten[n]].t; }
+  function anzahlUebersprungen() { return antworten.filter(function (a) { return a === UEBERSPRUNGEN; }).length; }
+
+  $('mc-ueberspringen').addEventListener('click', function () { waehlen(UEBERSPRUNGEN); });
+
   function waehlen(i) {
     antworten[aktuell] = i;
     optionenEl.querySelectorAll('.mcheck__option').forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); });
@@ -161,10 +168,12 @@
     var summe = {}, kern = {};
     TYPEN.forEach(function (t) { summe[t.key] = 0; kern[t.key] = 0; });
     FRAGEN.forEach(function (f, n) {
+      if (antworten[n] === UEBERSPRUNGEN) return;
       var p = f.a[antworten[n]].p;
       Object.keys(p).forEach(function (k) { summe[k] += p[k]; if (n === 0 || n === 1 || n === 4) kern[k] += p[k]; });
     });
     var best = 0;
+    if (TYPEN.every(function (t) { return summe[t.key] === 0; })) return Math.floor(Math.random() * TYPEN.length);
     TYPEN.forEach(function (t, i) {
       var b = TYPEN[best];
       if (summe[t.key] > summe[b.key] || (summe[t.key] === summe[b.key] && kern[t.key] > kern[b.key])) best = i;
@@ -181,10 +190,16 @@
       [dl, druckDl].forEach(function (ziel) {
         var d = document.createElement('div');
         var dt = document.createElement('dt'); dt.textContent = f.kurz;
-        var dd = document.createElement('dd'); dd.textContent = f.a[antworten[n]].t;
+        var dd = document.createElement('dd'); dd.textContent = antwortText(n);
         d.appendChild(dt); d.appendChild(dd); ziel.appendChild(d);
       });
     });
+    var weg = anzahlUebersprungen();
+    var geschaetzt = $('mc-geschaetzt');
+    geschaetzt.hidden = !weg;
+    geschaetzt.textContent = weg === FRAGEN.length
+      ? '(Du hast alle Fragen übersprungen, diese Persona ist also frei geschätzt. Nimm sie mit einem Augenzwinkern.)'
+      : '(Du hast ' + (weg === 1 ? 'eine Frage' : weg + ' Fragen') + ' übersprungen, das Ergebnis ist deshalb etwas mehr geschätzt. Ohnehin ist es eher ein spielerischer Eindruck als eine endgültige Einordnung.)';
     mitschickenVorbereiten(typ);
     druckVorbereiten(typ);
     zeige(ergebnisBox);
@@ -197,8 +212,9 @@
   function mitschickenVorbereiten(typ) {
     var link = $('mc-mitschicken');
     var url = new URL(link.href);
-    var notiz = 'Schnelltest: ' + TYPEN[typ].name + '\n\n' +
-      FRAGEN.map(function (f, n) { return f.kurz + ': ' + f.a[antworten[n]].t; }).join('\n');
+    var weg = anzahlUebersprungen();
+    var notiz = 'Schnelltest: ' + TYPEN[typ].name + (weg ? ' (' + weg + ' von ' + FRAGEN.length + ' Fragen übersprungen)' : '') + '\n\n' +
+      FRAGEN.map(function (f, n) { return f.kurz + ': ' + antwortText(n); }).join('\n');
     url.searchParams.set('notes', notiz);
     link.href = url.href;
   }
