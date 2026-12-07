@@ -1,6 +1,6 @@
 {
   "websites": {
-    "title": "Webdesign aus Hamburg · Lara & Johanna",
+    "title": "Webdesign aus Hamburg · laraundjohanna",
     "description": "Ihr braucht eine neue Website? Wir entwickeln Onepager und Unternehmenswebsites. Mit Gestaltung, Texten und klaren Festpreisen. Aus Hamburg, für euch.",
     "heading": "Webdesign aus Hamburg",
     "intro": "Ihr braucht eine neue Website? Wir machen. Ob Onepager, Unternehmenswebsite oder Marke + Website: Wir schauen mit euch, was ihr braucht, denken mit und setzen es um.",
@@ -32,7 +32,7 @@
     ]
   },
   "meta-und-kampagnen": {
-    "title": "Kampagnenkonzept & Meta Ads Creatives · Lara & Johanna",
+    "title": "Kampagnenkonzept & Meta Ads Creatives · laraundjohanna",
     "description": "Ihr wollt mehr Menschen erreichen? Wir entwickeln Konzept, Texte und Creatives für eure Kampagne auf Instagram und Facebook. Kreativstudio aus Hamburg.",
     "heading": "Kampagnen & Creatives",
     "intro": "Ihr wollt mehr Menschen erreichen? Wir entwickeln Ideen für eure Kampagne auf Instagram und Facebook. Vom Konzept über die Texte bis zu den fertigen Anzeigenmotiven. Ihr erzählt uns von eurem Vorhaben, wir denken mit und setzen die Gestaltung um.",
@@ -64,7 +64,7 @@
     ]
   },
   "branding": {
-    "title": "Branding & Corporate Design aus Hamburg · Lara & Johanna",
+    "title": "Branding & Corporate Design aus Hamburg · laraundjohanna",
     "description": "Ein neues Logo oder ein neuer Auftritt? Wir entwickeln Branding und Corporate Design. Mit klaren Paketen und Festpreisen. Kreativstudio aus Hamburg.",
     "heading": "Branding aus Hamburg",
     "intro": "Ihr braucht ein Logo? Oder einen neuen Auftritt? Wir entwickeln mit euch, was zu eurem Unternehmen passt. Vom Logo über Farben und Schriften bis zu den Anwendungen. Ihr erzählt, wir denken mit und gestalten.",
@@ -96,7 +96,7 @@
     ]
   },
   "ki-schulungen": {
-    "title": "KI-Schulungen für Teams in Hamburg · Lara & Johanna",
+    "title": "KI-Schulungen für Teams in Hamburg · laraundjohanna",
     "description": "KI für Ideen, Bilder, Texte und Gestaltung: Wir zeigen eurem Team passende Werkzeuge und konkrete Abläufe. Workshops bei euch in Hamburg oder online.",
     "heading": "KI-Schulungen für euer Team",
     "intro": "Ihr wollt KI in eurem Team nutzen? Wir zeigen euch, was damit im kreativen Alltag möglich ist. Mit Workshops zu Ideen, Bildern, Texten und Gestaltung. Bei euch in Hamburg oder online.",
@@ -124,11 +124,33 @@
       {
         "label": "Konzept und Creatives für eure Kampagne",
         "href": "/meta-und-kampagnen"
+      },
+      {
+        "label": "Strategie und Betreuung für eure Social-Media-Kanäle",
+        "href": "/social-media"
       }
-    ]
+    ],
+    "examples": {
+      "heading": "Was ihr zum Beispiel ausprobieren könnt.",
+      "intro": "Diese Übungen zeigen, wie ein Workshop aussehen kann. Wir wählen gemeinsam aus, was zu eurem Team passt. Ihr braucht dafür keine Vorkenntnisse und keine fertigen Ideen.",
+      "items": [
+        {
+          "heading": "Von der Idee zum Moodboard.",
+          "text": "Ihr habt ein Thema für eine Kampagne, aber noch kein Bild dazu? Wir sammeln Ansätze, entwickeln mit KI unterschiedliche visuelle Richtungen und stellen ein Moodboard zusammen. Dann schaut ihr gemeinsam: Was passt zu eurer Marke und was führt in die falsche Richtung?"
+        },
+        {
+          "heading": "Eine Bildwelt, die zusammenpasst.",
+          "text": "Ihr probiert aus, wie sich Farben, Licht und Bildsprache in euren Vorgaben beschreiben lassen. Daraus entwickelt ihr Bildvarianten und vergleicht die Ergebnisse. Wir schauen auch auf typische Fehler und darauf, wo ihr selbst nacharbeiten müsst."
+        },
+        {
+          "heading": "Texte, die nach euch klingen.",
+          "text": "Ihr nehmt zum Beispiel eine Produktbeschreibung oder die Idee für einen Beitrag. Daraus erarbeitet ihr Varianten für Einstieg, Überschrift und Text. Ihr lernt, der KI eure Tonalität mitzugeben, Aussagen zu prüfen und Formulierungen selbst zu überarbeiten."
+        }
+      ]
+    }
   },
   "linkedin": {
-    "title": "LinkedIn-Beratung & Personal Branding · Lara & Johanna",
+    "title": "LinkedIn-Beratung & Personal Branding · laraundjohanna",
     "description": "Eure Gedanken, eure Sprache, euer Gesicht. Wir unterstützen eure Personal Brand auf LinkedIn mit Konzept, Videosetup und Begleitung. Kreativstudio aus Hamburg.",
     "heading": "LinkedIn-Beratung",
     "intro": "Ihr möchtet auf LinkedIn sichtbarer werden? Wir helfen euch, eure Personal Brand zu stärken. Mit euren Gedanken, eurer Sprache und eurem Gesicht. Im Kickoff schauen wir, wo ihr steht und welche Unterstützung zu euch passt.",
@@ -160,7 +182,7 @@
     ]
   },
   "app-design": {
-    "title": "App-Design & klickbare Prototypen · Lara & Johanna",
+    "title": "App-Design & klickbare Prototypen · laraundjohanna",
     "description": "Ihr habt eine Idee für eine App? Wir entwickeln Gestaltung, Moods und klickbare Prototypen. Mit klaren Paketen und Festpreisen. Kreativstudio aus Hamburg.",
     "heading": "App-Design & Prototypen",
     "intro": "Ihr habt eine Idee für eine App? Wir machen sie sichtbar. Mit einem Gestaltungskonzept, ersten Ansichten und einem klickbaren Prototypen. Gemeinsam schauen wir, was eure App braucht und welches Paket zu euch passt.",
@@ -187,6 +209,38 @@
       },
       {
         "label": "Konzept und Creatives für euren App-Start",
+        "href": "/meta-und-kampagnen"
+      }
+    ]
+  },
+  "social-media": {
+    "title": "Social-Media-Strategie & Betreuung aus Hamburg · laraundjohanna",
+    "description": "Ihr wollt Social Media machen? Wir helfen mit Strategie, Redaktionsplanung, Texten, Gestaltung und laufender Betreuung. Kreativstudio aus Hamburg.",
+    "heading": "Social Media für euer Unternehmen",
+    "intro": "Ihr wollt Social Media machen, aber im Alltag bleibt es liegen? Wir entwickeln mit euch eine Strategie, planen Inhalte und kümmern uns auf Wunsch um die laufende Betreuung. Gemeinsam schauen wir, was zu euch passt und was ihr selbst übernehmen möchtet.",
+    "linkLabel": "Social-Media-Strategie & Betreuung",
+    "sectionHeading": "Ein Plan, der in euren Alltag passt.",
+    "steps": [
+      {
+        "heading": "Was habt ihr vor?",
+        "text": "Ihr erzählt uns von eurem Unternehmen, euren bisherigen Inhalten und den Menschen, die ihr erreichen möchtet. Wir hören zu, fragen nach und schauen, wo wir euch unterstützen können."
+      },
+      {
+        "heading": "Worüber wollt ihr sprechen?",
+        "text": "Gemeinsam finden wir Themen, die zu euch gehören. Daraus entwickeln wir Formate, Texte und eine Gestaltung, die zu eurem Auftritt passt. Ein Redaktionsplan hält fest, was wann erscheint und was wir dafür von euch brauchen."
+      },
+      {
+        "heading": "Wir bleiben mit euch dran.",
+        "text": "Auf Wunsch übernehmen wir die laufende Betreuung: Wir bereiten die vereinbarten Beiträge vor, stimmen sie mit euch ab und veröffentlichen sie nach eurer Freigabe. Gemeinsam schauen wir auf die Ergebnisse und passen die nächsten Inhalte an. Wie oft wir uns abstimmen und welche Aufgaben dazugehören, steht in eurem Angebot."
+      }
+    ],
+    "related": [
+      {
+        "label": "LinkedIn für eure Personal Brand",
+        "href": "/linkedin"
+      },
+      {
+        "label": "Konzept und Creatives für Anzeigen",
         "href": "/meta-und-kampagnen"
       }
     ]
