@@ -156,11 +156,13 @@
   var gal = $('gal');
   // Bei jedem Laden neu gemischt (Fisher-Yates), damit die Galerie jedes Mal anders aussieht
   (function () {
-    var t = Array.prototype.slice.call(gal.querySelectorAll('.tile'));
+    // Angepinnte Kacheln (.tile--pin) stehen immer vorne in ihrer Reihenfolge, nur der Rest wird gemischt
+    var t = Array.prototype.slice.call(gal.querySelectorAll('.tile:not(.tile--pin)'));
     for (var i = t.length - 1; i > 0; i--) {
       var j = Math.floor(Math.random() * (i + 1));
       var x = t[i]; t[i] = t[j]; t[j] = x;
     }
+    Array.prototype.forEach.call(gal.querySelectorAll('.tile--pin'), function (tile) { gal.appendChild(tile); });
     t.forEach(function (tile) { gal.appendChild(tile); });
   })();
   /* Desktop: Bilder im Originalformat in Reihen gleicher Höhe, die die Breite genau füllen.
@@ -178,47 +180,86 @@
     var alle = gal.querySelectorAll('.tile');
     if (galMobilRaster.matches) {
       galBreiteZuletzt = 0;
-      Array.prototype.forEach.call(alle, function (t) { t.style.width = ''; t.style.height = ''; });
+      gal.classList.remove('gal--raster');
+      gal.style.height = '';
+      Array.prototype.forEach.call(alle, function (t) { t.style.width = ''; t.style.height = ''; t.style.left = ''; t.style.top = ''; });
       return;
     }
     var W = gal.clientWidth;
     if (!W || (!erzwingen && W === galBreiteZuletzt)) return;
     galBreiteZuletzt = W;
     var tiles = Array.prototype.slice.call(gal.querySelectorAll('.tile:not(.is-klon)'));
-    var n = tiles.length;
-    if (!n) return;
+    if (!tiles.length) return;
     var luecke = parseFloat(getComputedStyle(gal).columnGap) || 24;
-    var r = tiles.map(galFormat);
-    var summe = r.reduce(function (a, b) { return a + b; }, 0);
     var zielH = W > 1000 ? 300 : 250;
-    var k = Math.max(1, Math.min(n, Math.round(summe * zielH / W)));
-    // Lineare Aufteilung: n Bilder der Reihe nach auf k Reihen, möglichst gleich viel "Breite" pro Reihe
-    var soll = summe / k, kosten = [], schnitt = [], i, s, a;
-    var pre = [0];
+    // Die erste angepinnte Kachel ist das Feature: sie steht links und ist so hoch wie zwei Reihen
+    var feature = tiles[0].classList.contains('tile--pin') && tiles.length > 3 ? tiles[0] : null;
+    var rest = feature ? tiles.slice(1) : tiles;
+    var r = rest.map(galFormat);
+    var n = rest.length, pre = [0], i, s, x;
     for (i = 0; i < n; i++) pre.push(pre[i] + r[i]);
-    for (s = 0; s <= k; s++) { kosten.push([]); schnitt.push([]); for (i = 0; i <= n; i++) kosten[s].push(Infinity); }
-    kosten[0][0] = 0;
-    for (s = 1; s <= k; s++) {
-      for (i = s; i <= n; i++) {
-        for (a = s - 1; a < i; a++) {
-          var d = pre[i] - pre[a] - soll, c = kosten[s - 1][a] + d * d;
-          if (c < kosten[s][i]) { kosten[s][i] = c; schnitt[s][i] = a; }
+    function reihenHoehe(breite, von, bis) { return (breite - luecke * (bis - von - 1)) / (pre[bis] - pre[von]); }
+    // Reihen so aufteilen, dass jede Reihe möglichst nah an der Zielhöhe liegt.
+    // Neben dem Feature sind die ersten beiden Reihen schmaler.
+    function aufteilen(fBreite) {
+      function breite(reihe) { return feature && reihe < 2 ? W - fBreite - luecke : W; }
+      var kosten = [[0]], wahl = [[0]];
+      for (i = 1; i <= n; i++) { kosten[0].push(Infinity); wahl[0].push(0); }
+      var beste = null;
+      for (s = 1; s <= n; s++) {
+        kosten.push([]); wahl.push([]);
+        for (i = 0; i <= n; i++) {
+          kosten[s].push(Infinity); wahl[s].push(0);
+          for (var a2 = s - 1; a2 < i; a2++) {
+            if (kosten[s - 1][a2] === Infinity) continue;
+            var h = reihenHoehe(breite(s - 1), a2, i), d = (h - zielH) / zielH;
+            var c = kosten[s - 1][a2] + d * d * (i - a2);
+            if (c < kosten[s][i]) { kosten[s][i] = c; wahl[s][i] = a2; }
+          }
         }
+        if ((!feature || s >= 2) && kosten[s][n] < Infinity && (!beste || kosten[s][n] < beste.k)) beste = { k: kosten[s][n], s: s };
       }
+      var reihen = [], ende = n;
+      for (s = beste.s; s > 0; s--) { var anf = wahl[s][ende]; reihen.unshift({ von: anf, bis: ende }); ende = anf; }
+      reihen.forEach(function (re, idx) { re.breite = breite(idx); re.h = reihenHoehe(re.breite, re.von, re.bis); });
+      return reihen;
     }
-    var grenzen = [], ende = n;
-    for (s = k; s > 0; s--) { var anf = schnitt[s][ende]; grenzen.unshift([anf, ende]); ende = anf; }
-    grenzen.forEach(function (g) {
-      var anzahl = g[1] - g[0];
-      var h = (W - luecke * (anzahl - 1)) / (pre[g[1]] - pre[g[0]]);
-      for (var x = g[0]; x < g[1]; x++) {
-        tiles[x].style.width = (Math.floor(r[x] * h * 100) / 100 - 0.02) + 'px';
-        tiles[x].style.height = Math.round(h) + 'px';
-        // Passende Bildgröße laden: breite Querformate brauchen mehr Pixel als die alte feste Kachel
-        var bild = tiles[x].querySelector('img');
-        if (bild) bild.sizes = Math.ceil(r[x] * h) + 'px';
+    var fBreite = 0, fHoehe = 0, reihen;
+    if (feature) {
+      var fr = galFormat(feature);
+      fBreite = fr * (zielH * 2 + luecke);
+      // Breite des Features und Höhe der beiden Reihen daneben hängen voneinander ab: ein paar Runden angleichen
+      for (var runde = 0; runde < 8; runde++) {
+        reihen = aufteilen(fBreite);
+        fHoehe = reihen[0].h + reihen[1].h + luecke;
+        fBreite = fr * fHoehe;
       }
+      reihen = aufteilen(fBreite);
+      fHoehe = reihen[0].h + reihen[1].h + luecke;
+    } else {
+      reihen = aufteilen(0);
+    }
+    gal.classList.add('gal--raster');
+    function setze(t, l, o, w, h) {
+      t.style.left = l + 'px'; t.style.top = o + 'px';
+      t.style.width = Math.max(0, w) + 'px'; t.style.height = h + 'px';
+      // Passende Bildgröße laden: breite Querformate brauchen mehr Pixel als die alte feste Kachel
+      var bild = t.querySelector('img');
+      if (bild) bild.sizes = Math.ceil(w) + 'px';
+    }
+    if (feature) setze(feature, 0, 0, W - reihen[0].breite - luecke, fHoehe);
+    var oben = 0;
+    reihen.forEach(function (re, idx) {
+      var links = W - re.breite, h = Math.round(re.h * 100) / 100;
+      for (x = re.von; x < re.bis; x++) {
+        // letzte Kachel einer Reihe schließt genau am rechten Rand ab
+        var w = x === re.bis - 1 ? W - links : r[x] * re.h;
+        setze(rest[x], links, oben, w, h);
+        links += w + luecke;
+      }
+      oben += h + luecke;
     });
+    gal.style.height = Math.max(oben - luecke, fHoehe) + 'px';
   }
   galRaster(true);
   if ('ResizeObserver' in window) new ResizeObserver(function () { galRaster(false); }).observe(gal);
@@ -284,12 +325,27 @@
 
   var lbImg = $('lightbox-img');
   var lbCap = $('lightbox-cap');
+  var lbVid = $('lightbox-video');
+  var lbVidBox = $('lightbox-videobox');
+  var lbTon = $('lightbox-ton');
+  function lbTonSetzen(an) {
+    lbVid.muted = !an;
+    lbTon.setAttribute('aria-pressed', an ? 'true' : 'false');
+    lbTon.classList.toggle('is-an', an);
+    lbTon.querySelector('span').textContent = an ? 'Ton aus' : 'Ton an';
+  }
+  lbTon.addEventListener('click', function () { lbTonSetzen(lbVid.muted); });
+  // Video in der Detailansicht beim Schließen anhalten und entladen (auch bei Esc)
+  lb.addEventListener('close', function () {
+    if (!lbVidBox.hidden) { lbVid.pause(); lbVid.removeAttribute('src'); lbVid.load(); lbTonSetzen(false); }
+  });
   var lastFocus = null;
   // Auf dem Handy ist die Galerie nur ein Karussell zum Wischen, ohne Detailansicht
   var galMobil = window.matchMedia('(max-width: 900px)');
   function galModus() {
     Array.prototype.forEach.call(gal.querySelectorAll('.tile'), function (tile) {
       var img = tile.querySelector('img');
+      var vid = tile.querySelector('video');
       if (galMobil.matches) {
         tile.removeAttribute('tabindex');
         tile.removeAttribute('role');
@@ -297,7 +353,7 @@
       } else {
         tile.setAttribute('tabindex', '0');
         tile.setAttribute('role', 'button');
-        tile.setAttribute('aria-label', 'Bild vergrößern: ' + img.alt);
+        tile.setAttribute('aria-label', vid ? 'Video öffnen: ' + vid.getAttribute('aria-label') : 'Bild vergrößern: ' + img.alt);
       }
     });
   }
@@ -305,11 +361,26 @@
   if (galMobil.addEventListener) galMobil.addEventListener('change', galModus);
   Array.prototype.forEach.call(gal.querySelectorAll('.tile'), function (tile) {
     var img = tile.querySelector('img');
+    var vid = tile.querySelector('video');
     function open() {
       if (galMobil.matches) return;
       lastFocus = tile;
-      lbImg.src = img.getAttribute('data-full-src') || img.currentSrc || img.src;
-      lbImg.alt = img.alt;
+      if (vid) {
+        lbImg.hidden = true;
+        lbVidBox.hidden = false;
+        lbVid.poster = vid.getAttribute('poster') || '';
+        lbVid.src = vid.getAttribute('data-full-src') || vid.currentSrc || vid.src;
+        lbVid.setAttribute('aria-label', vid.getAttribute('aria-label') || '');
+        // Startet stumm, der Button daneben schaltet den Ton an
+        lbTonSetzen(false);
+        var los = lbVid.play();
+        if (los && los.catch) los.catch(function () {});
+      } else {
+        lbVidBox.hidden = true;
+        lbImg.hidden = false;
+        lbImg.src = img.getAttribute('data-full-src') || img.currentSrc || img.src;
+        lbImg.alt = img.alt;
+      }
       lbCap.textContent = tile.querySelector('figcaption').textContent;
       lb.classList.add('is-open');
       lb.showModal();
@@ -329,6 +400,36 @@
   lb.addEventListener('click', function (e) { if (e.target === lb || e.target.closest('[data-close]')) closeLightbox(); });
 
   closeGallery = closeLightbox;
+
+  var galRuhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+  function galVideoStart(v) { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+  if ('IntersectionObserver' in window) {
+    var galVideoBlick = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting && !galRuhig.matches) galVideoStart(v);
+        else if (!e.isIntersecting) { v.pause(); if (!v.muted) { v.muted = true; v.closest('.tile').classList.remove('is-ton'); } }
+      });
+    }, { threshold: 0.35 });
+    var galVideosBeobachten = function () {
+      Array.prototype.forEach.call(gal.querySelectorAll('.tile--video video'), function (v) {
+        if (v.dataset.beobachtet) return;
+        v.dataset.beobachtet = '1';
+        v.muted = true;
+        galVideoBlick.observe(v);
+      });
+    };
+    galVideosBeobachten();
+    if (galKarussell.addEventListener) galKarussell.addEventListener('change', galVideosBeobachten);
+  }
+  gal.addEventListener('click', function (e) {
+    if (!galMobil.matches) return;
+    var tile = e.target.closest('.tile--video');
+    if (!tile) return;
+    var v = tile.querySelector('video');
+    if (v.muted) { v.muted = false; v.currentTime = 0; tile.classList.add('is-ton'); galVideoStart(v); }
+    else { v.muted = true; tile.classList.remove('is-ton'); }
+  });
 
   /* Desktop: nur ein festes Raster ist sichtbar (CSS). Alle paar Sekunden dreht sich ein Feld um
      wie eine Karte und zeigt danach ein gerade unsichtbares Bild. Dafür tauschen ein sichtbares und ein verstecktes Feld ihren Inhalt,
@@ -371,7 +472,7 @@
   }
   function galWechsel() {
     if (galBeschaeftigt || galUeber || !galImBild || document.hidden || galMobil.matches || lb.classList.contains('is-open')) return;
-    var alle = Array.prototype.slice.call(gal.querySelectorAll('.tile:not(.is-klon)'));
+    var alle = Array.prototype.slice.call(gal.querySelectorAll('.tile:not(.is-klon):not(.tile--video)'));
     var sichtbar = alle.filter(function (t) { return galSichtbar(t) && t !== galZuletzt && t !== document.activeElement; });
     var versteckt = alle.filter(function (t) { return !galSichtbar(t); });
     if (!sichtbar.length || !versteckt.length) return;

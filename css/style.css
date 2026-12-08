@@ -152,6 +152,9 @@ section,.footer{transition:background-color .7s ease}
 /* Desktop: Bilder im Originalformat in Reihen gleicher Höhe. Breite und Höhe jeder Kachel
    rechnet js/main.js aus (galRaster), damit jede Reihe die Breite genau füllt. */
 .gal{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px}
+/* Sobald das Skript das Raster berechnet hat, stehen die Kacheln absolut an ihrem Platz */
+.gal.gal--raster{display:block;position:relative}
+.gal.gal--raster > .tile{position:absolute}
 .gal > .tile{flex:0 0 auto;width:calc((100% - 72px) / 4)}
 
 .gal > .tile img,.gal > .tile video{width:100%;height:100%;object-fit:cover;display:block}
@@ -649,3 +652,25 @@ html.is-loading body{overflow:hidden}
 .ton[data-stufe="aus"] .ton__aus{display:inline}
 @media (max-width:640px){.ton{left:12px;bottom:12px;width:32px;height:32px}}
 @media print{.ton{display:none}}
+/* Videos in der Galerie: stumm in Schleife, kleines Lautsprecher-Symbol unten rechts als Hinweis */
+.tile--video{cursor:pointer;background:#000}
+.tile__ton{position:absolute;right:10px;bottom:10px;z-index:1;display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:rgba(0,0,0,.45);color:#fff;pointer-events:none}
+.tile__ton .ton-an,.tile--video.is-ton .tile__ton .ton-aus{display:none}
+.tile--video.is-ton .tile__ton .ton-an{display:inline}
+/* Großansicht: Video stumm, daneben ein dauerhaft sichtbarer Button für den Ton */
+.lightbox__video[hidden]{display:none}
+.lightbox__video{display:flex;align-items:flex-end;gap:16px}
+.lightbox video{display:block;max-height:86vh;max-width:min(1100px,calc(100vw - 220px));border-radius:18px;border:2px solid #000;box-shadow:8px 8px 0 #000;background:#000}
+.lightbox .lightbox__ton{position:static;display:inline-flex;align-items:center;gap:8px;flex:none}
+.lightbox__ton .ton-an,.lightbox__ton.is-an .ton-aus{display:none}
+.lightbox__ton.is-an .ton-an{display:inline}
+@media (max-width:700px){
+  .lightbox__video{flex-direction:column;align-items:center}
+  .lightbox video{max-width:100%;max-height:74vh}
+}
+@media (max-width:900px){
+  /* Auf dem Handy liegt das Symbol in der Ecke des Videos, Tippen schaltet den Ton an und aus */
+  .gal .tile--video{position:relative}
+  .gal .tile--video .tile__ton{right:auto;bottom:auto;top:0;left:0;position:relative;order:2;margin-top:10px;background:var(--ink);color:var(--page)}
+  .gal .tile figcaption{order:3}
+}
