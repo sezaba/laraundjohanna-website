@@ -149,15 +149,15 @@ section,.footer{transition:background-color .7s ease}
 .sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px}
 .sec-head__l{display:flex;flex-direction:column;gap:16px;max-width:760px}
 .galerie .lead{max-width:26rem}
-/* Desktop: festes Raster (4 × 2, schmaler 3 × 2), gleich große Bilder. Die Galerie wächst nicht mit,
-   wenn Bilder dazukommen: der Rest wartet unsichtbar und wechselt einzeln hinein (js/main.js). */
-.gal{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
-.gal > .tile{aspect-ratio:4 / 5}
-.gal > .tile:nth-child(n+9){display:none}
-.gal > .tile img{height:100%;object-fit:cover;object-position:50% 0}
+/* Desktop: Bilder im Originalformat in Reihen gleicher Höhe. Breite und Höhe jeder Kachel
+   rechnet js/main.js aus (galRaster), damit jede Reihe die Breite genau füllt. */
+.gal{display:flex;flex-wrap:wrap;align-items:flex-start;gap:24px}
+.gal > .tile{flex:0 0 auto;width:calc((100% - 72px) / 4)}
+
+.gal > .tile img,.gal > .tile video{width:100%;height:100%;object-fit:cover;display:block}
 @media (min-width:901px) and (max-width:1180px){
-  .gal{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .gal > .tile:nth-child(n+7){display:none}
+  .gal > .tile{width:calc((100% - 48px) / 3)}
+
 }
 .tile{position:relative;margin:0;border:2px solid var(--hard);border-radius:22px;overflow:hidden;box-shadow:6px 6px 0 var(--hard);background:var(--ph-a);cursor:zoom-in;transition:transform .25s ease,box-shadow .25s ease}
 .tile:hover{transform:translate(-3px,-3px);box-shadow:9px 9px 0 var(--hard)}
@@ -178,17 +178,17 @@ section,.footer{transition:background-color .7s ease}
 .gal-wrap{position:relative}
 /* Mobil: Galerie als Karussell zum Wischen, immer ein Bild sichtbar */
 @media (max-width:900px){
-  .gal{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
+  .gal{display:flex;flex-wrap:nowrap;align-items:stretch;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;
     padding:0 8px 4px 0;margin-right:-8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .gal::-webkit-scrollbar{display:none}
-  .gal > .tile,.gal > .tile:nth-child(n){display:block;aspect-ratio:auto}
+  .gal > .tile,.gal > .tile:nth-child(n){display:flex;flex-direction:column;align-items:center;justify-content:center;aspect-ratio:auto}
   /* Rahmen und Schatten sitzen am Bild, der Titel steht klein darunter */
   .gal .tile,.gal .tile:hover{flex:0 0 calc(100% - 8px);aspect-ratio:auto !important;scroll-snap-align:start;cursor:grab;
     border:0;border-radius:0;box-shadow:none;background:none;overflow:visible;transform:none}
-  .gal .tile img{width:100%;height:auto;aspect-ratio:4 / 5;object-fit:cover;object-position:50% 25%;
+  .gal .tile img,.gal .tile video{width:auto;max-width:100%;height:auto;max-height:min(118vw,560px);aspect-ratio:auto;object-fit:contain;
     border:2px solid var(--hard);border-radius:22px;box-shadow:5px 5px 0 var(--hard);background:var(--ph-a)}
   .gal .tile:hover img{transform:none}
-  .gal .tile figcaption{position:static;display:block;margin-top:12px;pointer-events:auto}
+  .gal .tile figcaption{position:static;display:block;align-self:stretch;text-align:center;margin-top:12px;pointer-events:auto}
   .gal .tile figcaption span{display:block;padding:0;border:0;border-radius:0;background:none;color:var(--muted);
     opacity:.7;transform:none;font-size:12px;font-weight:400;letter-spacing:.02em}
   /* Pfeile neben dem Bild, nicht darauf */
@@ -528,7 +528,7 @@ dialog.pop::backdrop,dialog.lightbox::backdrop{background:transparent}
   .gal-wrap{margin:0 -16px;grid-template-columns:26px minmax(0,1fr) 26px;column-gap:4px}
   .gal{padding-right:6px;margin-right:-6px}
   .gal .tile,.gal .tile:hover{flex-basis:calc(100% - 6px)}
-  .gal .tile img{box-shadow:4px 4px 0 var(--hard)}
+  .gal .tile img,.gal .tile video{box-shadow:4px 4px 0 var(--hard)}
   .gal-pfeil{width:26px;height:26px}
   .gal-pfeil svg{width:13px;height:13px}
   .galerie{padding-bottom:48px}

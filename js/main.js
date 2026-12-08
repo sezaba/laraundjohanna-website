@@ -163,6 +163,67 @@
     }
     t.forEach(function (tile) { gal.appendChild(tile); });
   })();
+  /* Desktop: Bilder im Originalformat in Reihen gleicher Höhe, die die Breite genau füllen.
+     Die Bilder werden so auf die Reihen verteilt, dass alle Reihen ähnlich hoch sind (lineare Aufteilung),
+     dadurch gibt es keine halbleere letzte Reihe und kein Bild wird beschnitten. */
+  var galMobilRaster = window.matchMedia('(max-width: 900px)');
+  var galBreiteZuletzt = 0;
+  function galFormat(tile) {
+    var m = tile.querySelector('img, video');
+    var w = parseFloat(m && m.getAttribute('width')) || (m && (m.naturalWidth || m.videoWidth)) || 4;
+    var h = parseFloat(m && m.getAttribute('height')) || (m && (m.naturalHeight || m.videoHeight)) || 5;
+    return w / h;
+  }
+  function galRaster(erzwingen) {
+    var alle = gal.querySelectorAll('.tile');
+    if (galMobilRaster.matches) {
+      galBreiteZuletzt = 0;
+      Array.prototype.forEach.call(alle, function (t) { t.style.width = ''; t.style.height = ''; });
+      return;
+    }
+    var W = gal.clientWidth;
+    if (!W || (!erzwingen && W === galBreiteZuletzt)) return;
+    galBreiteZuletzt = W;
+    var tiles = Array.prototype.slice.call(gal.querySelectorAll('.tile:not(.is-klon)'));
+    var n = tiles.length;
+    if (!n) return;
+    var luecke = parseFloat(getComputedStyle(gal).columnGap) || 24;
+    var r = tiles.map(galFormat);
+    var summe = r.reduce(function (a, b) { return a + b; }, 0);
+    var zielH = W > 1000 ? 300 : 250;
+    var k = Math.max(1, Math.min(n, Math.round(summe * zielH / W)));
+    // Lineare Aufteilung: n Bilder der Reihe nach auf k Reihen, möglichst gleich viel "Breite" pro Reihe
+    var soll = summe / k, kosten = [], schnitt = [], i, s, a;
+    var pre = [0];
+    for (i = 0; i < n; i++) pre.push(pre[i] + r[i]);
+    for (s = 0; s <= k; s++) { kosten.push([]); schnitt.push([]); for (i = 0; i <= n; i++) kosten[s].push(Infinity); }
+    kosten[0][0] = 0;
+    for (s = 1; s <= k; s++) {
+      for (i = s; i <= n; i++) {
+        for (a = s - 1; a < i; a++) {
+          var d = pre[i] - pre[a] - soll, c = kosten[s - 1][a] + d * d;
+          if (c < kosten[s][i]) { kosten[s][i] = c; schnitt[s][i] = a; }
+        }
+      }
+    }
+    var grenzen = [], ende = n;
+    for (s = k; s > 0; s--) { var anf = schnitt[s][ende]; grenzen.unshift([anf, ende]); ende = anf; }
+    grenzen.forEach(function (g) {
+      var anzahl = g[1] - g[0];
+      var h = (W - luecke * (anzahl - 1)) / (pre[g[1]] - pre[g[0]]);
+      for (var x = g[0]; x < g[1]; x++) {
+        tiles[x].style.width = (Math.floor(r[x] * h * 100) / 100 - 0.02) + 'px';
+        tiles[x].style.height = Math.round(h) + 'px';
+        // Passende Bildgröße laden: breite Querformate brauchen mehr Pixel als die alte feste Kachel
+        var bild = tiles[x].querySelector('img');
+        if (bild) bild.sizes = Math.ceil(r[x] * h) + 'px';
+      }
+    });
+  }
+  galRaster(true);
+  if ('ResizeObserver' in window) new ResizeObserver(function () { galRaster(false); }).observe(gal);
+  else window.addEventListener('resize', function () { galRaster(false); });
+  if (galMobilRaster.addEventListener) galMobilRaster.addEventListener('change', function () { galRaster(true); });
   // Mobil: Endlos-Karussell. Vor und hinter die echten Bilder kommt je eine Kopie aller Bilder.
   // Landet man nach dem Wischen in einer Kopie, springt das Karussell unsichtbar zum passenden echten Bild.
   var galTiles = Array.prototype.slice.call(gal.querySelectorAll('.tile'));
