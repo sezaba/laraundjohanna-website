@@ -326,6 +326,7 @@
   var lbImg = $('lightbox-img');
   var lbCap = $('lightbox-cap');
   var lbVid = $('lightbox-video');
+  var lbDetails = $('lightbox-details');
   var lbVidBox = $('lightbox-videobox');
   var lbTon = $('lightbox-ton');
   function lbTonSetzen(an) {
@@ -382,6 +383,10 @@
         lbImg.alt = img.alt;
       }
       lbCap.textContent = tile.querySelector('figcaption').textContent;
+      // Optional unter dem Titel: was wir gemacht haben (data-details am Bild oder Video)
+      var details = (vid || img).getAttribute('data-details');
+      lbDetails.textContent = details || '';
+      lbDetails.hidden = !details;
       lb.classList.add('is-open');
       lb.showModal();
       syncScrollLock();
