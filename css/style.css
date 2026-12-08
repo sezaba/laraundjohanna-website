@@ -661,6 +661,8 @@ html.is-loading body{overflow:hidden}
 .lightbox__video[hidden]{display:none}
 .lightbox__video{display:flex;align-items:flex-end;gap:16px}
 .lightbox video{display:block;max-height:86vh;max-width:min(1100px,calc(100vw - 220px));border-radius:18px;border:2px solid #000;box-shadow:8px 8px 0 #000;background:#000}
+/* In der Detailansicht kein Schimmer auf den Buttons */
+.lightbox .btn::before{display:none}
 .lightbox .lightbox__ton{position:static;display:inline-flex;align-items:center;gap:8px;flex:none}
 .lightbox__ton .ton-an,.lightbox__ton.is-an .ton-aus{display:none}
 .lightbox__ton.is-an .ton-an{display:inline}
