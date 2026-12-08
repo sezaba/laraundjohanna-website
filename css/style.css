@@ -372,9 +372,9 @@ body.no-scroll{overflow:hidden}
 .tile:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
 .lightbox figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:16px}
 .lightbox figcaption{color:#fff;font-size:15px}
-.lightbox__details{margin:-8px 0 0;color:rgba(255,255,255,.72);font-size:14px;text-align:center;max-width:46ch}
+.lightbox__details{margin:0;color:rgba(255,255,255,.72);font-size:14px;text-align:center;max-width:46ch}
 .lightbox__details[hidden]{display:none}
-.lightbox img[hidden]{display:none}
+.lightbox img[hidden],.lightbox figcaption[hidden]{display:none}
 .legal-page .topbar__in{padding-top:22px;padding-bottom:22px}
 .legal a{color:var(--ink)}
 @media (max-width:900px){body.menu-open .topbar{position:fixed;top:0;left:0;right:0}}

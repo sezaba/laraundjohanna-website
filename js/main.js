@@ -387,6 +387,7 @@
       var details = (vid || img).getAttribute('data-details');
       lbDetails.textContent = details || '';
       lbDetails.hidden = !details;
+      lbCap.hidden = !!details; // mit Leistungszeile ohne Überschrift
       lb.classList.add('is-open');
       lb.showModal();
       syncScrollLock();
