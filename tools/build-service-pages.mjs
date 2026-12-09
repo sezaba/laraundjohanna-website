@@ -28,7 +28,7 @@ function bookingLinks(html) {
     (_, before, after) => `${before}${escape(url)}${after}`);
 }
 
-let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261207-kampagnen-gruppe"')
+let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261209-teams"')
   .replace(/js\/main\.js(?:\?[^"\s]*)?"/g, 'js/main.js?v=20261207-kampagnen-gruppe"')
   .replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-kampagnen-gruppe');
 const organization = {
