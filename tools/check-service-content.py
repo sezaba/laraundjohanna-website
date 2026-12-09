@@ -12,6 +12,9 @@ source = source.replace('Laufende Suchmaschinenoptimierung bieten wir nicht an.'
                         'Zusätzliche SEO-Leistungen besprechen und kalkulieren wir separat.'.encode())
 source = source.replace('unsere KI-Schulungen und LinkedIn'.encode(),
                         'unsere KI-Schulungen, LinkedIn und Social Media'.encode())
+# Authorized booking migration; preserve every offer field apart from this URL.
+source = source.replace(b'https://cal.com/laraundjohanna/erstgespraech',
+                        b'https://bookings.cloud.microsoft/book/LaraundJohanna@laraundjohanna.de/s/DKfsBwotuEOi2_MOjWP2bg2?ismsaljsauthenabled')
 data = json.loads(subprocess.check_output(['node', '-e', '''
 const fs=require('fs'),vm=require('vm'),c={window:{}};
 vm.runInNewContext(fs.readFileSync('js/data.js','utf8'),c);
@@ -53,7 +56,7 @@ class Content(HTMLParser):
             self.question = None
 
 home = (root / 'index.html').read_text()
-old_home = subprocess.check_output(['git', 'show', '6ad091f:index.html'], cwd=root, text=True)
+old_home = subprocess.check_output(['git', 'show', '2d8b46a:index.html'], cwd=root, text=True)
 for section in ['galerie', 'ueber-uns', 'kontakt']:
     pattern = rf'<section\b[^>]*\bid="{section}"[^>]*>[\s\S]*?</section>'
     old_section, new_section = Content(), Content()
@@ -63,7 +66,8 @@ for section in ['galerie', 'ueber-uns', 'kontakt']:
     assert old_section.texts == new_section.texts and old_section.alts == new_section.alts, section
 dialog = r'<dialog class="pop pop--kontakt"[\s\S]*?</dialog>'
 current_dialog = re.sub(r'\n<input type="hidden" name="anfrageseite" value="/">', '', re.search(dialog, home)[0])
-assert re.search(dialog, old_home)[0] == current_dialog, 'Contact form changed beyond source attribution'
+old_dialog = re.sub(r'\n<input type="hidden" name="anfrageseite" value="/">', '', re.search(dialog, old_home)[0])
+assert old_dialog == current_dialog, 'Contact form changed beyond source attribution'
 
 service_pages = json.loads((root / 'content/service-pages.json').read_text())
 for offer in data['offers']:

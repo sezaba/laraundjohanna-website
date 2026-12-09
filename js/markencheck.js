@@ -1,6 +1,6 @@
 /* Schnelltest: zwölf Fragen, daraus eine von zehn Personas. Das Ergebnis erscheint auf der Sternbild Scheibe.
    Die Auswertung läuft nur im Browser. Nur wenn die Person ihr Ergebnis beim Erstgespräch mitschickt,
-   geht es als Notiz an die Terminbuchung (Cal.com). */
+   kann es in das Microsoft-Bookings-Formular kopiert werden. */
 (function () {
   'use strict';
 
@@ -109,7 +109,7 @@
   var ausBuchung = new URLSearchParams(location.search).get('buchung') === '1';
   if (ausBuchung) {
     $('mc-buchungshinweis').hidden = false;
-    $('mc-mitschicken').firstChild.textContent = 'Zurück zur Buchung, Ergebnis mitschicken';
+    $('mc-mitschicken').firstChild.textContent = 'Ergebnis mit zur Buchung nehmen';
   }
 
   // Das Persona Karussell oben gehört nur zum Einstieg
@@ -201,8 +201,7 @@
     personaZeigen(typ);
   }
 
-  /* Weg 1: Ergebnis beim Erstgespräch mitschicken. Cal.com füllt das Notizfeld über den Parameter notes vor.
-     Die Person sieht den Text im Buchungsformular und kann ihn vor dem Absenden noch ändern oder löschen. */
+  /* Ergebnis lokal zum Kopieren vorbereiten. Keine Antworten in der Buchungs-URL. */
   function mitschickenVorbereiten(typ) {
     var link = $('mc-mitschicken');
     var url = new URL(link.href);
@@ -211,18 +210,19 @@
       FRAGEN.map(function (f, n) { return f.kurz + ': ' + antwortText(n); }).join('\n');
     url.searchParams.delete('notes');
     linkOhne = url.href;
-    url.searchParams.set('notes', notiz);
+    ergebnisNotiz = notiz;
     linkMit = url.href;
     $('mc-einwilligung').checked = false;
     einwilligungPruefen();
   }
 
-  /* Ohne Häkchen keine Übermittlung: der Link trägt die Notiz erst, wenn die Person zustimmt,
+  /* Ohne Häkchen wird kein Ergebnis zum Kopieren bereitgestellt:
      und ein Klick ohne Häkchen öffnet keine Buchung. */
-  var linkOhne = '', linkMit = '';
+  var linkOhne = '', linkMit = '', ergebnisNotiz = '';
   function einwilligungPruefen() {
     var ok = $('mc-einwilligung').checked, link = $('mc-mitschicken');
     link.href = ok ? linkMit : linkOhne;
+    link.dataset.bookingNotes = ok ? ergebnisNotiz : '';
     link.setAttribute('aria-disabled', ok ? 'false' : 'true');
     link.classList.toggle('is-gesperrt', !ok);
     if (ok) $('mc-einwilligung-hinweis').hidden = true;

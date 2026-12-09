@@ -6,7 +6,7 @@
    Optional pro Paket: "hinweis" (dezenter Satz unter den Punkten), "empfehlung" (schräges Band oben rechts),
    "text" (kurzer Absatz über den Punkten),
    "button" (eigene Button-Beschriftung), "anfrage" (was im Kontaktformular vorausgewählt wird),
-   "buchung" (Link zur Terminbuchung, öffnet statt des Formulars das Cal.com-Fenster). */
+   "buchung" (Link zur Terminbuchung, öffnet statt des Formulars das Microsoft-Bookings-Fenster). */
 window.LJ_DATA = {
   "offers": [
     {
@@ -305,7 +305,7 @@ window.LJ_DATA = {
             "Empfehlung für die nächsten Schritte"
           ],
           "button": "Jetzt Termin vereinbaren!",
-          "buchung": "https://cal.com/laraundjohanna/erstgespraech"
+          "buchung": "https://bookings.cloud.microsoft/book/LaraundJohanna@laraundjohanna.de/s/DKfsBwotuEOi2_MOjWP2bg2?ismsaljsauthenabled"
         },
         {
           "name": "Ihr wollt generell mehr Kunden erreichen?",

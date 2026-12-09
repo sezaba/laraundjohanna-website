@@ -22,7 +22,7 @@ css/service.css     Leistungsseiten und verlinkte Angebotskacheln
 *.html             Zusätzlich je eine statische Seite pro Leistung
 tools/build-service-pages.mjs  Erzeugt Leistungsseiten, Kacheln, FAQ und Sitemap
 tools/check-service-content.py  Prüft wortgleiche Übernahme der abgestimmten Inhalte
-js/booking.js       Cal.com-Terminbuchung im Fenster (Erstgespräch)
+js/booking.js       Microsoft Bookings-Terminbuchung im Fenster (Erstgespräch)
 assets/img/         Galerie- und Teamfotos
 assets/img/optimized/  WebP-Varianten für unterschiedliche Bildschirmgrößen
 assets/fonts/       Schriften Anton, Instrument Serif, Space Grotesk (lokal, Lizenzen in LICENSES.txt)
@@ -59,16 +59,16 @@ bei der Optimierung unverändert.
 ## Terminbuchung
 
 Alle Links mit `data-booking` öffnen die Buchungsseite
-`https://cal.com/laraundjohanna/erstgespraech` in einem Fenster (`js/booking.js`).
-Cal.com wird erst geladen, wenn jemand das Fenster öffnet. Ohne JavaScript führt der
-Link direkt zu Cal.com.
+`https://bookings.cloud.microsoft/book/LaraundJohanna@laraundjohanna.de/s/DKfsBwotuEOi2_MOjWP2bg2?ismsaljsauthenabled` in einem Fenster (`js/booking.js`).
+Microsoft Bookings wird erst geladen, wenn jemand das Fenster öffnet. Ohne JavaScript führt der
+Link direkt zu Microsoft Bookings.
 
 ## Kontaktformular
 
 „Paket anfragen“, „Bestandsaufnahme anfragen“, „Kickoff anfragen“ und „Nachricht schreiben“
 öffnen das Kontakt-Popup. „Worum geht es?“ ist dabei passend vorausgefüllt.
 Das Formular dient ausschließlich schriftlichen Anfragen; Terminbuchungen laufen
-über die separaten Cal.com-Schaltflächen.
+über die separaten Microsoft Bookings-Schaltflächen.
 
 „Nachricht senden“ überträgt die Eingaben per HTTPS direkt an Form.taxi
 (`https://form.taxi/s/46vfhlsv`). Der Empfänger ist im Form.taxi-Konto fest auf
@@ -101,7 +101,7 @@ unterschiedliche Versionen kombinieren.
 
 ## Offen
 
-- [ ] Vertragsgrundlagen für den geschäftlich genutzten kostenlosen Google Kalender/Meet prüfen. Eine Datenschutzerklärung ersetzt keine erforderliche Auftragsverarbeitungsvereinbarung.
+- [ ] Vertragsgrundlagen für Microsoft 365 / Bookings / Teams prüfen. Eine Datenschutzerklärung ersetzt keine erforderliche Auftragsverarbeitungsvereinbarung.
 
 LinkedIn und Instagram sind mit den bestätigten Studio-Profilen verlinkt. Laut Auskunft
 der Gesellschafterinnen vom 17. November 2026 gibt es noch keine Umsatzsteuer-ID,
@@ -148,19 +148,11 @@ Anfrage. Erfolgreich gespeicherte Anfragen lassen sich im Form.taxi-Posteingang
 oder dessen Export nach diesem Feld zuordnen. Angefangene oder fehlgeschlagene
 Anfragen zählen nicht als bestätigte Kontakte.
 
-Die Cal.com-Links tragen feste UTM-Angaben: `utm_source=laraundjohanna.de`,
-`utm_medium=website`, `utm_campaign=erstgespraech`, `utm_content=<Seite>`.
-Der Generator setzt sie je Seite; Startseite heißt `startseite`. Sowohl das
-Buchungsfenster als auch der Link zum Öffnen im neuen Tab behalten diese Angaben.
-Cal.com speichert die Standard-UTM-Werte bei Buchungen; sie stehen für den Host
-in den Buchungsdetails. Abgesagte und verschobene Termine bei Auswertungen
-berücksichtigen, keine Mehrfachzählung desselben Gesprächs.
+Microsoft Bookings ersetzt die bisherige Cal.com-Buchung. Die Website übergibt keine UTM-Parameter und verspricht keine Zuordnung gebuchter Termine zur auslösenden Leistungsseite. Die Form.taxi-Zuordnung bleibt erhalten.
 
-Das ist eine Zuordnung nach auslösender Website-Seite, keine Messung von
-Besucherzahlen oder der ursprünglichen Suchmaschine. Es gibt keine zusätzlichen
-Cookies, Besucherkennungen, Analytics-Pixel oder laufenden Analyseanfragen.
-Die Insights-Gesamtauswertung von Cal.com ist im aktuellen Konto kostenpflichtig;
-ein Upgrade wurde nicht aktiviert.
+Die gemeinsame Bookings-Seite ist auf 30 Minuten, Onlinebesprechung per Teams und beide Mitarbeiter fest eingestellt: l@laraundjohanna.de und j@laraundjohanna.de. Beide Kalender beeinflussen die Verfügbarkeit; beide Mitarbeiter erhalten E-Mail-Benachrichtigungen. Die öffentliche Seite wurde mit verfügbaren Zeiten geprüft. Der tatsächliche Eingang der Einladungen muss bei einer Buchung geprüft werden.
+
+Assessment-Antworten bleiben lokal und werden nach Zustimmung im Buchungsfenster zum Kopieren angezeigt. Die buchende Person fügt sie selbst in das Zusatzfeld ein. Keine Antworten werden in der URL übergeben.
 
 ## Social Media und Workshop-Beispiele
 

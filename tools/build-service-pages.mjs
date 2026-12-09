@@ -22,16 +22,13 @@ const plus = '<svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"
 const questions = tab => tab.qa.map(q => `<details><summary>${escape(q.q)}${plus}</summary><p>${escape(q.a)}</p></details>`).join('\n');
 const footerLinks = serviceOffers.map(o => `<li><a href="/${o.key}">${escape(o.navigationName || o.name)}</a></li>`).join('');
 
-function bookingLinks(html, source) {
-  const url = new URL('https://cal.com/laraundjohanna/erstgespraech');
-  url.searchParams.set('utm_source', 'laraundjohanna.de');
-  url.searchParams.set('utm_medium', 'website');
-  url.searchParams.set('utm_campaign', 'erstgespraech');
-  url.searchParams.set('utm_content', source);
-  return html.replace(/href="https:\/\/cal\.com\/laraundjohanna\/erstgespraech(?:\?[^"]*)?"/g, `href="${escape(url.href)}"`);
+function bookingLinks(html) {
+  const url = 'https://bookings.cloud.microsoft/book/LaraundJohanna@laraundjohanna.de/s/DKfsBwotuEOi2_MOjWP2bg2?ismsaljsauthenabled';
+  return html.replace(/(<a\b[^>]*\bdata-booking\b[^>]*\bhref=")[^"]*(")/g,
+    (_, before, after) => `${before}${escape(url)}${after}`);
 }
 
-let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261207-kampagnen-gruppe"')
+let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261209-teams"')
   .replace(/js\/main\.js(?:\?[^"\s]*)?"/g, 'js/main.js?v=20261207-kampagnen-gruppe"')
   .replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-kampagnen-gruppe');
 const organization = {

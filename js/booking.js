@@ -1,7 +1,7 @@
 (() => {
   'use strict';
 
-  const bookingUrl = 'https://cal.com/laraundjohanna/erstgespraech';
+  const bookingUrl = 'https://bookings.cloud.microsoft/book/LaraundJohanna@laraundjohanna.de/s/DKfsBwotuEOi2_MOjWP2bg2?ismsaljsauthenabled';
   let dialog;
   let opener;
   let previousOverflow;
@@ -36,8 +36,12 @@
           </div>
         </section>
       </div>
+      <section data-booking-assessment hidden style="padding: 12px 24px">
+        <label for="booking-assessment">Dein Assessment: Kopiere den Text und füge ihn unten im Buchungsformular bei „Wobei können wir euch helfen?“ ein.</label>
+        <textarea id="booking-assessment" readonly rows="3" style="display:block;width:100%;margin-top:8px"></textarea>
+      </section>
       <footer class="booking-dialog__footer">
-        <span>Buchung über Cal.com · <a href="datenschutz.html#terminbuchung" target="_blank" rel="noopener">Datenschutz</a></span>
+        <span>Buchung über Microsoft Bookings · Gespräch per Teams · <a href="datenschutz.html#terminbuchung" target="_blank" rel="noopener">Datenschutz</a></span>
         <a data-booking-external href="${bookingUrl}" target="_blank" rel="noopener noreferrer">Buchung in neuem Tab öffnen</a>
       </footer>`;
     document.body.append(dialog);
@@ -79,11 +83,9 @@
       clearTimeout(loadingTimer);
       status.textContent = 'Die Termine konnten nicht geladen werden. Bitte öffnet die Buchung über den Link unten in einem neuen Tab.';
     }, { once: true });
-    // No Cal.com connection is made until the visitor opens the booking window.
+    // Microsoft Bookings is loaded only after the visitor chooses to book.
     const frameUrl = new URL(sourceUrl.href);
     frameUrl.searchParams.set('embed', 'true');
-    frameUrl.searchParams.set('theme', 'light');
-    frameUrl.searchParams.set('layout', 'month_view');
     frame.src = frameUrl.href;
     dialog.querySelector('.booking-dialog__content').append(frame);
     loadingTimer = setTimeout(() => {
@@ -99,21 +101,24 @@
     const trigger = event.composedPath().find((node) =>
       node instanceof HTMLAnchorElement && node.hasAttribute('data-booking'));
     if (!trigger || !('showModal' in HTMLDialogElement.prototype)) return;
+    const sourceUrl = new URL(trigger.href);
+    const expectedUrl = new URL(bookingUrl);
+    if (sourceUrl.origin !== expectedUrl.origin || sourceUrl.pathname !== expectedUrl.pathname) return;
     event.preventDefault();
     if (!dialog) createDialog();
     if (dialog.open) return;
 
-    // Use the page-specific link for both the iframe and its external fallback.
-    // These tags describe our own page, never a visitor or their URL parameters.
-    const sourceUrl = new URL(trigger.href);
-    if (sourceUrl.origin !== 'https://cal.com' || sourceUrl.pathname !== '/laraundjohanna/erstgespraech') return;
+    // Keep assessment answers locally; Bookings has no verified note-prefill interface.
+    const assessmentNotes = trigger.dataset.bookingNotes || '';
+    dialog.querySelector('[data-booking-assessment]').hidden = !assessmentNotes;
+    dialog.querySelector('#booking-assessment').value = assessmentNotes;
     dialog.querySelector('[data-booking-external]').href = sourceUrl.href;
     opener = trigger;
     previousOverflow = document.documentElement.style.overflow;
     document.documentElement.style.overflow = 'hidden';
     // Optional zuerst das Self-Assessment anbieten. Nicht, wenn ein Ergebnis schon mitgeschickt wird
     // oder man gerade auf der Testseite ist.
-    const offerAssessment = !sourceUrl.searchParams.has('notes') && !location.pathname.startsWith('/assessment');
+    const offerAssessment = !assessmentNotes && !location.pathname.startsWith('/assessment');
     dialog.showModal();
     if (offerAssessment) {
       pendingUrl = sourceUrl;
