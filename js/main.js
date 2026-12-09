@@ -53,10 +53,53 @@
       if (zeigtMond !== night) ziel += 180;
       muenzWinkel = ziel;
       site.style.setProperty('--coin-rot', muenzWinkel + 'deg');
+      muenzSeitenVerfolgen();
       // Modus merken, damit Unterseiten, 404 und Ladeanimation ihn beim nächsten Aufruf übernehmen
       try { localStorage.setItem('lj-modus', night ? 'nacht' : 'tag'); } catch (e) {}
     }
   };
+  /* Sichtbare Münzseite per Skript statt nur über backface-visibility:
+     Manche Handy-Browser zeichnen während der Drehung (besonders im Kreis-Wechsel) beide Seiten.
+     Darum wird bei jeder Drehung Bild für Bild aus dem aktuellen Winkel bestimmt, welche Seite vorne ist,
+     und die andere ausgeblendet. */
+  function muenzPaare() {
+    var paare = [];
+    Array.prototype.forEach.call(document.querySelectorAll('.coin__in'), function (dreh) {
+      if (dreh.closest('.loader__coin, .nf__num')) return;
+      var vorne = dreh.querySelector('.coin__face--sonne'), hinten = dreh.querySelector('.coin__face--mond');
+      if (vorne && hinten) paare.push([dreh, vorne, hinten]);
+    });
+    var held = document.querySelector('#sonne > .keep-tr');
+    if (held && held.children.length >= 2) paare.push([held, held.children[0], held.children[1]]);
+    return paare;
+  }
+  function muenzSeitenSetzen(paare) {
+    paare.forEach(function (p) {
+      var t = getComputedStyle(p[0]).transform;
+      // rotateY(w) ergibt matrix3d(cos w, ...): der erste Wert sagt, ob die Vorderseite zu uns zeigt
+      // Ausgeblendete Münzen (display:none) haben keinen Winkel: dann zählt der Zielwinkel
+      var cos = !p[0].getClientRects().length ? Math.cos(muenzWinkel * Math.PI / 180)
+        : t && t !== 'none' ? parseFloat(t.slice(t.indexOf('(') + 1)) : 1;
+      var vorneSichtbar = cos >= 0;
+      p[1].style.visibility = vorneSichtbar ? '' : 'hidden';
+      p[2].style.visibility = vorneSichtbar ? 'hidden' : '';
+    });
+  }
+  var muenzBisZeit = 0, muenzLaeuft = false;
+  function muenzSeitenVerfolgen() {
+    muenzBisZeit = performance.now() + 2000;
+    if (muenzLaeuft) return;
+    muenzLaeuft = true;
+    var paare = muenzPaare();
+    (function schritt() {
+      muenzSeitenSetzen(paare);
+      if (performance.now() < muenzBisZeit) requestAnimationFrame(schritt);
+      else muenzLaeuft = false;
+    })();
+  }
+  muenzSeitenSetzen(muenzPaare());
+  window.addEventListener('resize', function () { if (!muenzLaeuft) muenzSeitenSetzen(muenzPaare()); });
+
   // Klicks zählen sofort; nur ein View-Transition-Snapshot darf gleichzeitig aktiv sein.
   var zielNacht = site.classList.contains('theme-nacht');
   var aktiverWechsel = null;

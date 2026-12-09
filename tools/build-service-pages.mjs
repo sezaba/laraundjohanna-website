@@ -29,7 +29,7 @@ function bookingLinks(html) {
 }
 
 let home = read('index.html').replace(/js\/data\.js(?:\?[^"]*)?"/g, 'js/data.js?v=20261209-teams"')
-  .replace(/js\/main\.js(?:\?[^"\s]*)?"/g, 'js/main.js?v=20261207-kampagnen-gruppe"')
+  .replace(/js\/main\.js(?:\?[^"\s]*)?"/g, 'js/main.js?v=20261209-muenze2"')
   .replace(/css\/service\.css\?[^"\s]+/, 'css/service.css?v=20261207-kampagnen-gruppe');
 const organization = {
   '@context': 'https://schema.org',
