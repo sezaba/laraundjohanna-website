@@ -41,7 +41,6 @@
 .case__creatives .case__abstand{margin-top:72px}
 
 @media (max-width:700px){
-  .case .zitat{margin-top:40px}
   .case__block{margin-top:80px}
   .case__flaeche{height:260px}
   .case__pfeil{margin:0 auto;transform:rotate(90deg)}
