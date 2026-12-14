@@ -1,0 +1,61 @@
+/* Case Study Seiten (z. B. /dpp-flash). Überschriften in der Schrift des Kunden (Archivo, selbst gehostet). */
+@font-face{font-family:'Archivo';font-style:normal;font-weight:500 900;font-stretch:100% 125%;font-display:swap;src:url("../assets/fonts/archivo-latin.woff2") format('woff2');unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+
+.case{--case-violett:#6753F3;--case-navy:#0A1430;--case-hell:#F3F3F6}
+.case .service__head{margin-bottom:40px}
+.case__h{margin:0;font-family:'Archivo',var(--f-sans);font-stretch:125%;font-weight:900;letter-spacing:-.02em;text-transform:uppercase;font-size:clamp(26px,3.9vw,56px);line-height:1}
+.case__label{margin:0;font-size:12px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.case__label--akzent{color:var(--case-violett)}
+.case__block{margin-top:120px}
+.case__block--eng{margin-top:72px}
+.case img{display:block;max-width:100%}
+
+/* Hero */
+.case__hero{margin:0;border-radius:24px;overflow:hidden;border:2px solid var(--hard);box-shadow:6px 6px 0 var(--hard);background:#1A1A1A}
+.case__hero img{width:100%;height:auto}
+
+/* Kundenzitat: groß und luftig, ein Wort betont, darunter klein Foto und Name */
+.zitat{margin:56px auto 0;width:fit-content;max-width:min(640px,100%);box-sizing:border-box;padding:36px 40px 32px;border:2px solid var(--hard);border-radius:28px;background:var(--page);box-shadow:6px 6px 0 var(--hard)}
+.zitat blockquote{margin:0}
+.zitat blockquote p{margin:0;font-weight:500;font-size:clamp(34px,4.6vw,54px);line-height:1.12;letter-spacing:-.02em;color:var(--muted);text-wrap:balance}
+.zitat blockquote strong{font-weight:500;color:var(--ink)}
+.zitat__emoji{display:inline-block;font-size:.92em;line-height:1;transform:translateY(-.03em) rotate(-6deg)}
+.zitat figcaption{display:flex;align-items:center;gap:14px;margin-top:26px}
+.zitat figcaption img{width:52px;height:52px;border-radius:50%;object-fit:cover;border:2px solid var(--hard);flex:none}
+.zitat__name{display:block;font-weight:600;font-size:16px;color:var(--ink)}
+.zitat__firma{display:block;font-size:14px;color:var(--muted)}
+
+/* Vorher / Nachher */
+.case__vergleich{display:flex;flex-wrap:wrap;align-items:flex-end;gap:24px}
+.case__seite{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:24px}
+.case__flaeche{border-radius:20px;height:400px;display:flex;align-items:center;justify-content:center;padding:32px;box-sizing:border-box}
+.case__flaeche--dunkel{background:#151A28}
+.case__flaeche--hell{background:var(--case-hell)}
+.case__pfeil{flex:0 0 auto;margin:0 auto 168px;width:64px;height:64px;border-radius:999px;background:var(--case-violett);display:flex;align-items:center;justify-content:center}
+
+/* Logosystem, Farben, Mockups */
+.case__raster{display:grid;gap:24px;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.case__raster--farben{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.case__raster--mockups{grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr))}
+.case__kachel{border-radius:20px;height:300px;display:flex;align-items:center;justify-content:center;padding:40px;box-sizing:border-box;background:var(--case-hell)}
+.case__kachel--navy{background:var(--case-navy)}
+.case__farbe{display:flex;flex-direction:column;gap:14px}
+.case__farbe i{display:block;height:200px;border-radius:20px}
+.case__farbe span{font-size:13px;color:var(--muted)}
+.case__raster--mockups img{width:100%;aspect-ratio:4 / 5;object-fit:cover;border-radius:20px}
+.case__navy{margin-top:120px;background:var(--case-navy);border-radius:28px;padding:clamp(24px,6vw,96px);display:flex;flex-direction:column;gap:24px}
+.case__navy img{width:100%;height:auto;border-radius:16px}
+.case__creatives{display:flex;flex-direction:column;align-items:center;gap:24px}
+.case__creatives img{width:100%;height:auto}
+.case__plakat{max-width:560px;border-radius:16px;box-shadow:0 0 0 1px #E4E2F2}
+.case__creatives .case__abstand{margin-top:72px}
+
+@media (max-width:700px){
+  .zitat{padding:26px 24px 24px;margin-top:40px}
+  .case__block{margin-top:80px}
+  .case__flaeche{height:260px}
+  .case__pfeil{margin:0 auto;transform:rotate(90deg)}
+  .case__kachel{height:220px}
+  .case__farbe i{height:120px}
+  .case__navy{margin-top:80px}
+}

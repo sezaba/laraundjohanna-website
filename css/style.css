@@ -679,3 +679,14 @@ html.is-loading body{overflow:hidden}
   .gal .tile--video .tile__ton{right:auto;bottom:auto;top:0;left:0;position:relative;order:2;margin-top:10px;background:var(--ink);color:var(--page)}
   .gal .tile figcaption{order:3}
 }
+/* Case-Study-Kacheln in der Galerie: Link zur Unterseite, kleines Abzeichen oben links */
+.tile--case{cursor:pointer}
+.tile__link{display:block;width:100%;height:100%;color:inherit}
+.tile__link:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.tile__case{position:absolute;top:12px;left:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:6px 10px 6px 12px;border:2px solid #000;border-radius:999px;background:#fff;color:#25252D;font-size:12px;font-weight:500;line-height:1;pointer-events:none}
+@media (max-width:900px){
+  .gal .tile--case .tile__link{display:flex;justify-content:center;height:auto}
+  .gal .tile--case{position:relative}
+  .gal .tile--case .tile__case{position:static;order:2;margin-top:10px}
+  .gal .tile--case .tile__link{order:1}
+}
