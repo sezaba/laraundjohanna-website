@@ -706,3 +706,15 @@ html.is-loading body{overflow:hidden}
 .galerie .zitat{margin:0 auto 88px}
 .galerie .zitat blockquote p{font-size:clamp(30px,3.8vw,46px)}
 @media (max-width:700px){.zitat{padding:26px 24px 24px}.galerie .zitat{margin-bottom:56px}}
+/* Zitat mit Kundenlogo: links eine eigene helle Fläche mit dem Logo, rechts das Zitat. Mobil übereinander. */
+.zitat--logo{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:stretch;gap:0;padding:0;overflow:hidden;max-width:min(860px,100%)}
+.zitat__logo{display:flex;align-items:center;justify-content:center;padding:28px 36px;background:#F3F3F6;border-right:2px solid var(--hard);line-height:0;transition:background-color .25s ease}
+.zitat__logo:hover{background:#ECEAFB}
+.zitat .zitat__logo img{width:150px;height:auto;border:0;border-radius:0;object-fit:contain}
+.zitat__inhalt{padding:32px 40px 28px;min-width:0}
+@media (max-width:700px){
+  .zitat--logo{grid-template-columns:1fr;padding:0}
+  .zitat__logo{border-right:0;border-bottom:2px solid var(--hard);padding:24px}
+  .zitat .zitat__logo img{width:130px}
+  .zitat__inhalt{padding:24px 24px 22px}
+}

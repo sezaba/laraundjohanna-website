@@ -48,3 +48,6 @@
   .case__farbe i{height:120px}
   .case__navy{margin-top:80px}
 }
+/* Link zur Website des Kunden unter dem Introtext */
+.case__web{display:inline-flex;align-items:center;gap:6px;margin-top:20px;font-weight:600;color:var(--ink);text-underline-offset:4px}
+.case__web:hover{color:var(--accent)}
