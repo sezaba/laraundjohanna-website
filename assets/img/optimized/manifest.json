@@ -333,5 +333,32 @@
         "bytes": 56514
       }
     ]
+  },
+  "assets/img/motif-feed.jpg": {
+    "width": 1086,
+    "height": 1446,
+    "originalBytes": 637180,
+    "variants": [
+      {
+        "width": 320,
+        "src": "assets/img/optimized/motif-feed-320.webp",
+        "bytes": 43556
+      },
+      {
+        "width": 640,
+        "src": "assets/img/optimized/motif-feed-640.webp",
+        "bytes": 131394
+      },
+      {
+        "width": 960,
+        "src": "assets/img/optimized/motif-feed-960.webp",
+        "bytes": 237860
+      },
+      {
+        "width": 1086,
+        "src": "assets/img/optimized/motif-feed-1086.webp",
+        "bytes": 290488
+      }
+    ]
   }
 }
